@@ -1,0 +1,9 @@
+{
+  "python_ast": "Pass",
+  "report_json": "Pass",
+  "candidate_count": 14,
+  "fixed_version_files": 62,
+  "private_bytes": 109509521,
+  "raw_bmp_count": 3,
+  "note": "UTF-8 explicit after first verification command used Windows gbk default and failed; product code unchanged"
+}

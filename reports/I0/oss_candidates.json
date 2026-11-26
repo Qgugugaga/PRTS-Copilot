@@ -1,0 +1,961 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-11-26",
+  "timezone": "Asia/Shanghai",
+  "scope": "I0 T00-A00-R static source and license survey, not dependency lock or performance certification",
+  "methods": [
+    "public GitHub connector GET repository/commits/tree/releases/issues",
+    "fixed-commit UTF-8 source reads",
+    "official documentation read"
+  ],
+  "search_queries": [
+    "卫戍协议",
+    "Arknights operator recognition",
+    "WGC Rust Python window capture",
+    "latest frame mailbox",
+    "topic:ocr rapidocr"
+  ],
+  "seed_count": 10,
+  "candidate_count": 14,
+  "candidates": [
+    {
+      "repository": "Ancientea/MaaAutoReverse",
+      "url": "https://github.com/Ancientea/MaaAutoReverse",
+      "default_branch": "master",
+      "commit": "d245c31e2483942c3765c2e7538a8beceba990c2",
+      "commit_date": "2026-03-22T18:33:55Z",
+      "pushed_at": "2026-03-22T18:33:45Z",
+      "api_license": null,
+      "classification": "design_reference_only_no_license",
+      "tree_truncated": false,
+      "release_query_status": "read",
+      "latest_release": {
+        "tag": "v0.0.1",
+        "published_at": "2026-03-22T18:30:59Z",
+        "url": "https://github.com/Ancientea/MaaAutoReverse/releases/tag/v0.0.1"
+      },
+      "issue_query_limit": 3,
+      "issues_and_prs": [],
+      "files": [
+        {
+          "path": "autoreverse/engine.py",
+          "read": true,
+          "line_count": 896,
+          "blob_sha": "9c95b41ae51c3904bf6407ae3c492c989f659fde",
+          "url": "https://github.com/Ancientea/MaaAutoReverse/blob/d245c31e2483942c3765c2e7538a8beceba990c2/autoreverse/engine.py"
+        },
+        {
+          "path": "resource/autoreverse_bundle/pipeline/autoreverse.json",
+          "read": true,
+          "line_count": 34,
+          "blob_sha": "7a368112521eedd4c2ca2be7191b61cc646e8e32",
+          "url": "https://github.com/Ancientea/MaaAutoReverse/blob/d245c31e2483942c3765c2e7538a8beceba990c2/resource/autoreverse_bundle/pipeline/autoreverse.json"
+        },
+        {
+          "path": "README.md",
+          "read": true,
+          "line_count": 128,
+          "blob_sha": "5c036f12a43c1428bbd3ae4edab8221f26e28dbc",
+          "url": "https://github.com/Ancientea/MaaAutoReverse/blob/d245c31e2483942c3765c2e7538a8beceba990c2/README.md"
+        }
+      ],
+      "local_execution": "Not Run",
+      "source_imported": false,
+      "model_downloaded": false
+    },
+    {
+      "repository": "MaaAssistantArknights/MaaAssistantArknights",
+      "url": "https://github.com/MaaAssistantArknights/MaaAssistantArknights",
+      "default_branch": "dev-v2",
+      "commit": "13601068365fae3398e6ddc1edcd54b5333b1a65",
+      "commit_date": "2026-11-25T21:05:12Z",
+      "pushed_at": "2026-11-25T22:24:37Z",
+      "api_license": "AGPL-3.0",
+      "classification": "design_reference_only_AGPL_and_automation",
+      "tree_truncated": false,
+      "release_query_status": "read",
+      "latest_release": {
+        "tag": "v6.23.2",
+        "published_at": "2026-11-25T20:34:24Z",
+        "url": "https://github.com/MaaAssistantArknights/MaaAssistantArknights/releases/tag/v6.23.2"
+      },
+      "issue_query_limit": 3,
+      "issues_and_prs": [
+        {
+          "number": 19442,
+          "title": "feat: 小工具->牛杂中添加日志悬浮窗的按钮",
+          "url": "https://github.com/MaaAssistantArknights/MaaAssistantArknights/pull/19442",
+          "is_pull_request": true
+        },
+        {
+          "number": 19441,
+          "title": "频繁出现自动编队不选干员、自动战斗不下干员等情况",
+          "url": "https://github.com/MaaAssistantArknights/MaaAssistantArknights/issues/19441",
+          "is_pull_request": false
+        },
+        {
+          "number": 19440,
+          "title": "深海猎人跨设施组合换班识别失败",
+          "url": "https://github.com/MaaAssistantArknights/MaaAssistantArknights/issues/19440",
+          "is_pull_request": false
+        }
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "read": true,
+          "line_count": 662,
+          "blob_sha": "0ad25db4bd1d86c452db3f9602ccdbe172438f52",
+          "url": "https://github.com/MaaAssistantArknights/MaaAssistantArknights/blob/13601068365fae3398e6ddc1edcd54b5333b1a65/LICENSE"
+        },
+        {
+          "path": "README.md",
+          "read": true,
+          "line_count": 203,
+          "blob_sha": "3de4b9c9c9027d9eb6fe3a40783320b6c536d26b",
+          "url": "https://github.com/MaaAssistantArknights/MaaAssistantArknights/blob/13601068365fae3398e6ddc1edcd54b5333b1a65/README.md"
+        },
+        {
+          "path": "src/MaaCore/Vision/Oper/OperNameAnalyzer.cpp",
+          "read": true,
+          "line_count": 102,
+          "blob_sha": "cb1a15bd6e48cf6f6fd72edaa2a8df638afa7ff1",
+          "url": "https://github.com/MaaAssistantArknights/MaaAssistantArknights/blob/13601068365fae3398e6ddc1edcd54b5333b1a65/src/MaaCore/Vision/Oper/OperNameAnalyzer.cpp"
+        }
+      ],
+      "local_execution": "Not Run",
+      "source_imported": false,
+      "model_downloaded": false
+    },
+    {
+      "repository": "MaaXYZ/MaaFramework",
+      "url": "https://github.com/MaaXYZ/MaaFramework",
+      "default_branch": "main",
+      "commit": "366b5535a636283bba474afca0db974e4d91432e",
+      "commit_date": "2026-11-24T03:40:21Z",
+      "pushed_at": "2026-11-26T09:14:05Z",
+      "api_license": "LGPL-3.0",
+      "classification": "approval_required_offline_recognition_candidate",
+      "tree_truncated": false,
+      "release_query_status": "read",
+      "latest_release": {
+        "tag": "v6.0.0-beta.3",
+        "published_at": "2026-11-18T02:39:13Z",
+        "url": "https://github.com/MaaXYZ/MaaFramework/releases/tag/v6.0.0-beta.3"
+      },
+      "issue_query_limit": 3,
+      "issues_and_prs": [
+        {
+          "number": 1647,
+          "title": "feat(pi): checkbox 新增 sortable 字段与 {order} 占位符",
+          "url": "https://github.com/MaaXYZ/MaaFramework/pull/1647",
+          "is_pull_request": true
+        },
+        {
+          "number": 1646,
+          "title": "fix(win32): 游戏自有窗口在前台时不再强制切换前台",
+          "url": "https://github.com/MaaXYZ/MaaFramework/pull/1646",
+          "is_pull_request": true
+        },
+        {
+          "number": 1645,
+          "title": "AnchoredTouch：虚拟屏幕原点为负数（有显示器在主屏左侧/上方）时，触摸注入坐标疑似整体偏移，接口返回成功但目标程序无反应",
+          "url": "https://github.com/MaaXYZ/MaaFramework/issues/1645",
+          "is_pull_request": false
+        }
+      ],
+      "files": [
+        {
+          "path": "LICENSE.md",
+          "read": true,
+          "line_count": 164,
+          "blob_sha": "cb564dabeb29dd072fb252024a34d129c0fa3c44",
+          "url": "https://github.com/MaaXYZ/MaaFramework/blob/366b5535a636283bba474afca0db974e4d91432e/LICENSE.md"
+        },
+        {
+          "path": "source/MaaFramework/Vision/OCRer.cpp",
+          "read": true,
+          "line_count": 310,
+          "blob_sha": "53b08148f4dc693ff6dc353deeba0adcb7d98b49",
+          "url": "https://github.com/MaaXYZ/MaaFramework/blob/366b5535a636283bba474afca0db974e4d91432e/source/MaaFramework/Vision/OCRer.cpp"
+        },
+        {
+          "path": "source/binding/Python/pyproject.toml",
+          "read": true,
+          "line_count": 48,
+          "blob_sha": "922dd50ddad08e466b1076df4112c373fed833cd",
+          "url": "https://github.com/MaaXYZ/MaaFramework/blob/366b5535a636283bba474afca0db974e4d91432e/source/binding/Python/pyproject.toml"
+        },
+        {
+          "path": "test/ocr_regression/validate_corpus.py",
+          "read": true,
+          "line_count": 53,
+          "blob_sha": "1f5b3cf77a1fcf7d2707cae0211e77b452fbf909",
+          "url": "https://github.com/MaaXYZ/MaaFramework/blob/366b5535a636283bba474afca0db974e4d91432e/test/ocr_regression/validate_corpus.py"
+        }
+      ],
+      "local_execution": "Not Run",
+      "source_imported": false,
+      "model_downloaded": false
+    },
+    {
+      "repository": "MaaAssistantArknights/MaaAI",
+      "url": "https://github.com/MaaAssistantArknights/MaaAI",
+      "default_branch": "main",
+      "commit": "7250cacc15c3b41c334937576d881845bee1ea71",
+      "commit_date": "2026-06-09T18:44:40Z",
+      "pushed_at": "2026-06-09T18:44:41Z",
+      "api_license": "MIT",
+      "classification": "design_reference_only_model_license_unresolved",
+      "tree_truncated": false,
+      "release_query_status": "read",
+      "latest_release": {
+        "tag": "v0.1.1",
+        "published_at": "2023-04-09T17:04:09Z",
+        "url": "https://github.com/MaaAssistantArknights/MaaAI/releases/tag/v0.1.1"
+      },
+      "issue_query_limit": 3,
+      "issues_and_prs": [
+        {
+          "number": 15,
+          "title": "统一 OCR v6/v5 数据、训练与导出流程",
+          "url": "https://github.com/MaaAssistantArknights/MaaAI/pull/15",
+          "is_pull_request": true
+        },
+        {
+          "number": 10,
+          "title": "docs: 添加 skill_ready 数据集信息",
+          "url": "https://github.com/MaaAssistantArknights/MaaAI/pull/10",
+          "is_pull_request": true
+        },
+        {
+          "number": 3,
+          "title": "请问是否有huggingface仓库？",
+          "url": "https://github.com/MaaAssistantArknights/MaaAI/issues/3",
+          "is_pull_request": false
+        }
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "read": true,
+          "line_count": 22,
+          "blob_sha": "621998429826652e69641c75d6616e2a4a35e92d",
+          "url": "https://github.com/MaaAssistantArknights/MaaAI/blob/7250cacc15c3b41c334937576d881845bee1ea71/LICENSE"
+        },
+        {
+          "path": "common/OCR/README.md",
+          "read": true,
+          "line_count": 110,
+          "blob_sha": "165d8c010aaf880abe0976c0a97dfcb1762f02c7",
+          "url": "https://github.com/MaaAssistantArknights/MaaAI/blob/7250cacc15c3b41c334937576d881845bee1ea71/common/OCR/README.md"
+        }
+      ],
+      "local_execution": "Not Run",
+      "source_imported": false,
+      "model_downloaded": false
+    },
+    {
+      "repository": "dazauzai/ak-sweep",
+      "url": "https://github.com/dazauzai/ak-sweep",
+      "default_branch": "main",
+      "commit": "c64e619ea1d24fbcae3d5e40afce75c273aa9f6a",
+      "commit_date": "2026-11-16T14:44:17Z",
+      "pushed_at": "2026-11-16T14:44:21Z",
+      "api_license": "MIT",
+      "classification": "design_reference_only_data_rights_unresolved",
+      "tree_truncated": false,
+      "release_query_status": "read",
+      "latest_release": null,
+      "issue_query_limit": 3,
+      "issues_and_prs": [
+        {
+          "number": 1,
+          "title": "幽灵鲨立绘错误",
+          "url": "https://github.com/dazauzai/ak-sweep/issues/1",
+          "is_pull_request": false
+        }
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "read": true,
+          "line_count": 22,
+          "blob_sha": "dc6a30ddb376670dce6acf6b12390a2cc558b77a",
+          "url": "https://github.com/dazauzai/ak-sweep/blob/c64e619ea1d24fbcae3d5e40afce75c273aa9f6a/LICENSE"
+        },
+        {
+          "path": "index.js",
+          "read": true,
+          "line_count": 2,
+          "blob_sha": "22413663359748654a374f22e17ba6c7f1e04e4c",
+          "url": "https://github.com/dazauzai/ak-sweep/blob/c64e619ea1d24fbcae3d5e40afce75c273aa9f6a/index.js"
+        },
+        {
+          "path": "README.md",
+          "read": true,
+          "line_count": 100,
+          "blob_sha": "37c49ce3de53828e5073fd68207d5c04fd3b728a",
+          "url": "https://github.com/dazauzai/ak-sweep/blob/c64e619ea1d24fbcae3d5e40afce75c273aa9f6a/README.md"
+        }
+      ],
+      "local_execution": "Not Run",
+      "source_imported": false,
+      "model_downloaded": false
+    },
+    {
+      "repository": "yeyeye613/Arknights-alliance-tool",
+      "url": "https://github.com/yeyeye613/Arknights-alliance-tool",
+      "default_branch": "master",
+      "commit": "d3b364e2868e563b995147aa28a7d639c7e41048",
+      "commit_date": "2026-11-23T10:42:02Z",
+      "pushed_at": "2026-11-23T10:46:50Z",
+      "api_license": "MIT",
+      "classification": "future_local_reuse_candidate_no_I3_implementation",
+      "tree_truncated": false,
+      "release_query_status": "read",
+      "latest_release": null,
+      "issue_query_limit": 3,
+      "issues_and_prs": [],
+      "files": [
+        {
+          "path": "LICENSE",
+          "read": true,
+          "line_count": 22,
+          "blob_sha": "14107a9a0beba518bcff3cdd7f4bc104a9e065c5",
+          "url": "https://github.com/yeyeye613/Arknights-alliance-tool/blob/d3b364e2868e563b995147aa28a7d639c7e41048/LICENSE"
+        },
+        {
+          "path": "THIRD-PARTY.md",
+          "read": true,
+          "line_count": 42,
+          "blob_sha": "04a64368552928825d230459e32730fdb23dbdbc",
+          "url": "https://github.com/yeyeye613/Arknights-alliance-tool/blob/d3b364e2868e563b995147aa28a7d639c7e41048/THIRD-PARTY.md"
+        },
+        {
+          "path": "frontend/src/features/covenants/domain/covenantStats.ts",
+          "read": true,
+          "line_count": 250,
+          "blob_sha": "ce94fd687cee967f8d90e476ac2d23be41536041",
+          "url": "https://github.com/yeyeye613/Arknights-alliance-tool/blob/d3b364e2868e563b995147aa28a7d639c7e41048/frontend/src/features/covenants/domain/covenantStats.ts"
+        },
+        {
+          "path": "frontend/src/features/covenants/tests/domain.covenantStats.spec.js",
+          "read": true,
+          "line_count": 191,
+          "blob_sha": "30901fe2eae3f038f4ca7cd44809c5ca417d1bfb",
+          "url": "https://github.com/yeyeye613/Arknights-alliance-tool/blob/d3b364e2868e563b995147aa28a7d639c7e41048/frontend/src/features/covenants/tests/domain.covenantStats.spec.js"
+        }
+      ],
+      "local_execution": "Not Run",
+      "source_imported": false,
+      "model_downloaded": false
+    },
+    {
+      "repository": "NiiightmareXD/windows-capture",
+      "url": "https://github.com/NiiightmareXD/windows-capture",
+      "default_branch": "main",
+      "commit": "6ab0086703e83fde0685c07becd7ff04ab004dbb",
+      "commit_date": "2026-11-14T12:40:32Z",
+      "pushed_at": "2026-11-14T12:40:32Z",
+      "api_license": "MIT",
+      "classification": "approval_required_dependency_candidate",
+      "tree_truncated": false,
+      "release_query_status": "read",
+      "latest_release": null,
+      "issue_query_limit": 3,
+      "issues_and_prs": [
+        {
+          "number": 219,
+          "title": "Bump pyo3 from 0.29.0 to 0.29.3",
+          "url": "https://github.com/NiiightmareXD/windows-capture/pull/219",
+          "is_pull_request": true
+        },
+        {
+          "number": 218,
+          "title": "Bump thiserror from 2.0.18 to 2.0.21",
+          "url": "https://github.com/NiiightmareXD/windows-capture/pull/218",
+          "is_pull_request": true
+        },
+        {
+          "number": 217,
+          "title": "Bump clap from 4.6.1 to 4.6.7",
+          "url": "https://github.com/NiiightmareXD/windows-capture/pull/217",
+          "is_pull_request": true
+        }
+      ],
+      "files": [
+        {
+          "path": "windows-capture-python/LICENCE",
+          "read": true,
+          "line_count": 22,
+          "blob_sha": "fd167720fc509e563d560565a1a712111d4ccf75",
+          "url": "https://github.com/NiiightmareXD/windows-capture/blob/6ab0086703e83fde0685c07becd7ff04ab004dbb/windows-capture-python/LICENCE"
+        },
+        {
+          "path": "windows-capture-python/pyproject.toml",
+          "read": true,
+          "line_count": 30,
+          "blob_sha": "6125981fc158d6f9db6a71e240219d5ae2a282a6",
+          "url": "https://github.com/NiiightmareXD/windows-capture/blob/6ab0086703e83fde0685c07becd7ff04ab004dbb/windows-capture-python/pyproject.toml"
+        },
+        {
+          "path": "src/capture.rs",
+          "read": true,
+          "line_count": 499,
+          "blob_sha": "9567c5b8eaa6b5befe48ebb6eb5d4b9f18bc287d",
+          "url": "https://github.com/NiiightmareXD/windows-capture/blob/6ab0086703e83fde0685c07becd7ff04ab004dbb/src/capture.rs"
+        },
+        {
+          "path": "LICENCE",
+          "read": true,
+          "line_count": 22,
+          "blob_sha": "fd167720fc509e563d560565a1a712111d4ccf75",
+          "url": "https://github.com/NiiightmareXD/windows-capture/blob/6ab0086703e83fde0685c07becd7ff04ab004dbb/LICENCE"
+        },
+        {
+          "path": "Cargo.toml",
+          "read": true,
+          "line_count": 92,
+          "blob_sha": "a9cd1d97ae762b2f262da9419fecc42407ebbee4",
+          "url": "https://github.com/NiiightmareXD/windows-capture/blob/6ab0086703e83fde0685c07becd7ff04ab004dbb/Cargo.toml"
+        }
+      ],
+      "local_execution": "Not Run",
+      "source_imported": false,
+      "model_downloaded": false
+    },
+    {
+      "repository": "takidog/frameRelay",
+      "url": "https://github.com/takidog/frameRelay",
+      "default_branch": "main",
+      "commit": "6e20e8b8225206a99d72600eb90110fa7a7df57f",
+      "commit_date": "2026-10-13T14:30:11Z",
+      "pushed_at": "2026-10-13T14:30:14Z",
+      "api_license": null,
+      "classification": "design_reference_only_no_license",
+      "tree_truncated": false,
+      "release_query_status": "read",
+      "latest_release": null,
+      "issue_query_limit": 3,
+      "issues_and_prs": [],
+      "files": [
+        {
+          "path": "docs/architecture.md",
+          "read": true,
+          "line_count": 90,
+          "blob_sha": "7df762acb8a280a0d3db84268c7aadf9f3135336",
+          "url": "https://github.com/takidog/frameRelay/blob/6e20e8b8225206a99d72600eb90110fa7a7df57f/docs/architecture.md"
+        },
+        {
+          "path": "src/lib.rs",
+          "read": true,
+          "line_count": 1636,
+          "blob_sha": "c1b336f451154543e8ef8cb94c82fb497173ab27",
+          "url": "https://github.com/takidog/frameRelay/blob/6e20e8b8225206a99d72600eb90110fa7a7df57f/src/lib.rs"
+        },
+        {
+          "path": "tests/test_capture.py",
+          "read": true,
+          "line_count": 249,
+          "blob_sha": "e82219af2ec3c221a08be9ac1f3343630d4daf29",
+          "url": "https://github.com/takidog/frameRelay/blob/6e20e8b8225206a99d72600eb90110fa7a7df57f/tests/test_capture.py"
+        },
+        {
+          "path": "Cargo.toml",
+          "read": true,
+          "line_count": 34,
+          "blob_sha": "eb1f298b53ffaac98afc21d55566dadb1cdd0edf",
+          "url": "https://github.com/takidog/frameRelay/blob/6e20e8b8225206a99d72600eb90110fa7a7df57f/Cargo.toml"
+        }
+      ],
+      "local_execution": "Not Run",
+      "source_imported": false,
+      "model_downloaded": false
+    },
+    {
+      "repository": "ra1nty/DXcam",
+      "url": "https://github.com/ra1nty/DXcam",
+      "default_branch": "main",
+      "commit": "1e595ff55e57263c4b5d0414828f74104afa86f4",
+      "commit_date": "2026-03-18T01:40:01Z",
+      "pushed_at": "2026-09-23T03:39:55Z",
+      "api_license": "MIT",
+      "classification": "approval_required_comparison_candidate",
+      "tree_truncated": false,
+      "release_query_status": "read",
+      "latest_release": {
+        "tag": "v0.3.0",
+        "published_at": "2026-03-12T02:45:22Z",
+        "url": "https://github.com/ra1nty/DXcam/releases/tag/v0.3.0"
+      },
+      "issue_query_limit": 3,
+      "issues_and_prs": [
+        {
+          "number": 145,
+          "title": "feat: add coordinate conversion",
+          "url": "https://github.com/ra1nty/DXcam/pull/145",
+          "is_pull_request": true
+        },
+        {
+          "number": 144,
+          "title": "DXCamera.release() causes access violation?",
+          "url": "https://github.com/ra1nty/DXcam/issues/144",
+          "is_pull_request": false
+        },
+        {
+          "number": 143,
+          "title": "[Feature] Can you add  return on GPU memory  like PyCuda or torch.tensor?",
+          "url": "https://github.com/ra1nty/DXcam/issues/143",
+          "is_pull_request": false
+        }
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "read": true,
+          "line_count": 22,
+          "blob_sha": "5a63a4a7ff927949257eb075baa508d2dcd41db0",
+          "url": "https://github.com/ra1nty/DXcam/blob/1e595ff55e57263c4b5d0414828f74104afa86f4/LICENSE"
+        },
+        {
+          "path": "dxcam/core/capture_loop.py",
+          "read": true,
+          "line_count": 86,
+          "blob_sha": "f0a583544bfa95d82ae35556a45bc63a78c7db98",
+          "url": "https://github.com/ra1nty/DXcam/blob/1e595ff55e57263c4b5d0414828f74104afa86f4/dxcam/core/capture_loop.py"
+        },
+        {
+          "path": "tests/test_dxgi_transient_policy.py",
+          "read": true,
+          "line_count": 61,
+          "blob_sha": "a319db63231a81110f1cde07a1d7acdc7e29a578",
+          "url": "https://github.com/ra1nty/DXcam/blob/1e595ff55e57263c4b5d0414828f74104afa86f4/tests/test_dxgi_transient_policy.py"
+        },
+        {
+          "path": "README.md",
+          "read": true,
+          "line_count": 268,
+          "blob_sha": "bfc18ad4af54417505447e396d97997b1dc7507b",
+          "url": "https://github.com/ra1nty/DXcam/blob/1e595ff55e57263c4b5d0414828f74104afa86f4/README.md"
+        },
+        {
+          "path": "dxcam/core/winrt_duplicator.py",
+          "read": true,
+          "line_count": 550,
+          "blob_sha": "99a750e8bdcdf4db57df77b70f11fb6698825c51",
+          "url": "https://github.com/ra1nty/DXcam/blob/1e595ff55e57263c4b5d0414828f74104afa86f4/dxcam/core/winrt_duplicator.py"
+        },
+        {
+          "path": "pyproject.toml",
+          "read": true,
+          "line_count": 91,
+          "blob_sha": "152a97bcc906cabc8e5c5ac96c597fb175c763ad",
+          "url": "https://github.com/ra1nty/DXcam/blob/1e595ff55e57263c4b5d0414828f74104afa86f4/pyproject.toml"
+        }
+      ],
+      "local_execution": "Not Run",
+      "source_imported": false,
+      "model_downloaded": false
+    },
+    {
+      "repository": "Genymobile/scrcpy",
+      "url": "https://github.com/Genymobile/scrcpy",
+      "default_branch": "master",
+      "commit": "c939183a7cdca4599cee337e60bc0e147b6c9828",
+      "commit_date": "2026-11-19T07:55:44Z",
+      "pushed_at": "2026-11-26T08:24:09Z",
+      "api_license": "Apache-2.0",
+      "classification": "approval_required_read_only_stream_candidate",
+      "tree_truncated": false,
+      "release_query_status": "read",
+      "latest_release": {
+        "tag": "v5.0.1",
+        "published_at": "2026-10-08T06:44:27Z",
+        "url": "https://github.com/Genymobile/scrcpy/releases/tag/v5.0.1"
+      },
+      "issue_query_limit": 3,
+      "issues_and_prs": [
+        {
+          "number": 7189,
+          "title": "Samsung DeX desktop mode on --new-display: launcher search panel off-center and Recents shows no app cards (Galaxy Z Flip 5)",
+          "url": "https://github.com/Genymobile/scrcpy/issues/7189",
+          "is_pull_request": false
+        },
+        {
+          "number": 7187,
+          "title": "Gamepads connected before startup are added twice (SDL3)",
+          "url": "https://github.com/Genymobile/scrcpy/issues/7187",
+          "is_pull_request": false
+        },
+        {
+          "number": 7186,
+          "title": "Gboard remains stuck in Caps Lock after scrcpy session ends while Caps Lock is enabled",
+          "url": "https://github.com/Genymobile/scrcpy/issues/7186",
+          "is_pull_request": false
+        }
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "read": true,
+          "line_count": 205,
+          "blob_sha": "3325e9f36a470805cf20e3088d63669bf2a527b9",
+          "url": "https://github.com/Genymobile/scrcpy/blob/c939183a7cdca4599cee337e60bc0e147b6c9828/LICENSE"
+        },
+        {
+          "path": "app/src/frame_buffer.c",
+          "read": true,
+          "line_count": 74,
+          "blob_sha": "699a3f377bf7137c8f503feeb365d7fdaf4a2439",
+          "url": "https://github.com/Genymobile/scrcpy/blob/c939183a7cdca4599cee337e60bc0e147b6c9828/app/src/frame_buffer.c"
+        },
+        {
+          "path": "doc/control.md",
+          "read": true,
+          "line_count": 149,
+          "blob_sha": "9fc6cd478416aa186de22f9184bbaebd667914aa",
+          "url": "https://github.com/Genymobile/scrcpy/blob/c939183a7cdca4599cee337e60bc0e147b6c9828/doc/control.md"
+        }
+      ],
+      "local_execution": "Not Run",
+      "source_imported": false,
+      "model_downloaded": false
+    },
+    {
+      "repository": "RapidAI/RapidOCR",
+      "url": "https://github.com/RapidAI/RapidOCR",
+      "default_branch": "main",
+      "commit": "e1e8eef04b72c89dd5c0ccd6f2a0101493918f30",
+      "commit_date": "2026-11-23T14:56:04Z",
+      "pushed_at": "2026-11-26T05:59:32Z",
+      "api_license": "Apache-2.0",
+      "classification": "approval_required_priority_OCR_candidate",
+      "tree_truncated": false,
+      "release_query_status": "read",
+      "latest_release": {
+        "tag": "v3.10.0",
+        "published_at": "2026-10-08T15:21:09Z",
+        "url": "https://github.com/RapidAI/RapidOCR/releases/tag/v3.10.0"
+      },
+      "issue_query_limit": 3,
+      "issues_and_prs": [
+        {
+          "number": 782,
+          "title": "fix(python): preserve partially transparent grayscale pixels on white",
+          "url": "https://github.com/RapidAI/RapidOCR/pull/782",
+          "is_pull_request": true
+        },
+        {
+          "number": 781,
+          "title": "Grayscale PNGs with partial transparency can turn gray pixels white",
+          "url": "https://github.com/RapidAI/RapidOCR/issues/781",
+          "is_pull_request": false
+        },
+        {
+          "number": 780,
+          "title": "feat(openvino): add inference_precision_hint to the CPU config",
+          "url": "https://github.com/RapidAI/RapidOCR/pull/780",
+          "is_pull_request": true
+        }
+      ],
+      "files": [
+        {
+          "path": "python/MODEL_LICENSES.md",
+          "read": true,
+          "line_count": 204,
+          "blob_sha": "192c613ac7afb1db939bcf2273175debe1c9df75",
+          "url": "https://github.com/RapidAI/RapidOCR/blob/e1e8eef04b72c89dd5c0ccd6f2a0101493918f30/python/MODEL_LICENSES.md"
+        },
+        {
+          "path": "python/pyproject.toml",
+          "read": true,
+          "line_count": 78,
+          "blob_sha": "63d85dbb5f3bf989c34b24507baca672102507f4",
+          "url": "https://github.com/RapidAI/RapidOCR/blob/e1e8eef04b72c89dd5c0ccd6f2a0101493918f30/python/pyproject.toml"
+        },
+        {
+          "path": "python/rapidocr/ch_ppocr_rec/main.py",
+          "read": true,
+          "line_count": 184,
+          "blob_sha": "f6b7564c12c9af4379e4efb31a4e0d7dd16fbabe",
+          "url": "https://github.com/RapidAI/RapidOCR/blob/e1e8eef04b72c89dd5c0ccd6f2a0101493918f30/python/rapidocr/ch_ppocr_rec/main.py"
+        },
+        {
+          "path": "LICENSE",
+          "read": true,
+          "line_count": 204,
+          "blob_sha": "ab68e50ab2d0af41c9c8c30947a694a6285cde3f",
+          "url": "https://github.com/RapidAI/RapidOCR/blob/e1e8eef04b72c89dd5c0ccd6f2a0101493918f30/LICENSE"
+        },
+        {
+          "path": "python/requirements.txt",
+          "read": true,
+          "line_count": 12,
+          "blob_sha": "c28fe4c274ccf84f2d9acc6f0236fb8804aeea07",
+          "url": "https://github.com/RapidAI/RapidOCR/blob/e1e8eef04b72c89dd5c0ccd6f2a0101493918f30/python/requirements.txt"
+        },
+        {
+          "path": "python/rapidocr/default_models.yaml",
+          "read": true,
+          "line_count": 1594,
+          "blob_sha": "9cbcbb48c906fba7795f37ba6d41758e5b07f1e7",
+          "url": "https://github.com/RapidAI/RapidOCR/blob/e1e8eef04b72c89dd5c0ccd6f2a0101493918f30/python/rapidocr/default_models.yaml"
+        }
+      ],
+      "local_execution": "Not Run",
+      "source_imported": false,
+      "model_downloaded": false
+    },
+    {
+      "repository": "PaddlePaddle/PaddleOCR",
+      "url": "https://github.com/PaddlePaddle/PaddleOCR",
+      "default_branch": "main",
+      "commit": "dab3fe35379033fdcb2d0e9572fac0b36c9a9ebf",
+      "commit_date": "2026-09-16T03:30:53Z",
+      "pushed_at": "2026-09-16T03:31:50Z",
+      "api_license": "Apache-2.0",
+      "classification": "approval_required_alternative_OCR_candidate",
+      "tree_truncated": false,
+      "release_query_status": "read",
+      "latest_release": {
+        "tag": "v3.7.0",
+        "published_at": "2026-06-11T12:09:14Z",
+        "url": "https://github.com/PaddlePaddle/PaddleOCR/releases/tag/v3.7.0"
+      },
+      "issue_query_limit": 3,
+      "issues_and_prs": [
+        {
+          "number": 18491,
+          "title": "[Feature/Build] Pre-compiled Windows x86_64 Wheels for Python 3.15 (cp315) and CPython ABI3 Strategy",
+          "url": "https://github.com/PaddlePaddle/PaddleOCR/issues/18491",
+          "is_pull_request": false
+        },
+        {
+          "number": 18490,
+          "title": "fix(data): make training augmentation reproducible",
+          "url": "https://github.com/PaddlePaddle/PaddleOCR/pull/18490",
+          "is_pull_request": true
+        },
+        {
+          "number": 18489,
+          "title": "Keep multiline PPTX speaker notes in one block quote",
+          "url": "https://github.com/PaddlePaddle/PaddleOCR/pull/18489",
+          "is_pull_request": true
+        }
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "read": true,
+          "line_count": 202,
+          "blob_sha": "430edfa0cfcb59f15b7aa5457427d0faf2e40dac",
+          "url": "https://github.com/PaddlePaddle/PaddleOCR/blob/dab3fe35379033fdcb2d0e9572fac0b36c9a9ebf/LICENSE"
+        },
+        {
+          "path": "pyproject.toml",
+          "read": true,
+          "line_count": 88,
+          "blob_sha": "184dec7f58fcb8ca40c06128adbba7cc1ea9af74",
+          "url": "https://github.com/PaddlePaddle/PaddleOCR/blob/dab3fe35379033fdcb2d0e9572fac0b36c9a9ebf/pyproject.toml"
+        },
+        {
+          "path": "tools/infer/predict_rec.py",
+          "read": true,
+          "line_count": 917,
+          "blob_sha": "b53f58d44cf802a8cda872f9b360231ced06ea86",
+          "url": "https://github.com/PaddlePaddle/PaddleOCR/blob/dab3fe35379033fdcb2d0e9572fac0b36c9a9ebf/tools/infer/predict_rec.py"
+        }
+      ],
+      "local_execution": "Not Run",
+      "source_imported": false,
+      "model_downloaded": false
+    },
+    {
+      "repository": "sganggs/Stronghold-Protocol",
+      "url": "https://github.com/sganggs/Stronghold-Protocol",
+      "default_branch": "master",
+      "commit": "55f528e9fc4872388360ee85e13eca8594856204",
+      "commit_date": "2026-11-15T03:59:56Z",
+      "pushed_at": "2026-11-26T12:11:44Z",
+      "api_license": "GPL-3.0",
+      "classification": "exclude_simulator_runtime_reference_metadata_only",
+      "tree_truncated": false,
+      "release_query_status": "read",
+      "latest_release": {
+        "tag": "v0.4.0",
+        "published_at": "2026-11-15T03:53:34Z",
+        "url": "https://github.com/sganggs/Stronghold-Protocol/releases/tag/v0.4.0"
+      },
+      "issue_query_limit": 3,
+      "issues_and_prs": [
+        {
+          "number": 1012,
+          "title": "fix(sim): 无声润物等待可治疗的友方再开启",
+          "url": "https://github.com/sganggs/Stronghold-Protocol/pull/1012",
+          "is_pull_request": true
+        },
+        {
+          "number": 1011,
+          "title": "fix(sim): 修复赤刃明霄陈「赤霄·绝影-驰」自动触发",
+          "url": "https://github.com/sganggs/Stronghold-Protocol/pull/1011",
+          "is_pull_request": true
+        },
+        {
+          "number": 1010,
+          "title": "fix(sim): 修复艾丽妮「裂潮 / 判决」自动触发",
+          "url": "https://github.com/sganggs/Stronghold-Protocol/pull/1010",
+          "is_pull_request": true
+        }
+      ],
+      "files": [
+        {
+          "path": "README.md",
+          "read": true,
+          "line_count": 283,
+          "blob_sha": "213f017c391f3f3b7ac5ac4c955d2e3abe132bf3",
+          "url": "https://github.com/sganggs/Stronghold-Protocol/blob/55f528e9fc4872388360ee85e13eca8594856204/README.md"
+        },
+        {
+          "path": "LICENSE",
+          "read": true,
+          "line_count": 675,
+          "blob_sha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+          "url": "https://github.com/sganggs/Stronghold-Protocol/blob/55f528e9fc4872388360ee85e13eca8594856204/LICENSE"
+        },
+        {
+          "path": "package.json",
+          "read": true,
+          "line_count": 68,
+          "blob_sha": "258d7ad212f64b32025008ad97913d6e302808ab",
+          "url": "https://github.com/sganggs/Stronghold-Protocol/blob/55f528e9fc4872388360ee85e13eca8594856204/package.json"
+        },
+        {
+          "path": "shared/testMode.js",
+          "read": true,
+          "line_count": 226,
+          "blob_sha": "e93d2dbd4c4baa4338ae32d8c5651f3d22354a37",
+          "url": "https://github.com/sganggs/Stronghold-Protocol/blob/55f528e9fc4872388360ee85e13eca8594856204/shared/testMode.js"
+        }
+      ],
+      "local_execution": "Not Run",
+      "source_imported": false,
+      "model_downloaded": false
+    },
+    {
+      "repository": "bingyunhe/hongxue-stronghold-companion",
+      "url": "https://github.com/bingyunhe/hongxue-stronghold-companion",
+      "default_branch": "main",
+      "commit": "217c5c8951efea3f94b39a478d12ca539d61f325",
+      "commit_date": "2026-11-26T09:13:14Z",
+      "pushed_at": "2026-11-26T09:13:23Z",
+      "api_license": "Apache-2.0",
+      "classification": "design_reference_now_review_before_local_reuse",
+      "tree_truncated": false,
+      "release_query_status": "read",
+      "latest_release": {
+        "tag": "v1.10.0",
+        "published_at": "2026-11-26T09:15:06Z",
+        "url": "https://github.com/bingyunhe/hongxue-stronghold-companion/releases/tag/v1.10.0"
+      },
+      "issue_query_limit": 3,
+      "issues_and_prs": [
+        {
+          "number": 38,
+          "title": "feat: 支持 MuMu 增强截图",
+          "url": "https://github.com/bingyunhe/hongxue-stronghold-companion/pull/38",
+          "is_pull_request": true
+        }
+      ],
+      "files": [
+        {
+          "path": "README.md",
+          "read": true,
+          "line_count": 317,
+          "blob_sha": "09ea27fe2bc1e8b482aa225145bbbf8bce36fd56",
+          "url": "https://github.com/bingyunhe/hongxue-stronghold-companion/blob/217c5c8951efea3f94b39a478d12ca539d61f325/README.md"
+        },
+        {
+          "path": "LICENSE",
+          "read": true,
+          "line_count": 203,
+          "blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "url": "https://github.com/bingyunhe/hongxue-stronghold-companion/blob/217c5c8951efea3f94b39a478d12ca539d61f325/LICENSE"
+        },
+        {
+          "path": "LICENSE.upstream",
+          "read": true,
+          "line_count": 182,
+          "blob_sha": "9cff476a6a4064358126c688f59ab11384cab374",
+          "url": "https://github.com/bingyunhe/hongxue-stronghold-companion/blob/217c5c8951efea3f94b39a478d12ca539d61f325/LICENSE.upstream"
+        },
+        {
+          "path": "NOTICE",
+          "read": true,
+          "line_count": 85,
+          "blob_sha": "94d8908c633b1c48add14e84f68980172fdce9e4",
+          "url": "https://github.com/bingyunhe/hongxue-stronghold-companion/blob/217c5c8951efea3f94b39a478d12ca539d61f325/NOTICE"
+        },
+        {
+          "path": "src/ASPAssistant.Core/ASPAssistant.Core.csproj",
+          "read": true,
+          "line_count": 17,
+          "blob_sha": "b454fafaba19fe22b4c67736264ef5afe04dd754",
+          "url": "https://github.com/bingyunhe/hongxue-stronghold-companion/blob/217c5c8951efea3f94b39a478d12ca539d61f325/src/ASPAssistant.Core/ASPAssistant.Core.csproj"
+        },
+        {
+          "path": "src/ASPAssistant.Core/Services/ShopReader.cs",
+          "read": true,
+          "line_count": 497,
+          "blob_sha": "72323a063342a799904557f38e3207680c48bc1a",
+          "url": "https://github.com/bingyunhe/hongxue-stronghold-companion/blob/217c5c8951efea3f94b39a478d12ca539d61f325/src/ASPAssistant.Core/Services/ShopReader.cs"
+        },
+        {
+          "path": "src/ASPAssistant.Core/Services/ShopStateStabilizer.cs",
+          "read": true,
+          "line_count": 93,
+          "blob_sha": "a962bd380754ddb8dd7f7c0d801fdef1d0f51325",
+          "url": "https://github.com/bingyunhe/hongxue-stronghold-companion/blob/217c5c8951efea3f94b39a478d12ca539d61f325/src/ASPAssistant.Core/Services/ShopStateStabilizer.cs"
+        },
+        {
+          "path": "src/ASPAssistant.Core/Services/ShopEconomyReader.cs",
+          "read": true,
+          "line_count": 274,
+          "blob_sha": "fae26019babbfd22f2e2d2c1c6d60f3864fd362a",
+          "url": "https://github.com/bingyunhe/hongxue-stronghold-companion/blob/217c5c8951efea3f94b39a478d12ca539d61f325/src/ASPAssistant.Core/Services/ShopEconomyReader.cs"
+        },
+        {
+          "path": "src/ASPAssistant.Core/Services/MaaOcrEngine.cs",
+          "read": true,
+          "line_count": 334,
+          "blob_sha": "a9221b471d04294608cb3cbaa90d807573c2cf9f",
+          "url": "https://github.com/bingyunhe/hongxue-stronghold-companion/blob/217c5c8951efea3f94b39a478d12ca539d61f325/src/ASPAssistant.Core/Services/MaaOcrEngine.cs"
+        },
+        {
+          "path": "src/ASPAssistant.Tests/Services/ShopReaderTests.cs",
+          "read": true,
+          "line_count": 388,
+          "blob_sha": "ef3325a052af24f62eb660bdca50dc83f248c977",
+          "url": "https://github.com/bingyunhe/hongxue-stronghold-companion/blob/217c5c8951efea3f94b39a478d12ca539d61f325/src/ASPAssistant.Tests/Services/ShopReaderTests.cs"
+        },
+        {
+          "path": "src/ASPAssistant.Tests/Services/ShopStateStabilizerTests.cs",
+          "read": true,
+          "line_count": 43,
+          "blob_sha": "a04e2c455682a91acb0582fafdff3c6921058888",
+          "url": "https://github.com/bingyunhe/hongxue-stronghold-companion/blob/217c5c8951efea3f94b39a478d12ca539d61f325/src/ASPAssistant.Tests/Services/ShopStateStabilizerTests.cs"
+        },
+        {
+          "path": "src/ASPAssistant.Tests/Services/ShopEconomyReaderTests.cs",
+          "read": true,
+          "line_count": 189,
+          "blob_sha": "1c13768a9f81de886b5cda97df88aa4ae3c35b38",
+          "url": "https://github.com/bingyunhe/hongxue-stronghold-companion/blob/217c5c8951efea3f94b39a478d12ca539d61f325/src/ASPAssistant.Tests/Services/ShopEconomyReaderTests.cs"
+        }
+      ],
+      "local_execution": "Not Run",
+      "source_imported": false,
+      "model_downloaded": false
+    }
+  ]
+}

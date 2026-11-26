@@ -1,6 +1,6 @@
 # I0 预研工具
 
-当前交付环境审计CLI和WGC短采集探针；识别、回放及调度工具尚未交付。
+当前交付环境审计、WGC短采集、人工标注、Windows OCR离线校准及合成调度工具。自动布局、独立识别验收和真实录像回放尚未交付。
 在项目根目录执行（PowerShell）：
 
 ```powershell
@@ -42,3 +42,30 @@ python -B prototypes/i0/validate_sample.py private/i0/shop-20261126-01
 这是静态截图工具，无游戏控制能力。先框游戏内容区，再从左到右框各张完整卡片；名称可留空，取消名称框会取消当前卡框。可撤销；完成后保存并退出。不保存退出不会生成annotation.json；已有标注拒绝覆盖。
 JSON使用原图像素坐标，绑定SHA256和capture_epoch；operator_id未知保持null，名称只来自人工。session_id当前表示采集目录编号，不代表独立对局；独立对局/录像分组尚未建立，禁止用它把相邻采样当训练/测试独立分组。真实样本与人工标注不提交Git。
 验证工具检查矩形、槽位、原图哈希/尺寸和epoch，输出数量及校验结果；不输出算法识别率。单张样本只能用于校准候选，不能证明识别准确率/覆盖率。
+
+## Windows OCR离线校准（现有系统组件）
+
+只使用已安装zh-Hans-CN，无模型/语言包下载。需要正常桌面会话；沙箱拒绝时保留错误并使用受控审批，不修改系统权限。
+
+```powershell
+./prototypes/i0/build_capture.ps1 -Tool ocr
+./build/i0/ocr.exe languages
+# 输出目录必须新建，原始文字及裁剪只可写入private/i0。
+python -B prototypes/i0/ocr_sample.py private/i0/shop-20261126-01 private/i0/shop-20261126-01/ocr-new-baseline
+python -B prototypes/i0/ocr_sample.py private/i0/shop-20261126-01 private/i0/shop-20261126-01/ocr-new-band --name-band 0.24 0.74 0.95 0.90
+```
+
+已运行目录是ocr-01（沙箱失败，保留）、ocr-02（整卡）、ocr-03（名称带），不要覆盖。示例new目录尚未执行。CLI摘要不打印OCR原文；各PNG/JSON留private。名称带是这一张调参图的参数，跨卡数/主题/分辨率须重新校验。card数组可变不代表自动布局完成。
+一次冷进程处理一个ROI；recognize_ms只测WinRT RecognizeAsync，process_and_decode_wall_ms包含进程/解码/输出。无置信分数则null，所有结果Unverified；人工名称仅在输出后用于对照，未作为引擎词典。不把全窗41行自动映射为资金/等级等事实。
+
+## 调度和字段语法验证
+
+```powershell
+$env:TEMP = 'D:\PRTS-Copilot\.cache\tmp'
+$env:TMP = $env:TEMP
+python -B -m unittest discover -s tests/i0 -v
+python -B prototypes/i0/scheduler_benchmark.py
+```
+
+TEMP目录需预先存在；变量只影响当前进程会话，不修改系统。22个测试是合成/离线不变量验证；500/200/100ms及恢复+50ms是虚拟时钟注入，不是游戏速度/实时延迟。调度器为单所有者模型，检测器提供changed/reliable/stable；未连接真实变化检测或视觉输出。
+复现环境/父用例状态及历史失败见reports/I0/test_report_0004.md。新增第三方依赖先按oss_survey及PLAN审批；不能因本README可运行基线就跳过开源选型或真实样本验证。
