@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "validation": "Pass",
+  "image_sha256": "536864cabce6565f1eb4ac4a8265593971e42d55f9656ac2d671dacb4025a130",
+  "image_size": [
+    3840,
+    2077
+  ],
+  "content_rect": [
+    99,
+    68,
+    3669,
+    2077
+  ],
+  "card_count": 5,
+  "human_named_count": 5,
+  "verified_operator_id_count": 0,
+  "evidence_kind": "human_annotation",
+  "algorithm_recognition": "Not Run",
+  "independent_test_split": "Not established; one capture is not an independent match"
+}

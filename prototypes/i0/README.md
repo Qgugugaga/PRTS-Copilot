@@ -31,3 +31,14 @@ python -B -m unittest discover -s tests/i0 -v
 场景仅由用户本地确认；不上传或自动发送样本给模型。Metadata validity=Uncalibrated指完整窗口ROI尚未校准，不表示识别可靠。
 整个窗口逐像素FNV统计会占用CPU，帧池可丢帧；统计是读回速率、相邻摘要差异及读回+哈希+可选保存耗时，不是采集回调率、独立游戏画面率或实际渲染延迟。尺寸变化、丢失/最小化窗口会报错退出，后续恢复必须新epoch。本探针不是最终CaptureBackend及基准框架。
 代码使用公开Windows接口ABI；无第三方源码/游戏素材复制或分发。接口来源见DESIGN补充；项目源码发布许可仍由负责人决定。
+
+## 本地商店样本标注
+
+```powershell
+python -B prototypes/i0/annotate_shop.py private/i0/shop-20261126-01
+python -B prototypes/i0/validate_sample.py private/i0/shop-20261126-01
+```
+
+这是静态截图工具，无游戏控制能力。先框游戏内容区，再从左到右框各张完整卡片；名称可留空，取消名称框会取消当前卡框。可撤销；完成后保存并退出。不保存退出不会生成annotation.json；已有标注拒绝覆盖。
+JSON使用原图像素坐标，绑定SHA256和capture_epoch；operator_id未知保持null，名称只来自人工。session_id当前表示采集目录编号，不代表独立对局；独立对局/录像分组尚未建立，禁止用它把相邻采样当训练/测试独立分组。真实样本与人工标注不提交Git。
+验证工具检查矩形、槽位、原图哈希/尺寸和epoch，输出数量及校验结果；不输出算法识别率。单张样本只能用于校准候选，不能证明识别准确率/覆盖率。

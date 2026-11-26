@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-26",
+  "capture_build_commit": "caad175",
+  "scene": "shop",
+  "scene_evidence": "user confirmed shop cards fully visible",
+  "files": [
+    {
+      "path": "private/i0/shop-20261126-01/annotation.json",
+      "bytes": 1625,
+      "sha256": "fc22a82cc460a8401b0a048a5b1a937ae7d0c79b3e3cfc8e118983cbc4914aee"
+    },
+    {
+      "path": "private/i0/shop-20261126-01/first.bmp",
+      "bytes": 31902774,
+      "sha256": "536864cabce6565f1eb4ac4a8265593971e42d55f9656ac2d671dacb4025a130",
+      "size": [
+        3840,
+        2077
+      ],
+      "rgb_extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    {
+      "path": "private/i0/shop-20261126-01/frames.csv",
+      "bytes": 16294,
+      "sha256": "55193f859c9b4fd1f99ab108da18fec0d8b36becffc85ce40dcdba0f78925aed"
+    },
+    {
+      "path": "private/i0/shop-20261126-01/metadata.json",
+      "bytes": 184,
+      "sha256": "2ab506e4c1dbc34f9a056dece17e52ce2e51af300fe8c5224592b32d335b1df8"
+    }
+  ],
+  "annotation_present": true,
+  "image_uploaded": false,
+  "private_total_bytes": 95759754
+}

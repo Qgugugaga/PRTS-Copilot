@@ -32,3 +32,10 @@ WGC使用CreateForWindow（Windows1903+）和CreateFreeThreaded（17763+），2�
 每次运行新epoch；帧号递增，记录QPC单调纳秒、WGC时间、尺寸、完整窗口矩形（游戏内容ROI未校准）、source/validity。最大4096×4096；尺寸变化/窗口消失/最小化停止并报告，禁止沿用旧尺寸；Ctrl+C关闭会话与池。统计仅CPU可读帧及处理耗时，不冒充回调率或游戏FPS。
 T00-A01-01：现有工具链编译；A01-02：窗口枚举及无效HWND拒绝；A01-03：真实主界面短采集与重复退出；A01-04：本地样本尺寸/非黑统计/哈希。后三项不能替代完整后端对比、长时稳定性或商店识别。
 官方接口依据：https://learn.microsoft.com/windows/win32/api/windows.graphics.capture.interop/nf-windows-graphics-capture-interop-igraphicscaptureiteminterop-createforwindow 和 https://learn.microsoft.com/en-us/uwp/api/windows.graphics.capture.direct3d11captureframepool.createfreethreaded 。
+
+## 2026-11-26 商店样本与本地标注
+
+用户确认当前“商店卡片完整可见”；用既有探针采集5秒，保存首帧。场景来源为用户，不由大模型识图。
+使用既有Tkinter/Pillow的静态标注窗口：先框游戏内容区域，再按从左到右顺序框完整卡片，可输入画面中的名称（不知道则留空）。不操作游戏、不读取全局输入，不联网。退出不保存时不生成标注；保存需至少1张卡、所有卡框在游戏区域内、非零面积、槽位唯一。数据保留private/i0，同一会话仅作调参候选，不能拆成独立测试集。
+JSON记录schema_version、原图SHA256、尺寸、capture_epoch、session_id、scene及人工来源、原像素ROI、slot、display_name、operator_id=null、状态及game_version未知项。框选及名称来自人工，不能当作算法正确识别。没有完整独立标注集前，不报告准确率或覆盖率。
+T00-A02-01：真实商店场景用户确认+采集摘要；A02-02：边界/反向框选/空框/越界校验合成测试；A02-03：本地人工标注、哈希绑定、写入后复验（待用户完成）。
