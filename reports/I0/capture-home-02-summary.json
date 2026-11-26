@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "kind": "real_wgc_probe",
+  "source": "WGC",
+  "capture_epoch": 182151432485700,
+  "frames": 205,
+  "first_to_last_acquisition_seconds": 4.9769141,
+  "acquired_fps_over_first_last": 40.98925476732661,
+  "adjacent_equal_hash_pairs": 0,
+  "changed_frame_transitions_per_second": 40.98925476732661,
+  "fully_near_black_frames": 0,
+  "dimensions": [
+    [
+      3840,
+      2077
+    ]
+  ],
+  "readback_hash_and_optional_save_ms": {
+    "n": 205,
+    "p50": 23.9217,
+    "p95": 25.6131,
+    "p99": 26.281232000000003,
+    "maximum": 62.317
+  },
+  "first_bmp_sha256": "264a56e99d6ea613de10e06451a107805e8c03666f1e9e3bd83fd2b71dbe8e2f",
+  "limits": [
+    "No warmup; smoke test only",
+    "Whole-window hash includes emulator chrome",
+    "No game-render latency, callback rate, game FPS or recognition measurement",
+    "Game scene and usable content require local human confirmation",
+    "Hash changes do not prove distinct game states; no image uploaded"
+  ]
+}

@@ -23,3 +23,12 @@ CaptureBackend 的 start/read/stop 独立于识别；显式选择窗口/实例�
 
 T00-A01–03 的真实验收按 PLAN 采样和端点执行；A05 按 source_audit 表逐项核查；A06 汇总版本、命令、环境、预期/实际、数据哈希、缺陷与门禁。
 上述调度测试均尚未运行；不替代 I5 T09/T14–17。无历史已交付功能，因此本次没有历史回归对象。
+
+## 2026-11-26 采集探针设计补充
+
+用户已授权可见雷电窗口采集及此前申请的少量本地样本保存（private/i0，上限2GiB）。本次只做主界面短采集，不自动进入游戏场景。
+原生CLI使用现有MSVC/SDK，无新依赖。list-sources仅枚举标题匹配雷电/LDPlayer的顶层窗口；capture显式指定HWND、时长（1–15秒）和全新输出目录；仅保存首帧BMP，其余输出时间/像素摘要CSV。图像不送入模型或外部服务。
+WGC使用CreateForWindow（Windows1903+）和CreateFreeThreaded（17763+），2帧池；单独采集进程无推理、无控制接口。旧SDK缺少互操作头时按微软公开ABI声明接口，不更改系统。运行时不支持则明确失败。
+每次运行新epoch；帧号递增，记录QPC单调纳秒、WGC时间、尺寸、完整窗口矩形（游戏内容ROI未校准）、source/validity。最大4096×4096；尺寸变化/窗口消失/最小化停止并报告，禁止沿用旧尺寸；Ctrl+C关闭会话与池。统计仅CPU可读帧及处理耗时，不冒充回调率或游戏FPS。
+T00-A01-01：现有工具链编译；A01-02：窗口枚举及无效HWND拒绝；A01-03：真实主界面短采集与重复退出；A01-04：本地样本尺寸/非黑统计/哈希。后三项不能替代完整后端对比、长时稳定性或商店识别。
+官方接口依据：https://learn.microsoft.com/windows/win32/api/windows.graphics.capture.interop/nf-windows-graphics-capture-interop-igraphicscaptureiteminterop-createforwindow 和 https://learn.microsoft.com/en-us/uwp/api/windows.graphics.capture.direct3d11captureframepool.createfreethreaded 。

@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-26",
+  "baseline_commit": "2198fa6",
+  "kind": "capture_probe_evidence",
+  "files": [
+    {
+      "path": "private/i0/home-20261126-01/first.bmp",
+      "bytes": 31902774,
+      "sha256": "ae67468bbf2349155358b6e7809d433e498b93863c90f06c7b389e64e35b934d",
+      "private": true,
+      "dimensions": [
+        3840,
+        2077
+      ],
+      "rgb_extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    {
+      "path": "private/i0/home-20261126-01/frames.csv",
+      "bytes": 16530,
+      "sha256": "f1508141ed414cde604b852d2a300098e9b128ff57b0b8666aa85fa61acb7653",
+      "private": true
+    },
+    {
+      "path": "private/i0/home-20261126-01/metadata.json",
+      "bytes": 184,
+      "sha256": "5f40a3d1b6fb0afc6fdaeee0dabe8d6ea0051a8df6a71f12d760598ec935ed56",
+      "private": true
+    },
+    {
+      "path": "private/i0/home-20261126-02/first.bmp",
+      "bytes": 31902774,
+      "sha256": "264a56e99d6ea613de10e06451a107805e8c03666f1e9e3bd83fd2b71dbe8e2f",
+      "private": true,
+      "dimensions": [
+        3840,
+        2077
+      ],
+      "rgb_extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    },
+    {
+      "path": "private/i0/home-20261126-02/frames.csv",
+      "bytes": 16431,
+      "sha256": "4228d7ea0d76134ebfd37641c89d4d5234c2bfcb68da8c3ffe84baccf7378995",
+      "private": true
+    },
+    {
+      "path": "private/i0/home-20261126-02/metadata.json",
+      "bytes": 184,
+      "sha256": "6c4e9ec45dda9032463e7bd53911ac1476d78977eaab55e2d855f0aec67faa7c",
+      "private": true
+    },
+    {
+      "path": "build/i0/capture.exe",
+      "bytes": 332800,
+      "sha256": "f5e6b8d39a301a02b33f05e0f9032d2777e6bcfea336ecc56ac54414e339defe",
+      "private": false
+    },
+    {
+      "path": "prototypes/i0/audit.py",
+      "bytes": 3284,
+      "sha256": "e1d5af3e70e7092f38053262b55022cb4557f4c2708a59612bbb0689848155e4",
+      "private": false
+    },
+    {
+      "path": "prototypes/i0/build_capture.ps1",
+      "bytes": 998,
+      "sha256": "097e8b6115265b8506f3fb39b8dc8dc8cbd017299a7ab96c8243bf64994f5c15",
+      "private": false
+    },
+    {
+      "path": "prototypes/i0/capture.cpp",
+      "bytes": 9239,
+      "sha256": "902bb907651134fe1b21a97fb34b7f1765b465390b8687d47d1ab8b9600e512b",
+      "private": false
+    },
+    {
+      "path": "prototypes/i0/README.md",
+      "bytes": 2479,
+      "sha256": "bb81712a917d11f1d50edfb780efc525fc99945190a6140fd6c862103d731e04",
+      "private": false
+    },
+    {
+      "path": "prototypes/i0/summarize_capture.py",
+      "bytes": 3068,
+      "sha256": "3f6b23cfbfc4237839a75f319cf1968224aa3a8eff1475a5c56654a6db9c1c3b",
+      "private": false
+    }
+  ],
+  "image_uploaded": false,
+  "user_confirmed_first_image": "correct game home screen"
+}

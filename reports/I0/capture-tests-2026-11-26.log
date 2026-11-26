@@ -1,0 +1,8 @@
+test_metrics_distinguish_acquisition_and_changes (test_capture_summary.SummaryTests.test_metrics_distinguish_acquisition_and_changes) ... ok
+test_no_frames_is_not_zero_latency (test_capture_summary.SummaryTests.test_no_frames_is_not_zero_latency) ... ok
+test_out_of_order_timestamps_rejected (test_capture_summary.SummaryTests.test_out_of_order_timestamps_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.015s
+
+OK
