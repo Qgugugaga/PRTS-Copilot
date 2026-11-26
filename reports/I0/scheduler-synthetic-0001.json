@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "synthetic_virtual_clock",
+  "scenarios": [
+    {
+      "change_interval_virtual_ms": 500,
+      "changes": 30,
+      "delayed_old_results": 29,
+      "known_stale_commits": 0,
+      "max_total_pending_for_two_kinds": 2,
+      "max_pending_per_kind": 1,
+      "history_length": 8,
+      "history_bound": 8,
+      "recovered": true,
+      "simulated_completion_after_stop_ms": 50
+    },
+    {
+      "change_interval_virtual_ms": 200,
+      "changes": 30,
+      "delayed_old_results": 29,
+      "known_stale_commits": 0,
+      "max_total_pending_for_two_kinds": 2,
+      "max_pending_per_kind": 1,
+      "history_length": 8,
+      "history_bound": 8,
+      "recovered": true,
+      "simulated_completion_after_stop_ms": 50
+    },
+    {
+      "change_interval_virtual_ms": 100,
+      "changes": 30,
+      "delayed_old_results": 29,
+      "known_stale_commits": 0,
+      "max_total_pending_for_two_kinds": 2,
+      "max_pending_per_kind": 1,
+      "history_length": 8,
+      "history_bound": 8,
+      "recovered": true,
+      "simulated_completion_after_stop_ms": 50
+    }
+  ],
+  "real_latency_ms": null,
+  "limits": "50ms is injected simulation timing, not measured performance; no real video input"
+}

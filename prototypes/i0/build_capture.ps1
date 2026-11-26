@@ -1,3 +1,4 @@
+param([ValidateSet('capture','ocr')][string]$Tool = 'capture')
 $ErrorActionPreference = 'Stop'
 $root = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 $vc = 'D:\Visual Studio 2017\VC\Tools\MSVC\14.16.27023'
@@ -8,7 +9,7 @@ New-Item -ItemType Directory -Force $output | Out-Null
 $compileArgs = @('/nologo','/std:c++17','/EHsc','/W4','/O2','/utf-8','/DWIN32_LEAN_AND_MEAN','/DNOMINMAX',
     "/I$vc\include", "/I$sdk\Include\$version\ucrt", "/I$sdk\Include\$version\shared",
     "/I$sdk\Include\$version\um", "/I$sdk\Include\$version\winrt", "/I$sdk\Include\$version\cppwinrt",
-    (Join-Path $PSScriptRoot 'capture.cpp'), "/Fo$output\capture.obj", "/Fe$output\capture.exe", '/link',
+    (Join-Path $PSScriptRoot "$Tool.cpp"), "/Fo$output\$Tool.obj", "/Fe$output\$Tool.exe", '/link',
     "/LIBPATH:$vc\lib\x64", "/LIBPATH:$sdk\Lib\$version\ucrt\x64", "/LIBPATH:$sdk\Lib\$version\um\x64",
     'd3d11.lib','dxgi.lib','windowsapp.lib','user32.lib')
 & "$vc\bin\Hostx64\x64\cl.exe" @compileArgs

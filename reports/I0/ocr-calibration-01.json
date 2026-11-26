@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "kind": "single_calibration_image_ocr",
+  "language": "zh-Hans-CN",
+  "image_sha256": "536864cabce6565f1eb4ac4a8265593971e42d55f9656ac2d671dacb4025a130",
+  "cards": [
+    {
+      "slot": 1,
+      "line_count": 1,
+      "recognize_ms": 40.3515,
+      "process_and_decode_wall_ms": 215.9191000100691,
+      "image_scale": 1,
+      "confidence": null,
+      "state": "Unverified",
+      "name_ground_truth_present": true,
+      "exact_normalized_line_match": false
+    },
+    {
+      "slot": 2,
+      "line_count": 5,
+      "recognize_ms": 28.9844,
+      "process_and_decode_wall_ms": 191.04629999492317,
+      "image_scale": 1,
+      "confidence": null,
+      "state": "Unverified",
+      "name_ground_truth_present": true,
+      "exact_normalized_line_match": false
+    },
+    {
+      "slot": 3,
+      "line_count": 1,
+      "recognize_ms": 20.567,
+      "process_and_decode_wall_ms": 181.22939998283982,
+      "image_scale": 1,
+      "confidence": null,
+      "state": "Unverified",
+      "name_ground_truth_present": true,
+      "exact_normalized_line_match": false
+    },
+    {
+      "slot": 4,
+      "line_count": 2,
+      "recognize_ms": 21.6834,
+      "process_and_decode_wall_ms": 183.25170001480728,
+      "image_scale": 1,
+      "confidence": null,
+      "state": "Unverified",
+      "name_ground_truth_present": true,
+      "exact_normalized_line_match": true
+    },
+    {
+      "slot": 5,
+      "line_count": 3,
+      "recognize_ms": 21.866,
+      "process_and_decode_wall_ms": 181.67970000649802,
+      "image_scale": 1,
+      "confidence": null,
+      "state": "Unverified",
+      "name_ground_truth_present": true,
+      "exact_normalized_line_match": true
+    }
+  ],
+  "accepted_operator_predictions": 0,
+  "independent_test_accuracy": null,
+  "coverage": null,
+  "whole_window": {
+    "slot": null,
+    "line_count": 41,
+    "recognize_ms": 236.935,
+    "process_and_decode_wall_ms": 473.32099999766797,
+    "image_scale": 1,
+    "confidence": null,
+    "state": "Unverified"
+  },
+  "name_evaluated_count": 5,
+  "name_exact_line_matches": 2,
+  "limits": [
+    "One calibration screenshot, manual card boxes; not independent test data",
+    "Variable-length card array, automatic layout detection not implemented",
+    "Raw OCR text remains private; no verified numeric fields or tiers",
+    "Cold process per ROI, no warmup; not real-time latency",
+    "No forced vocabulary matching, no LLM and no game actions"
+  ]
+}
