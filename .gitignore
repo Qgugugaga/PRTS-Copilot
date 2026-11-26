@@ -1,0 +1,15 @@
+# Local game data and generated artifacts must never enter Git.
+private/
+data/
+assets/
+models/
+logs/
+backup/
+.venv/
+.cache/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+build/
+dist/
