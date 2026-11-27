@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-27",
+  "kind": "metadata_only",
+  "package_count": 21,
+  "total_bytes": 107386287,
+  "wheel_tags_and_python": "Pass",
+  "active_dependency_constraints": "Pass",
+  "sha_format_and_official_host": "Pass",
+  "installed": false,
+  "downloaded": false,
+  "import_tests": "Not Run"
+}

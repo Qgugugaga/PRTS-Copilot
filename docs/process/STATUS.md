@@ -44,3 +44,7 @@
 分支codex/i0-research；原型及测试证据已提交67da4d4；本批前有效提交0d9a2ce（更早caad175/2198fa6/33d6bb1）。
 本批对应提交用 `git log -1 --format=fuller` 定位；证据构建由evidence_manifest_0004.json哈希关联，避免自引用提交号。
 本轮零依赖安装、零游戏输入、零截图外传。无用户签收记录；不能进入I1。
+
+## 2026-11-27 后续进展：待下载审计批准
+
+最新报告改为reports/I0/test_report_0005.md。固定RapidOCR3.10.0/ORT1.31.1及21个cp314兼容wheel候选，OpenCV约束4.x；107,386,287 bytes（102.41MiB），来源/哈希/依赖校验完成。具体DEP-I0-001见reports/I0/dependency_proposal_0001.md；仅申请下载和离线包内容审计，不安装或运行。模型大小仍未知；没有单独模型下载申请。B05缩小为实包/原生捆绑许可及模型验证待下载许可；I0仍BLOCKED。上次有效提交45a274f，本批提交见Git。

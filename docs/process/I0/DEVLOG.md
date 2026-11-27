@@ -39,3 +39,7 @@
 
 仅归档前一日实验/调查，未重写历史日期。Python源码AST、报告JSON、14仓库/62固定版本文件索引验证通过。首次临时核对命令漏写UTF-8而使用Windows默认GBK失败，修正核对命令编码后通过；产品源码未因此改动。记录archive-check-0004.json。git diff --check无错误（Git提示既有换行转换，不修改全局配置）。未发现capture/ocr进程；保留private样本与OCR输出，未删除任何用户文件。
 原型/测试证据单独提交67da4d4；随后提交新版指令、流程/研究/报告文档。私有数据109,509,521 bytes（约104.44MiB），3张原始BMP；Git跟踪列表中private/models/data/assets/.cache/build均为空。
+
+## 2026-11-27 依赖获取准备
+
+完成本机cp314/win_amd64标签、Requires-Python/活动依赖、官方wheel URL/大小/hash静态核验。初稿OpenCV5.1改为4.14.0.94以降低首次实验大版本风险，其余固定；21包共107386287字节。RapidOCR发布tag解引用bd941dae09da793e76c6ba15c7aaf40f8424232a；读取发行版模型/许可/配置及字典回退逻辑。ModelScope HEAD无Content-Length，大小不猜测。提出仅下载审计DEP-I0-001；无wheel/模型内容下载、无安装、无新游戏采样。本轮2项元数据Pass、1项Blocked、1项Not Run；历史22测试未重跑。
