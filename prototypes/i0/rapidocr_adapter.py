@@ -6,7 +6,7 @@ from pathlib import Path
 import time
 from ocr_runtime_guard import ROOT, local_file
 
-def build_engine(output_dir):
+def build_engine(output_dir, *, dictionary_root=ROOT/'private/i0/ocr-compare-0001'):
     start=time.perf_counter_ns()
     import numpy as np
     import cv2
@@ -63,9 +63,12 @@ def build_engine(output_dir):
                         'inputs':[{'name':i.name,'shape':i.shape,'type':i.type} for i in session.get_inputs()]}
     chars=sessions['Rec'].get_modelmeta().custom_metadata_map.get('character')
     if not chars or len(chars.splitlines())<2: raise RuntimeError('Embedded character dictionary missing')
+    output_dir=Path(output_dir).resolve(strict=True)
+    if not output_dir.is_relative_to(dictionary_root.resolve()):
+        raise ValueError('Dictionary output outside experiment directory')
     dictionary=output_dir/'embedded-character-dictionary.txt'
     dictionary.write_text(chars,encoding='utf-8')
-    local_file(dictionary,ROOT/'private/i0/ocr-compare-0001')
+    local_file(dictionary,dictionary_root)
     params={f'{k}.model_path':v for k,v in models.items()}
     params.update({'Global.model_root_dir':str(venv/'Lib/site-packages/rapidocr/models'),
                    'Rec.rec_keys_path':str(dictionary),'Global.log_level':'error',

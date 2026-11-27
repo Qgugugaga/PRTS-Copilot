@@ -87,3 +87,16 @@
 |真正第三方安装及本机比较|Not Run|属于A01/A03/A04后续，不伪装本门禁性能结果|
 
 静态调研已足以允许当前I0低风险设计/薄适配工作继续；**引入第三方仍受安装/许可审批，真实识别门禁仍缺独立样本、拒识和回放。** 后续若拟复用未审文件/模型/另一发布版，先补该对象审查，不继承本表的通过结论。I1–I7无实施授权。
+
+## 2026-11-27 动态 ROI 与混合识别复核
+
+T00-A00-R-R01。关键词 `MaaAssistantArknights avatar AvatarAnalyzer BattleImageAnalyzer`、`MaaFramework TemplateMatcher FeatureMatcher ORB ROI`、`Arknights Stronghold shop recognition`。重读固定提交源码与许可，检查两份递归树均未截断，纠正旧文件定位。功能与发布/维护状态沿用前文已固定证据。此次只读源，未下载外部图像、模型或发行包。
+
+|固定提交与位置|原理及素材|复用边界|
+|---|---|---|
+|[MaaAutoReverse d245c31](https://github.com/Ancientea/MaaAutoReverse/blob/d245c31e2483942c3765c2e7538a8beceba990c2/autoreverse/engine.py#L124)：`_split_into_six_regions`、`has_image_changed`、`wait_for_stability`、`run_ocr`|已知区域等分六槽，局部缩成64×64后做平均绝对差，稳定后调用OCR。依赖商店截图与OCR资源，六槽假设不覆盖本项目可变卡数。均值对小区域变化可能欠敏感，属推断。|目录及既有元数据未见明确许可。只比对行为和设计，不复制实现、词表、图片或运行自动操作。|
+|[MAA 1360106 BattlefieldMatcher](https://github.com/MaaAssistantArknights/MaaAssistantArknights/blob/13601068365fae3398e6ddc1edcd54b5333b1a65/src/MaaCore/Vision/Battle/BattlefieldMatcher.cpp#L76)、[BattleHelper](https://github.com/MaaAssistantArknights/MaaAssistantArknights/blob/13601068365fae3398e6ddc1edcd54b5333b1a65/src/MaaCore/Task/BattleHelper.cpp#L106)、`src/MaaCore/Config/Miscellaneous/AvatarCacheManager.cpp`、`src/MaaCore/Vision/Matcher.cpp`|先从部署标志定位，再偏移裁剪职业图标和头像。角色分组检索头像缓存并使用模板分数、冷却遮罩等配置；模板库与任务ROI参数都是依赖。稳定标记和身份信号分离适合本轮测试设计，部署卡与卫戍商店画面不同。|AGPL-3.0及README额外条款，图标/头像另查权利。只用设计证据，不运行BattleHelper控制链，不导入画像、任务JSON或源码。|
+|[MaaFramework 366b553 TemplateMatcher](https://github.com/MaaXYZ/MaaFramework/blob/366b5535a636283bba474afca0db974e4d91432e/source/MaaFramework/Vision/TemplateMatcher.cpp)、[FeatureMatcher](https://github.com/MaaXYZ/MaaFramework/blob/366b5535a636283bba474afca0db974e4d91432e/source/MaaFramework/Vision/FeatureMatcher.cpp)、[Recognizer](https://github.com/MaaXYZ/MaaFramework/blob/366b5535a636283bba474afca0db974e4d91432e/source/MaaFramework/Task/Component/Recognizer.cpp#L534)、`source/MaaFramework/Task/Context.cpp` 和 `PipelineTask.cpp`|模板：裁剪ROI、可选遮罩OpenCV匹配与候选分数。特征：局部描述子、KNN比率、RANSAC单应定位；I0用更窄的像素等比假设并单独计几何内点。ROI可引用前序或命名锚点，无结果则拒绝；`run_recognition_direct`接受指定图片。Pipeline调度包含执行路径，不能替代项目的最新帧合约。|LGPL-3.0，离线调用仅设计参考，后续接入另批。复用此前安装的OpenCV公共API，本次不装MaaFramework。|
+|[hongxue 217c5c8 ShopReader](https://github.com/bingyunhe/hongxue-stronghold-companion/blob/217c5c8951efea3f94b39a478d12ca539d61f325/src/ASPAssistant.Core/Services/ShopReader.cs)、`src/ASPAssistant.Tests/Services/ShopReaderTests.cs`|下部OCR定位收起控件及名称行，重复纵边缘估槽位间距，复查遗漏槽。测试覆盖缩放、空槽、重名与非商店。依赖可见控件、OCR及目录；不会证明本工具的实际精度。|Apache-2.0声明、LICENSE.upstream及NOTICE并存，游戏裁剪和模型权利另查。仅设计与用例参考。|
+
+初步对比：固定分区是低成本基准，面对槽位数变化风险高；OCR定位控件加卡缘可自适应，但冷/热成本需实测；先做OpenCV本地双锚点和重复边界，无有效锚点拒绝。只读预研将比较标准化同ROI的模板与ORB，按唯一人工核验身份打标签。未取得独立模板集前，同图对照只证明算法可用性。此次未执行任何外部项目，本机独立原型实测见报告0008。
