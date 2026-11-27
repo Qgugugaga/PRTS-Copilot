@@ -1,0 +1,25 @@
+Looking in links: d:\PRTS-Copilot\.cache\i0-deps\DEP-I0-001
+Processing d:\prts-copilot\.cache\i0-deps\dep-i0-001\certifi-2026.11.20-py3-none-any.whl (from -r D:\PRTS-Copilot\reports\I0\download-candidates-0001.txt (line 2))
+Processing d:\prts-copilot\.cache\i0-deps\dep-i0-001\charset_normalizer-3.5.3-cp314-cp314-win_amd64.whl (from -r D:\PRTS-Copilot\reports\I0\download-candidates-0001.txt (line 3))
+Processing d:\prts-copilot\.cache\i0-deps\dep-i0-001\colorama-0.4.6-py2.py3-none-any.whl (from -r D:\PRTS-Copilot\reports\I0\download-candidates-0001.txt (line 4))
+Processing d:\prts-copilot\.cache\i0-deps\dep-i0-001\colorlog-6.12.0-py3-none-any.whl (from -r D:\PRTS-Copilot\reports\I0\download-candidates-0001.txt (line 5))
+Processing d:\prts-copilot\.cache\i0-deps\dep-i0-001\flatbuffers-25.12.19-py2.py3-none-any.whl (from -r D:\PRTS-Copilot\reports\I0\download-candidates-0001.txt (line 6))
+Processing d:\prts-copilot\.cache\i0-deps\dep-i0-001\idna-3.20-py3-none-any.whl (from -r D:\PRTS-Copilot\reports\I0\download-candidates-0001.txt (line 7))
+Processing d:\prts-copilot\.cache\i0-deps\dep-i0-001\numpy-2.3.5-cp314-cp314-win_amd64.whl (from -r D:\PRTS-Copilot\reports\I0\download-candidates-0001.txt (line 8))
+Processing d:\prts-copilot\.cache\i0-deps\dep-i0-001\omegaconf-2.4.0-py3-none-any.whl (from -r D:\PRTS-Copilot\reports\I0\download-candidates-0001.txt (line 9))
+Processing d:\prts-copilot\.cache\i0-deps\dep-i0-001\onnxruntime-1.31.1-cp314-cp314-win_amd64.whl (from -r D:\PRTS-Copilot\reports\I0\download-candidates-0001.txt (line 10))
+Processing d:\prts-copilot\.cache\i0-deps\dep-i0-001\opencv_python_headless-4.14.0.94-cp37-abi3-win_amd64.whl (from -r D:\PRTS-Copilot\reports\I0\download-candidates-0001.txt (line 11))
+Processing d:\prts-copilot\.cache\i0-deps\dep-i0-001\packaging-26.4-py3-none-any.whl (from -r D:\PRTS-Copilot\reports\I0\download-candidates-0001.txt (line 12))
+Processing d:\prts-copilot\.cache\i0-deps\dep-i0-001\pillow-12.0.0-cp314-cp314-win_amd64.whl (from -r D:\PRTS-Copilot\reports\I0\download-candidates-0001.txt (line 13))
+Processing d:\prts-copilot\.cache\i0-deps\dep-i0-001\protobuf-7.36.2-cp310-abi3-win_amd64.whl (from -r D:\PRTS-Copilot\reports\I0\download-candidates-0001.txt (line 14))
+Processing d:\prts-copilot\.cache\i0-deps\dep-i0-001\pyclipper-1.4.0-cp314-cp314-win_amd64.whl (from -r D:\PRTS-Copilot\reports\I0\download-candidates-0001.txt (line 15))
+Processing d:\prts-copilot\.cache\i0-deps\dep-i0-001\pyyaml-6.0.4-cp314-cp314-win_amd64.whl (from -r D:\PRTS-Copilot\reports\I0\download-candidates-0001.txt (line 16))
+Processing d:\prts-copilot\.cache\i0-deps\dep-i0-001\rapidocr-3.10.0-py3-none-any.whl (from -r D:\PRTS-Copilot\reports\I0\download-candidates-0001.txt (line 17))
+Processing d:\prts-copilot\.cache\i0-deps\dep-i0-001\requests-2.34.2-py3-none-any.whl (from -r D:\PRTS-Copilot\reports\I0\download-candidates-0001.txt (line 18))
+Processing d:\prts-copilot\.cache\i0-deps\dep-i0-001\shapely-2.2.0-cp314-cp314-win_amd64.whl (from -r D:\PRTS-Copilot\reports\I0\download-candidates-0001.txt (line 19))
+Processing d:\prts-copilot\.cache\i0-deps\dep-i0-001\six-1.17.0-py2.py3-none-any.whl (from -r D:\PRTS-Copilot\reports\I0\download-candidates-0001.txt (line 20))
+Processing d:\prts-copilot\.cache\i0-deps\dep-i0-001\tqdm-4.70.1-py3-none-any.whl (from -r D:\PRTS-Copilot\reports\I0\download-candidates-0001.txt (line 21))
+Processing d:\prts-copilot\.cache\i0-deps\dep-i0-001\urllib3-2.8.0-py3-none-any.whl (from -r D:\PRTS-Copilot\reports\I0\download-candidates-0001.txt (line 22))
+Installing collected packages: flatbuffers, urllib3, tqdm, six, shapely, requests, rapidocr, pyyaml, pyclipper, protobuf, pillow, packaging, opencv-python-headless, onnxruntime, omegaconf, numpy, idna, colorlog, colorama, charset-normalizer, certifi
+
+Successfully installed certifi-2026.11.20 charset-normalizer-3.5.3 colorama-0.4.6 colorlog-6.12.0 flatbuffers-25.12.19 idna-3.20 numpy-2.3.5 omegaconf-2.4.0 onnxruntime-1.31.1 opencv-python-headless-4.14.0.94 packaging-26.4 pillow-12.0.0 protobuf-7.36.2 pyclipper-1.4.0 pyyaml-6.0.4 rapidocr-3.10.0 requests-2.34.2 shapely-2.2.0 six-1.17.0 tqdm-4.70.1 urllib3-2.8.0

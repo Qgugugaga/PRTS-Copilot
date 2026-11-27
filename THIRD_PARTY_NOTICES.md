@@ -1,6 +1,6 @@
 # I0 第三方候选与许可索引
 
-2026-11-27。范围：DEP-I0-001已下载供静态审计的21个固定wheel，**未安装、未集成、未发布**。这是本地研究清单，不能代替未来分发包必须携带的完整版权、LICENSE、NOTICE及源码提供材料。
+2026-11-27。范围：DEP-I0-001下载的21个固定wheel，已按DEP-I0-002限定审批安装至D:\PRTS-Copilot\.venv-i0-ocr，用于I0本机CPU实验。未来分发包的完整版权、LICENSE、NOTICE及源码提供材料仍待专项审查。
 
 所有精确版本、官方来源URL、大小及SHA256：reports/I0/dependency-metadata-0002.json。实包内许可原始路径、保存路径、哈希及原生文件：reports/I0/wheel-audit-0001.json。许可副本在D:\PRTS-Copilot\.cache\i0-deps\DEP-I0-001\audit-licenses-v2；原包未修改。历史audit-licenses目录保留，不作为最新匹配索引。
 
@@ -32,6 +32,8 @@ Flatbuffers官方补充：[v25.12.19/LICENSE](https://github.com/google/flatbuff
 
 模型分开审查：RapidOCR代码与PaddleOCR/Baidu等权利人的模型不是同一作品。MODEL_LICENSES覆盖本包三模型；实际SHA与固定发行版登记一致，见wheel-check-0001.json。该声明不延伸为训练集、字体、游戏截图或游戏数据库许可。
 
-采用前须确认DEP-I0-002的LGPL/GPL条件。本地实验拟保持原始动态库与声明，不修改第三方代码。未来EXE分发须审查LGPL对应源码和替换/重新链接/修改调试权利、MPL覆盖文件源码提供、GCC运行时例外适用前提，并保留版权/NOTICE；不能认为进程隔离或本地实验批准自动满足再分发义务。捆绑通用声明中不适用Windows/headless的组件不认定为实际携带。
+项目负责人在DEP-I0-002审批中确认了LGPL/GPL等条件下的本机使用。21个wheel照原样安装，保留原始动态库和声明。实际版本见reports/I0/install-step-04.log，包含创建环境时随解释器引导的pip25.2。未来EXE分发须审查LGPL对应源码和替换、重新链接及修改调试权利、MPL覆盖文件源码提供、GCC运行时例外适用前提，并保留版权和NOTICE。当前许可确认仅覆盖本机I0实验。
+
+安装后逐字节验证 `wheel-audit-0001.json` 索引的34个许可文件，全部SHA256一致，结果见 `ocr-benchmark-0001.json`。内嵌字典派生自已批准的识别ONNX，实验副本留在私人目录，文件哈希在报告索引中。
 
 仍未完成：所有捆绑资产逐对象权利/原生构建供应链及最终分发材料审查；不将静态完整性当作无漏洞保证。开源选型来源与排除项见reports/I0/oss_survey.md、oss_candidates.json；无许可候选没有代码/素材复用。

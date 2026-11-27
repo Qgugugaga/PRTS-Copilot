@@ -2,6 +2,8 @@
 
 2026-11-27；PENDING_USER_APPROVAL。前置下载 DEP-I0-001 已批准并完成；本申请尚未执行。
 
+后续记录 2026-11-27：用户以“DEP-I0-002 审批决定”限定批准本实验。上行保留提案初始状态。补充条件及实际执行命令以 docs/process/I0/DEP-I0-002_EXECUTION.md、install-0001.json 为准。
+
 ## 范围、来源与影响
 
 仅将已下载、实测哈希一致的21个wheel安装到新建 `D:\PRTS-Copilot\.venv-i0-ocr`，用于I0 CPU OCR可行性实验。版本/官方PyPI URL/字节/SHA256见 dependency-metadata-0002.json；实际包内容见 wheel-audit-0001.json；依赖闭包见 wheel-check-0001.json；固定安装输入为 download-candidates-0001.txt（批准后作为本次安装锁使用，不重新解析在线版本）。不另选版本，不从源码构建。

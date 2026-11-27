@@ -1,0 +1,189 @@
+{
+  "date": "2026-11-27",
+  "approval": "DEP-I0-002 APPROVED limited",
+  "executable": "D:\\Program Files\\Python3.14.0\\python.exe",
+  "python": "3.14.0",
+  "abi": "cp314-win_amd64",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "steps": [
+    {
+      "command": [
+        "D:\\Program Files\\Python3.14.0\\python.exe",
+        "-I",
+        "-B",
+        "-m",
+        "venv",
+        "D:\\PRTS-Copilot\\.venv-i0-ocr"
+      ],
+      "log": "reports/I0/install-step-01.log",
+      "exit_code": 0,
+      "observed_peak_bytes": 13046306
+    },
+    {
+      "command": [
+        "D:\\PRTS-Copilot\\.venv-i0-ocr\\Scripts\\python.exe",
+        "-I",
+        "-B",
+        "-m",
+        "pip",
+        "--isolated",
+        "--disable-pip-version-check",
+        "--require-virtualenv",
+        "install",
+        "--no-index",
+        "--require-hashes",
+        "--only-binary=:all:",
+        "--no-cache-dir",
+        "--no-compile",
+        "--no-deps",
+        "--find-links",
+        "D:\\PRTS-Copilot\\.cache\\i0-deps\\DEP-I0-001",
+        "-r",
+        "D:\\PRTS-Copilot\\reports\\I0\\download-candidates-0001.txt"
+      ],
+      "log": "reports/I0/install-step-02.log",
+      "exit_code": 0,
+      "observed_peak_bytes": 250584360
+    },
+    {
+      "command": [
+        "D:\\PRTS-Copilot\\.venv-i0-ocr\\Scripts\\python.exe",
+        "-I",
+        "-B",
+        "-m",
+        "pip",
+        "--isolated",
+        "--disable-pip-version-check",
+        "--require-virtualenv",
+        "check"
+      ],
+      "log": "reports/I0/install-step-03.log",
+      "exit_code": 0,
+      "observed_peak_bytes": 273461392
+    },
+    {
+      "command": [
+        "D:\\PRTS-Copilot\\.venv-i0-ocr\\Scripts\\python.exe",
+        "-I",
+        "-B",
+        "-m",
+        "pip",
+        "--isolated",
+        "--disable-pip-version-check",
+        "--require-virtualenv",
+        "list",
+        "--format=json"
+      ],
+      "log": "reports/I0/install-step-04.log",
+      "exit_code": 0,
+      "observed_peak_bytes": 273461392
+    }
+  ],
+  "status": "Pass",
+  "errors": [],
+  "preflight": "Pass",
+  "wheel_count": 21,
+  "active_requirements": [
+    {
+      "package": "rapidocr",
+      "requirement": "pyclipper>=1.2.0"
+    },
+    {
+      "package": "rapidocr",
+      "requirement": "opencv-python-headless>=4.5.1.48"
+    },
+    {
+      "package": "rapidocr",
+      "requirement": "numpy<3.0.0,>=1.19.5"
+    },
+    {
+      "package": "rapidocr",
+      "requirement": "six>=1.15.0"
+    },
+    {
+      "package": "rapidocr",
+      "requirement": "Shapely!=2.0.4,>=1.7.1"
+    },
+    {
+      "package": "rapidocr",
+      "requirement": "PyYAML"
+    },
+    {
+      "package": "rapidocr",
+      "requirement": "Pillow"
+    },
+    {
+      "package": "rapidocr",
+      "requirement": "tqdm"
+    },
+    {
+      "package": "rapidocr",
+      "requirement": "omegaconf!=2.2.1"
+    },
+    {
+      "package": "rapidocr",
+      "requirement": "requests"
+    },
+    {
+      "package": "rapidocr",
+      "requirement": "colorlog"
+    },
+    {
+      "package": "onnxruntime",
+      "requirement": "flatbuffers"
+    },
+    {
+      "package": "onnxruntime",
+      "requirement": "numpy>=1.21.6"
+    },
+    {
+      "package": "onnxruntime",
+      "requirement": "packaging"
+    },
+    {
+      "package": "onnxruntime",
+      "requirement": "protobuf>=4.25.8"
+    },
+    {
+      "package": "opencv-python-headless",
+      "requirement": "numpy>=2; python_version >= \"3.9\""
+    },
+    {
+      "package": "shapely",
+      "requirement": "numpy>=1.26"
+    },
+    {
+      "package": "tqdm",
+      "requirement": "colorama; platform_system == \"Windows\""
+    },
+    {
+      "package": "omegaconf",
+      "requirement": "PyYAML>=5.1.0"
+    },
+    {
+      "package": "requests",
+      "requirement": "charset_normalizer<4,>=2"
+    },
+    {
+      "package": "requests",
+      "requirement": "idna<4,>=2.5"
+    },
+    {
+      "package": "requests",
+      "requirement": "urllib3<3,>=1.26"
+    },
+    {
+      "package": "requests",
+      "requirement": "certifi>=2023.5.7"
+    },
+    {
+      "package": "colorlog",
+      "requirement": "colorama; sys_platform == \"win32\""
+    }
+  ],
+  "lock_sha256": "a446c6150d54abf82965230498656b5f47f1695ca652851a8e45a2fe79820a94",
+  "expanded_bytes": 260899944,
+  "free_disk_bytes": 386546241536,
+  "disk_bytes": 273461392,
+  "pyvenv_cfg": "home = D:\\Program Files\\Python3.14.0\ninclude-system-site-packages = false\nversion = 3.14.0\nexecutable = D:\\Program Files\\Python3.14.0\\python.exe\ncommand = D:\\Program Files\\Python3.14.0\\python.exe -m venv D:\\PRTS-Copilot\\.venv-i0-ocr\n"
+}

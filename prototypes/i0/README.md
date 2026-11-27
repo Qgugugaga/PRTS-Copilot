@@ -69,3 +69,5 @@ python -B prototypes/i0/scheduler_benchmark.py
 
 TEMP目录需预先存在；变量只影响当前进程会话，不修改系统。22个测试是合成/离线不变量验证；500/200/100ms及恢复+50ms是虚拟时钟注入，不是游戏速度/实时延迟。调度器为单所有者模型，检测器提供changed/reliable/stable；未连接真实变化检测或视觉输出。
 复现环境/父用例状态及历史失败见reports/I0/test_report_0004.md。新增第三方依赖先按oss_survey及PLAN审批；不能因本README可运行基线就跳过开源选型或真实样本验证。
+
+DEP-I0-002 已限定批准 RapidOCR CPU 离线实验。复现使用 `.venv-i0-ocr\Scripts\python.exe -I -B prototypes/i0/rapidocr_benchmark.py --output D:\PRTS-Copilot\private\i0\ocr-compare-0001\<新子目录>`。工作进程日志和OCR原文留在该子目录。使用既有商店校准图与人工框。逐项安装及版本证据见 `reports/I0/install-0001.json`、`reports/I0/install-step-04.log`。报告0007记录原始样本索引和测量口径。

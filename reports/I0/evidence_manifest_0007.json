@@ -1,0 +1,128 @@
+{
+  "date": "2026-11-27",
+  "base_commit": "9ce8600",
+  "phase": "I0 BLOCKED",
+  "files": [
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "7185e02d468716b51208a0bb680ec65c8c0200545f9eeff7d8bf3c436b668e8f",
+      "bytes": 3458
+    },
+    {
+      "path": "docs/process/CHANGELOG.md",
+      "sha256": "fe1840f2a75b557a80ba6c0e1bb3c8ab08aebcecf5200b6be1b88198792e3e37",
+      "bytes": 3215
+    },
+    {
+      "path": "docs/process/CHANGES.md",
+      "sha256": "b3e0e7e83500562fbf8c0c1dd803fec8d93d98d349c07e1208697d5baf60fce7",
+      "bytes": 2076
+    },
+    {
+      "path": "docs/process/DECISIONS.md",
+      "sha256": "f16503d8418d0d2e9af3e10b18bb6a9590a0cb679a1696acbcb8f44f4f30d008",
+      "bytes": 6302
+    },
+    {
+      "path": "docs/process/I0/DEP-I0-002_EXECUTION.md",
+      "sha256": "7b6c004b6c874ea748241baf7d23705d0da8b95044701177873dd6df94c40652",
+      "bytes": 7045
+    },
+    {
+      "path": "docs/process/I0/DEVLOG.md",
+      "sha256": "185c4f347e3494f102aa5c85fd20334626cb9a02d535dcecd774341ab32b5764",
+      "bytes": 7803
+    },
+    {
+      "path": "docs/process/I0/PLAN.md",
+      "sha256": "f40f8156e0126e657ea4861f953fb0841c3fb81c97ead7ddfbec8bf652e36055",
+      "bytes": 8337
+    },
+    {
+      "path": "docs/process/STATUS.md",
+      "sha256": "23f3ac551209c9d54e6c654b3cadb3403b495ce039026adc96670d450daae1ce",
+      "bytes": 5896
+    },
+    {
+      "path": "prototypes/i0/README.md",
+      "sha256": "d6885a1bc69344716c9d712ab05359d7758c79b4eb71bfe46fdd38cb7117f8cf",
+      "bytes": 6033
+    },
+    {
+      "path": "prototypes/i0/ocr_runtime_guard.py",
+      "sha256": "dac0a0554760e48cf291880f5f704c763fa4f182307321fc62f2a0f8b741732d",
+      "bytes": 4179
+    },
+    {
+      "path": "prototypes/i0/rapidocr_adapter.py",
+      "sha256": "87f2a84c584310c2f00cb405b765f696d8505286fa4afc7892e0a36d3f614bf9",
+      "bytes": 6171
+    },
+    {
+      "path": "prototypes/i0/rapidocr_benchmark.py",
+      "sha256": "bef5ce43dc762838668945d85d61e80918f417ff4cb1d5c181c8540b5f9806bd",
+      "bytes": 9954
+    },
+    {
+      "path": "reports/I0/dependency_proposal_0002.md",
+      "sha256": "fbdb606c1a9550904335480c0099b37f41b37658ff29306322eab219c42c2911",
+      "bytes": 4666
+    },
+    {
+      "path": "reports/I0/install-0001.json",
+      "sha256": "eed8965f0931ca59aabd9192a0d3e7617129d6bc6791681efdcd9f7bce580758",
+      "bytes": 4778
+    },
+    {
+      "path": "reports/I0/install-step-01.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "reports/I0/install-step-02.log",
+      "sha256": "80821f67ebf995bdea68d6c04b3b23cb438aece057eda481d7edf5710c66347c",
+      "bytes": 4193
+    },
+    {
+      "path": "reports/I0/install-step-03.log",
+      "sha256": "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf",
+      "bytes": 31
+    },
+    {
+      "path": "reports/I0/install-step-04.log",
+      "sha256": "cbcab8f8a333a7f0a7abadf4b055b3634f6b69306fa7d7d14e4a772d254ea2e9",
+      "bytes": 948
+    },
+    {
+      "path": "reports/I0/install_dep002.py",
+      "sha256": "4908b2801bcd58745cb21d26c0c086a9252aad73dfdd45caa6669cedb7fce82f",
+      "bytes": 7193
+    },
+    {
+      "path": "reports/I0/ocr-benchmark-0001.json",
+      "sha256": "d325cd5da3b1f37305aa68fb10aaa3a714d17020e8efaed4536cabe7a26b9ac3",
+      "bytes": 16201
+    },
+    {
+      "path": "reports/I0/summarize_dep002.py",
+      "sha256": "754de2c31938660d40c585131a6fc82a3dba737b113ddb2bd076d6266c72f486",
+      "bytes": 9241
+    },
+    {
+      "path": "reports/I0/test_report_0007.md",
+      "sha256": "39735afea69621b214ad20bb311fb9299643be3b23f86b3fea1cf655a6971910",
+      "bytes": 8010
+    },
+    {
+      "path": "reports/I0/tests-0007.log",
+      "sha256": "9da7f46933aa3e7f4432c3c5ef54928cd9a20721d4a6b74fcd3f110db8e392a0",
+      "bytes": 3008
+    },
+    {
+      "path": "tests/i0/test_ocr_runtime_guard.py",
+      "sha256": "7ccd9c9bc5f9161bbd8bed30b071a0b51d1b316045ec7761ac3b4bc267aead80",
+      "bytes": 1117
+    }
+  ],
+  "private_evidence_index": "reports/I0/ocr-benchmark-0001.json#private_evidence"
+}

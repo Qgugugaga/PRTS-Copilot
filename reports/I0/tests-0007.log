@@ -1,0 +1,30 @@
+test_card_outside_game_rejected (test_annotation.AnnotationTests.test_card_outside_game_rejected) ... ok
+test_duplicate_slots_rejected (test_annotation.AnnotationTests.test_duplicate_slots_rejected) ... ok
+test_empty_rectangle_rejected (test_annotation.AnnotationTests.test_empty_rectangle_rejected) ... ok
+test_reverse_drag_and_clamp_to_original_pixels (test_annotation.AnnotationTests.test_reverse_drag_and_clamp_to_original_pixels) ... ok
+test_valid_unknown_card (test_annotation.AnnotationTests.test_valid_unknown_card) ... ok
+test_metrics_distinguish_acquisition_and_changes (test_capture_summary.SummaryTests.test_metrics_distinguish_acquisition_and_changes) ... ok
+test_no_frames_is_not_zero_latency (test_capture_summary.SummaryTests.test_no_frames_is_not_zero_latency) ... ok
+test_out_of_order_timestamps_rejected (test_capture_summary.SummaryTests.test_out_of_order_timestamps_rejected) ... ok
+test_file_boundary_rejects_existing_outside_file (test_ocr_runtime_guard.OfflineGuardTests.test_file_boundary_rejects_existing_outside_file) ... ok
+test_over_budget_stops (test_ocr_runtime_guard.OfflineGuardTests.test_over_budget_stops) ... ok
+test_python_socket_access_denied_before_resolution (test_ocr_runtime_guard.OfflineGuardTests.test_python_socket_access_denied_before_resolution) ... ok
+test_changed_image_rejected (test_sample_binding.BindingTests.test_changed_image_rejected) ... ok
+test_unknown_remains_unknown (test_sample_binding.BindingTests.test_unknown_remains_unknown) ... ok
+test_wrong_epoch_rejected (test_sample_binding.BindingTests.test_wrong_epoch_rejected) ... ok
+test_A04_01_fast_refresh_and_recovery (test_scheduler.SchedulerTests.test_A04_01_fast_refresh_and_recovery) ... ok
+test_A04_02_out_of_order_same_revision (test_scheduler.SchedulerTests.test_A04_02_out_of_order_same_revision) ... ok
+test_A04_03_display_revalidates (test_scheduler.SchedulerTests.test_A04_03_display_revalidates) ... ok
+test_A04_04_epoch_view_isolation (test_scheduler.SchedulerTests.test_A04_04_epoch_view_isolation) ... ok
+test_A04_05_unreliable_timeout_and_duplicate (test_scheduler.SchedulerTests.test_A04_05_unreliable_timeout_and_duplicate) ... ok
+test_A04_06_bounds_and_bad_input (test_scheduler.SchedulerTests.test_A04_06_bounds_and_bad_input) ... ok
+test_stable_new_frame_does_not_starve_slow_result (test_scheduler.SchedulerTests.test_stable_new_frame_does_not_starve_slow_result) ... ok
+test_unstable_frame_invalidates_unfinished_work (test_scheduler.SchedulerTests.test_unstable_frame_invalidates_unfinished_work) ... ok
+test_numeric_fields_never_merge_or_repair (test_text_fields.TextFieldTests.test_numeric_fields_never_merge_or_repair) ... ok
+test_roman_unicode_and_ambiguous_inputs (test_text_fields.TextFieldTests.test_roman_unicode_and_ambiguous_inputs) ... ok
+test_variable_card_counts (test_text_fields.TextFieldTests.test_variable_card_counts) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.065s
+
+OK
