@@ -23,7 +23,10 @@ class ShopLocator:
     MIN_SCORE = .75
     MIN_EDGE_PERSISTENCE = .55
 
-    def __init__(self, reference):
+    def __init__(self, reference, profile='v1'):
+        if profile not in ('v1','v2'):
+            raise ValueError('Unsupported locator profile')
+        self.profile=profile
         ref = cv2.resize(self._gray(reference), (self.WIDTH, self.HEIGHT), interpolation=cv2.INTER_AREA)
         self.templates = tuple(ref[y0:y1, x0:x1].copy() for x0,y0,x1,y1 in self.ANCHORS)
 
@@ -55,7 +58,9 @@ class ShopLocator:
         work = cv2.resize(self._gray(image), (self.WIDTH,round(height*factor)), interpolation=cv2.INTER_AREA)
         hits = [self._find(work,t,r) for t,r in zip(self.templates,self.SEARCH)]
         scores = tuple(round(h[0],5) for h in hits)
-        if min(scores) < self.MIN_SCORE:
+        # If a compact viewport blurs the title, require stronger corroboration from the shop control.
+        weak_title_supported = self.profile=='v2' and scores[0]>=.70 and scores[1]>=.90
+        if min(scores) < self.MIN_SCORE and not weak_title_supported:
             return Layout(scores=scores, reason='anchor_missing')
         centers = np.asarray([(x+w)/2 for x,_,w,_ in self.ANCHORS]), np.asarray([(y+h)/2 for _,y,_,h in self.ANCHORS])
         p0,p1 = (np.asarray(item[1]) for item in hits)
@@ -76,6 +81,8 @@ class ShopLocator:
             for island in np.split(peaks,np.flatnonzero(np.diff(peaks)>9)+1):
                 if 1 <= len(island) <= 14:
                     separators.append(int(round(np.average(island,weights=edge[island])))+181)
+        if self.profile=='v2':
+            separators=coherent_separators(separators)
         if len(separators) < 3 or not all(77 <= b-a <= 151 for a,b in zip(separators,separators[1:])):
             return Layout(scores=scores, reason='card_edges_unreliable')
         # Locate the upper edge across the inferred row. The low boundary is constrained by the shop control.
@@ -95,6 +102,22 @@ class ShopLocator:
         if any(a>=c or b>=d for a,b,c,d in (*boxes,watch)):
             return Layout(scores=scores,reason='out_of_frame')
         return Layout(boxes,watch,scores,'shop_candidate')
+
+
+def coherent_separators(edges):
+    """An extra outer edge can bracket a short gap, but multiple conflicts remain ambiguous."""
+    widths=np.diff(edges)
+    if len(widths)<3:
+        return edges
+    pitch=float(np.median(widths))
+    suspect=[i for i,width in enumerate(widths) if not .78*pitch<=width<=1.22*pitch]
+    if not suspect:
+        return edges
+    if suspect==[0] and widths[0]<.78*pitch:
+        return edges[1:]
+    if suspect==[len(widths)-1] and widths[-1]<.78*pitch:
+        return edges[:-1]
+    return []
 
 
 def watch_pixels(image, layout):

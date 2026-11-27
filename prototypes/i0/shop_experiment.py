@@ -30,7 +30,7 @@ def names_only(text):
     return ''.join(unicodedata.normalize('NFKC',text).split())
 
 
-def run(output, methods, run_windows, use_holdout):
+def run(output, methods, run_windows, held_name, profile, process_configuration):
     import cv2
     import numpy as np
     from scheduler import Scheduler
@@ -41,19 +41,23 @@ def run(output, methods, run_windows, use_holdout):
 
     cv2.setNumThreads(1)
     cv2.setRNGSeed(0)
-    raw = {'roi': {}, 'methods': {}, 'scheduler': {}, 'inputs': {}}
+    raw = {'roi': {}, 'methods': {}, 'scheduler': {}, 'inputs': {}, 'process_configuration':process_configuration}
     output.mkdir(exist_ok=False,parents=True)
     results = output/'raw.json'
 
     def save():
         results.write_text(json.dumps(raw,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-        bounded()
+        check_storage()
 
-    def bounded():
-        resource_sample()
+    def check_storage():
         total=budget_bytes()+sum(p.stat().st_size for p in DESTINATION.rglob('*') if p.is_file())
         if total>BUDGET:
             raise RuntimeError('Combined 1GiB experiment disk cap exceeded')
+        raw['experiment_bytes_observed']=total
+
+    def bounded():
+        resource_sample()
+        check_storage()
 
     def timed(operation, repeats=20, warmup=3):
         bounded()
@@ -104,8 +108,10 @@ def run(output, methods, run_windows, use_holdout):
                                        ('shop_roi.py','vision_methods.py','shop_experiment.py','rapidocr_adapter.py')},
                       'command':[sys.executable,*sys.orig_argv[1:]],'python':sys.version.split()[0],
                       'opencv':cv2.__version__}
-        raw['config']={'anchors':ShopLocator.ANCHORS,'anchor_scale_grid':ShopLocator.SCALES,
+        raw['config']={'profile':profile,'anchors':ShopLocator.ANCHORS,'anchor_scale_grid':ShopLocator.SCALES,
                        'anchor_threshold':ShopLocator.MIN_SCORE,'edge_persistence':ShopLocator.MIN_EDGE_PERSISTENCE,
+                       'weak_title_high_control': [.70,.90] if profile=='v2' else None,
+                       'pitch_ratio': [.78,1.22] if profile=='v2' else None,
                        'identity_threshold':TEMPLATE_MIN,'target_threshold':TARGET_MIN,'name_band': [.24,.74,.95,.90]}
         base_name='shop-20261126-01'
         sample=PRIVATE/base_name
@@ -113,7 +119,7 @@ def run(output, methods, run_windows, use_holdout):
         base=read(base_name)
         truth=json.loads((sample/'annotation.json').read_text(encoding='utf-8'))['cards']
         raw['inputs'][base_name]['annotation_sha256']=sha(sample/'annotation.json')
-        locator=ShopLocator(base)
+        locator=ShopLocator(base,profile)
         calibration=check('calibration',base,len(truth),'real_calibration',truth)
         for negative in ('home-20261126-01','home-20261126-02'):
             check(negative,read(negative),0,'real_home')
@@ -131,18 +137,22 @@ def run(output, methods, run_windows, use_holdout):
         check('one_card_removed',fewer,len(truth)-1,'derived')
         animation=cv2.GaussianBlur(small,(15,15),4)
         check('blurred_transition',animation,0,'derived')
-        held_name='shop-20261127-independent-01'
         holdout=None
         held_truth=None
         held_layout=None
-        if use_holdout:
+        if held_name is not None:
+            if Path(held_name).name!=held_name or held_name==base_name:
+                raise ValueError('Holdout must be a different local sample directory name')
             holdout=read(held_name)
             held_ann=PRIVATE/held_name/'annotation.json'
             if held_ann.exists():
                 validate_sample(held_ann.parent)
                 held_truth=json.loads(held_ann.read_text(encoding='utf-8'))['cards']
                 raw['inputs'][held_name]['annotation_sha256']=sha(held_ann)
-            held_layout=check('independent',holdout,len(held_truth) if held_truth else None,'real_held_out',held_truth)
+            previously_seen=held_name=='shop-20261127-independent-01' and profile=='v2'
+            cohort='seen_failure_regression' if previously_seen else 'independent'
+            held_layout=check(cohort,holdout,len(held_truth) if held_truth else None,
+                              'real_regression' if previously_seen else 'real_held_out',held_truth)
         if not calibration.cards or not raw['roi']['calibration']['pass']:
             raw['block']='Calibration geometry failed. Identity scoring not started.'
             return
@@ -176,8 +186,8 @@ def run(output, methods, run_windows, use_holdout):
         orb=FeatureMatcher(references)
         band=(.24,.74,.95,.90)
         samples=[('calibration',base,calibration,truth)]
-        if held_layout and held_layout.cards and held_truth and raw['roi']['independent']['pass']:
-            samples.append(('independent',holdout,held_layout,held_truth))
+        if held_layout and held_layout.cards and held_truth and raw['roi'][cohort]['pass']:
+            samples.append((cohort,holdout,held_layout,held_truth))
 
         def compare(key, cohort, inputs, expected, algo, *, repeats=15, preprocess=lambda a:a, frame=None):
             prepared=[preprocess(a) for a in inputs]
@@ -186,6 +196,8 @@ def run(output, methods, run_windows, use_holdout):
             _, total=timed(full,repeats,2)
             raw['methods'][f'{key}/{cohort}']={'algorithm_ms':duration,'crop_preprocessing_and_algorithm_ms':total,
                                               'expected':expected,'result':result}
+            if key in ('A','B'):
+                raw['methods'][f'{key}/{cohort}']['gallery_contains_truth']=[n in references for n in expected]
             if frame is not None:
                 _, end_to_end=timed(lambda:[algo(preprocess(crop(frame,b))) for b in locator.locate(frame).cards],repeats,2)
                 raw['methods'][f'{key}/{cohort}']['roi_to_output_ms']=end_to_end
@@ -203,6 +215,24 @@ def run(output, methods, run_windows, use_holdout):
         compare('A','derived',perturbed,names,lambda p:template_identify(p,references),preprocess=portrait)
         compare('B','derived',perturbed,names,orb.identify,preprocess=portrait)
         compare('C','derived',perturbed,[n==target for n in names],lambda p:template_score(p,references[target])>=TARGET_MIN,preprocess=portrait)
+
+        def target_present(frame, layout):
+            return any(template_score(portrait(crop(frame,b)),references[target])>=TARGET_MIN for b in layout.cards)
+
+        absent=base.copy()
+        target_box=calibration.cards[1]
+        tile=crop(absent,target_box)
+        fraction(tile,(.12,.10,.90,.70))[:]=96
+        seen=target_present(base,calibration)
+        missing=not target_present(absent,calibration)
+        s=Scheduler()
+        s.observe(1,0); old=s.take('target'); s.commit(old,seen,1)
+        s.observe(2,100,changed=changed(watch_pixels(base,calibration),watch_pixels(absent,calibration)),stable=False)
+        invalid=s.display('target',100) is None and not s.commit(old,True,101)
+        s.observe(3,200,changed=False); s.commit(s.take('target'),not missing,201)
+        raw['scheduler']['pixel_target']={'seen_before':seen,'absent_after':missing,'stale_rejected':invalid,
+                                           'recovered_to_absent':s.display('target',201) is False}
+        save()
 
         if run_windows:
             out=output/'windows'; out.mkdir()
@@ -255,7 +285,10 @@ if __name__=='__main__':
     parser.add_argument('output',type=Path)
     parser.add_argument('--methods',action='store_true')
     parser.add_argument('--windows',action='store_true')
-    parser.add_argument('--holdout',action='store_true')
+    samples=parser.add_mutually_exclusive_group()
+    samples.add_argument('--holdout',action='store_true',help='Use the first independent sample (v2 regression)')
+    samples.add_argument('--holdout-sample',help='Use a separate local sample by directory name')
+    parser.add_argument('--profile',choices=('v1','v2'),default='v1')
     args=parser.parse_args()
     output=args.output.resolve()
     if output==DESTINATION or not output.is_relative_to(DESTINATION) or output.exists():
@@ -263,5 +296,7 @@ if __name__=='__main__':
     if Path(sys.prefix).resolve()!=ROOT/'.venv-i0-ocr':
         parser.error('Use the approved .venv-i0-ocr')
     resource_sample()
-    print(json.dumps(configure_process()))
-    run(output,args.methods,args.windows,args.holdout)
+    configuration=configure_process()
+    print(json.dumps(configuration))
+    held_name='shop-20261127-independent-01' if args.holdout else args.holdout_sample
+    run(output,args.methods,args.windows,held_name,args.profile,configuration)
