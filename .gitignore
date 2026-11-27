@@ -6,6 +6,7 @@ models/
 logs/
 backup/
 .venv/
+.venv-i0-ocr/
 .cache/
 __pycache__/
 *.py[cod]

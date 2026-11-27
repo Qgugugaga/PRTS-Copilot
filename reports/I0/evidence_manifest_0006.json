@@ -1,0 +1,84 @@
+{
+  "date": "2026-11-27",
+  "base_commit": "182dee9",
+  "stage": "I0 BLOCKED",
+  "scope": "DEP-I0-001 download/static audit; DEP-I0-002 pending",
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "75739c8a61eb8a6053a92d796fb7bc86d3a61d150d545f2e0443ee48238bd37d",
+      "bytes": 186
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "c45737543d09e1e4df34b40ce15dbdb8034c5e1121104b588ed6dad9ce7ac0c8",
+      "bytes": 3189
+    },
+    {
+      "path": "docs/process/CHANGELOG.md",
+      "sha256": "5c97d3a40669a246355abeb21d46a8f1cd452880a9d6035df499b50c126cf6b0",
+      "bytes": 2854
+    },
+    {
+      "path": "docs/process/DECISIONS.md",
+      "sha256": "d69e9a657ed8bccdd763323d08a08dc8b421b6c3fc1dc34590cadc58bf734fdc",
+      "bytes": 5544
+    },
+    {
+      "path": "docs/process/I0/DEVLOG.md",
+      "sha256": "9572d5c443630ea971d57da6fde34b8189d867b4a0de595287d86f6595a54d55",
+      "bytes": 6997
+    },
+    {
+      "path": "docs/process/I0/PLAN.md",
+      "sha256": "5acad66590e91f9ba90d965f8aa34f60a6d0565d6072ba379b042e748a27dc0e",
+      "bytes": 7471
+    },
+    {
+      "path": "docs/process/STATUS.md",
+      "sha256": "29abb2104561dfa1a340a953a84ddb59748a6740ee4c157dd50e880b339e67ab",
+      "bytes": 6134
+    },
+    {
+      "path": "reports/I0/audit_wheels_0001.py",
+      "sha256": "07ebafba6f55009793f07e6741a862edb6b458fee1137a6bde4e8ae6ce2298c9",
+      "bytes": 7700
+    },
+    {
+      "path": "reports/I0/check_wheels_0001.py",
+      "sha256": "ba4f126eb5dd36ef996dc3f71ee9f2c23c95ca05c4104aee24eb0d64896102f1",
+      "bytes": 2929
+    },
+    {
+      "path": "reports/I0/dependency_proposal_0001.md",
+      "sha256": "e651bb423642d72d54c0a6ae716a43843d4d01ccc30034276b8bd0ef04459e3f",
+      "bytes": 5223
+    },
+    {
+      "path": "reports/I0/dependency_proposal_0002.md",
+      "sha256": "acde12448084d92dcd4a821f1a30eaea5f2314eaaaec69dd485e0ff86590e1ff",
+      "bytes": 4437
+    },
+    {
+      "path": "reports/I0/test_report_0006.md",
+      "sha256": "2edab7a7fa143f7db763e42479e97549da94e2fc5e8dde11ae34205802a97bfc",
+      "bytes": 4682
+    },
+    {
+      "path": "reports/I0/wheel-audit-0001.json",
+      "sha256": "85080a1f9fb49ed8eeb4c14921b1dbc8378edbc054768b3529ee35d926b5632a",
+      "bytes": 30382
+    },
+    {
+      "path": "reports/I0/wheel-check-0001.json",
+      "sha256": "3b1cb807c1831b733cb6111801aa9cd28c7cbcc88e3bbe269ad14555f7bc12ac",
+      "bytes": 3995
+    }
+  ],
+  "external_license": {
+    "upstream": "https://github.com/google/flatbuffers/blob/v25.12.19/LICENSE",
+    "git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+    "local": ".cache/i0-deps/DEP-I0-001/audit-licenses/flatbuffers-upstream-LICENSE.txt",
+    "sha256": "8c6db340475136df3c1201d458fa5755698eace76e510471ecc9d857d6083dac"
+  }
+}

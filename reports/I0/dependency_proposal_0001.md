@@ -2,6 +2,8 @@
 
 日期2026-11-27；状态PENDING_USER_APPROVAL；只涉及I0。安装/运行尚未批准。
 
+后续记录2026-11-27：用户回复“批准下载”，本申请下载/静态审计范围获批并已执行；以上初始状态保留作历史。完成证据见test_report_0006.md。安装/运行仍未批准，另见DEP-I0-002。
+
 ## 本次具体申请
 
 从官方PyPI元数据列出的 files.pythonhosted.org URL 下载下表21个固定wheel，保存到 D:\PRTS-Copilot\.cache\i0-deps\DEP-I0-001。总计107,386,287 bytes（102.41 MiB），每个文件完整URL、大小及SHA256见 dependency-metadata-0002.json。仅获取指定文件；哈希不符/大小超限即停止，不替换版本、不执行源码构建。

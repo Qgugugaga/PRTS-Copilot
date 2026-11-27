@@ -1,0 +1,164 @@
+{
+  "date": "2026-11-27",
+  "kind": "actual_wheel_static_check",
+  "python": "3.14.0",
+  "environment": {
+    "implementation_name": "cpython",
+    "implementation_version": "3.14.0",
+    "os_name": "nt",
+    "platform_machine": "AMD64",
+    "platform_release": "11",
+    "platform_system": "Windows",
+    "platform_version": "10.0.26200",
+    "python_full_version": "3.14.0",
+    "platform_python_implementation": "CPython",
+    "python_version": "3.14",
+    "sys_platform": "win32",
+    "extra": ""
+  },
+  "package_count": 21,
+  "bytes": 107386287,
+  "requirements": [
+    {
+      "package": "rapidocr",
+      "requirement": "pyclipper>=1.2.0",
+      "status": "Pass"
+    },
+    {
+      "package": "rapidocr",
+      "requirement": "opencv-python-headless>=4.5.1.48",
+      "status": "Pass"
+    },
+    {
+      "package": "rapidocr",
+      "requirement": "numpy<3.0.0,>=1.19.5",
+      "status": "Pass"
+    },
+    {
+      "package": "rapidocr",
+      "requirement": "six>=1.15.0",
+      "status": "Pass"
+    },
+    {
+      "package": "rapidocr",
+      "requirement": "Shapely!=2.0.4,>=1.7.1",
+      "status": "Pass"
+    },
+    {
+      "package": "rapidocr",
+      "requirement": "PyYAML",
+      "status": "Pass"
+    },
+    {
+      "package": "rapidocr",
+      "requirement": "Pillow",
+      "status": "Pass"
+    },
+    {
+      "package": "rapidocr",
+      "requirement": "tqdm",
+      "status": "Pass"
+    },
+    {
+      "package": "rapidocr",
+      "requirement": "omegaconf!=2.2.1",
+      "status": "Pass"
+    },
+    {
+      "package": "rapidocr",
+      "requirement": "requests",
+      "status": "Pass"
+    },
+    {
+      "package": "rapidocr",
+      "requirement": "colorlog",
+      "status": "Pass"
+    },
+    {
+      "package": "onnxruntime",
+      "requirement": "flatbuffers",
+      "status": "Pass"
+    },
+    {
+      "package": "onnxruntime",
+      "requirement": "numpy>=1.21.6",
+      "status": "Pass"
+    },
+    {
+      "package": "onnxruntime",
+      "requirement": "packaging",
+      "status": "Pass"
+    },
+    {
+      "package": "onnxruntime",
+      "requirement": "protobuf>=4.25.8",
+      "status": "Pass"
+    },
+    {
+      "package": "opencv-python-headless",
+      "requirement": "numpy>=2; python_version >= \"3.9\"",
+      "status": "Pass"
+    },
+    {
+      "package": "shapely",
+      "requirement": "numpy>=1.26",
+      "status": "Pass"
+    },
+    {
+      "package": "tqdm",
+      "requirement": "colorama; platform_system == \"Windows\"",
+      "status": "Pass"
+    },
+    {
+      "package": "omegaconf",
+      "requirement": "PyYAML>=5.1.0",
+      "status": "Pass"
+    },
+    {
+      "package": "requests",
+      "requirement": "charset_normalizer<4,>=2",
+      "status": "Pass"
+    },
+    {
+      "package": "requests",
+      "requirement": "idna<4,>=2.5",
+      "status": "Pass"
+    },
+    {
+      "package": "requests",
+      "requirement": "urllib3<3,>=1.26",
+      "status": "Pass"
+    },
+    {
+      "package": "requests",
+      "requirement": "certifi>=2023.5.7",
+      "status": "Pass"
+    },
+    {
+      "package": "colorlog",
+      "requirement": "colorama; sys_platform == \"win32\"",
+      "status": "Pass"
+    }
+  ],
+  "bundled_models": [
+    {
+      "path": "rapidocr/models/PP-OCRv6_det_small.onnx",
+      "bytes": 9929594,
+      "sha256": "090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f"
+    },
+    {
+      "path": "rapidocr/models/PP-OCRv6_rec_small.onnx",
+      "bytes": 21234383,
+      "sha256": "6f327246b50388f3c176ae304bd95767ea6dc0c9ae92153ef8cbe210b3c14884"
+    },
+    {
+      "path": "rapidocr/models/ch_ppocr_mobile_v2.0_cls_mobile.onnx",
+      "bytes": 585532,
+      "sha256": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c"
+    }
+  ],
+  "model_hash_match": true,
+  "errors": [],
+  "status": "Pass",
+  "imports_and_inference": "Not Run"
+}
