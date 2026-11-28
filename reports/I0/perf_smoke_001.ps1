@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][long]$WindowHandle)
+param([long]$WindowHandle, [switch]$VerifyOnly)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 $exe = Join-Path $root '.cache/i0-tools/PERF-I0-001/PresentMon-2.3.1-x64.exe'
@@ -23,6 +23,12 @@ foreach($name in $notices.Keys) {
         throw "Fixed license document required before execution: $name"
     }
 }
+if ($VerifyOnly) {
+    [ordered]@{sha256=$hash; signature=[string]$sig.Status; license_hashes=$notices;
+        process_started=$false; etw_started=$false} | ConvertTo-Json -Depth 3
+    return
+}
+if ($WindowHandle -le 0) { throw 'A confirmed target window is required for a reviewed smoke run' }
 $scratch = Join-Path $root '.cache/i0-perf-tmp'
 New-Item -ItemType Directory -Path $scratch -Force | Out-Null
 $env:TEMP=$scratch
