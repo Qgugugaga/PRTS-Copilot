@@ -36,4 +36,6 @@ Flatbuffers官方补充：[v25.12.19/LICENSE](https://github.com/google/flatbuff
 
 安装后逐字节验证 `wheel-audit-0001.json` 索引的34个许可文件，全部SHA256一致，结果见 `ocr-benchmark-0001.json`。内嵌字典派生自已批准的识别ONNX，实验副本留在私人目录，文件哈希在报告索引中。
 
+2026-11-28 第三轮仅复用已批准依赖及授权本机实拍画面切片。外部标准/卫戍专属头像、原作数据库与Wiki整理分别审查，未纳入实验或分发物。参见 `reports/I0/operator_asset_audit.md`。PresentMon v2.3.1 MIT CLI处于候选待批，CapFrameX不选，本次没有下载、安装或运行二者。固定版本、来源和边界见 `reports/I0/round3_collection_request.md`。
+
 仍未完成：所有捆绑资产逐对象权利/原生构建供应链及最终分发材料审查；不将静态完整性当作无漏洞保证。开源选型来源与排除项见reports/I0/oss_survey.md、oss_candidates.json；无许可候选没有代码/素材复用。

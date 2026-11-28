@@ -12,6 +12,9 @@
 #include <iostream>
 #include <string>
 #include <atomic>
+#include <vector>
+#include <algorithm>
+#include <iterator>
 
 // Public Microsoft IGraphicsCaptureItemInterop ABI, absent from SDK 17763.
 struct __declspec(uuid("3628E81B-3CAC-4C60-B7F4-23CE0E0C3356")) CaptureInterop : IUnknown {
@@ -49,7 +52,8 @@ int64_t monotonic_ns() {
     return (ticks.QuadPart / freq.QuadPart) * 1000000000LL
         + (ticks.QuadPart % freq.QuadPart) * 1000000000LL / freq.QuadPart;
 }
-void save_bmp(fs::path const& path, D3D11_MAPPED_SUBRESOURCE const& map, int w, int h) {
+void save_bmp(fs::path const& path, D3D11_MAPPED_SUBRESOURCE const& map, int w, int h,
+              int source_w=0, int source_h=0) {
     BITMAPFILEHEADER file{}; BITMAPINFOHEADER info{};
     file.bfType = 0x4D42; file.bfOffBits = sizeof(file) + sizeof(info);
     file.bfSize = file.bfOffBits + w*h*4;
@@ -59,8 +63,58 @@ void save_bmp(fs::path const& path, D3D11_MAPPED_SUBRESOURCE const& map, int w, 
     out.exceptions(std::ios::failbit | std::ios::badbit);
     out.write(reinterpret_cast<char*>(&file), sizeof(file));
     out.write(reinterpret_cast<char*>(&info), sizeof(info));
-    for (int y=0; y<h; ++y)
-        out.write(static_cast<char*>(map.pData)+y*map.RowPitch, w*4);
+    if (!source_w || (source_w==w && source_h==h)) {
+        for (int y=0; y<h; ++y)
+            out.write(static_cast<char*>(map.pData)+y*map.RowPitch, w*4);
+        return;
+    }
+    std::vector<uint32_t> row(w);
+    for (int y=0; y<h; ++y) {
+        auto source=reinterpret_cast<uint32_t const*>(static_cast<char const*>(map.pData)+(y*source_h/h)*map.RowPitch);
+        for (int x=0; x<w; ++x) row[x]=source[x*source_w/w];
+        out.write(reinterpret_cast<char const*>(row.data()),w*4);
+    }
+}
+
+constexpr uint64_t MiB=1024ULL*1024;
+constexpr uint64_t sequence_byte_cap=256*MiB;
+constexpr int sequence_frame_cap=120;
+constexpr int64_t sequence_interval_ns=50000000;
+
+void check_memory_budget() {
+    MEMORYSTATUSEX memory{};
+    memory.dwLength=sizeof(memory);
+    if(!GlobalMemoryStatusEx(&memory) || memory.ullAvailPhys < 1024*MiB)
+        throw std::runtime_error("Available system memory below 1GiB, sequence stopped");
+}
+
+void restrict_capture_cpu() {
+    auto process=GetCurrentProcess();
+    DWORD_PTR allowed_mask=0, system_mask=0, limit=0;
+    if(!GetProcessAffinityMask(process,&allowed_mask,&system_mask))
+        throw std::runtime_error("Cannot read capture process CPU affinity");
+    for(int i=0; i<2 && allowed_mask; ++i) {
+        DWORD_PTR bit=allowed_mask & (~allowed_mask+1);
+        limit|=bit; allowed_mask&=~bit;
+    }
+    if(!limit || !SetProcessAffinityMask(process,limit) || !SetPriorityClass(process,BELOW_NORMAL_PRIORITY_CLASS))
+        throw std::runtime_error("Could not limit capture CPUs and set low priority");
+}
+
+void validate_sequence_path(fs::path const& out) {
+    auto private_root=fs::weakly_canonical(L"D:\\PRTS-Copilot\\private\\i0");
+    auto sequence_root=private_root/L"replay-round3";
+    if(fs::is_symlink(sequence_root) || fs::weakly_canonical(out.parent_path()) != sequence_root)
+        throw std::runtime_error("Sequence output must be a new child of private/i0/replay-round3");
+    uint64_t used=0;
+    for(auto const& item: fs::recursive_directory_iterator(private_root)) {
+        if(item.is_regular_file() && !item.is_symlink()) used+=item.file_size();
+        if(used>2048*MiB-sequence_byte_cap-2*MiB) throw std::runtime_error("Private I0 recording budget unavailable");
+    }
+    if(fs::exists(sequence_root) && std::distance(fs::directory_iterator(sequence_root),fs::directory_iterator{})>=3)
+        throw std::runtime_error("Three segment quota reached");
+    if(fs::space(private_root).available<sequence_byte_cap+2*MiB)
+        throw std::runtime_error("Insufficient free space for sequence");
 }
 struct SessionGuard {
     GraphicsCaptureSession session{nullptr};
@@ -73,8 +127,9 @@ int wmain(int argc, wchar_t** argv) {
         if (argc == 2 && std::wstring(argv[1]) == L"list-sources") {
             EnumWindows(enumerate, 0); return 0;
         }
-        if (argc != 5 || std::wstring(argv[1]) != L"capture") {
-            std::cerr << "Usage: capture.exe list-sources | capture HWND SECONDS NEW_OUTPUT_DIR\n";
+        bool record_sequence=argc==5 && std::wstring(argv[1])==L"capture-sequence";
+        if (argc != 5 || (!record_sequence && std::wstring(argv[1]) != L"capture")) {
+            std::cerr << "Usage: capture.exe list-sources | capture HWND SECONDS NEW_OUTPUT_DIR | capture-sequence HWND SECONDS NEW_PRIVATE_DIR\n";
             return 2;
         }
         size_t used=0;
@@ -82,13 +137,18 @@ int wmain(int argc, wchar_t** argv) {
         if(used != std::wstring(argv[2]).size()) throw std::runtime_error("Invalid HWND");
         HWND hwnd=reinterpret_cast<HWND>(static_cast<uintptr_t>(handle));
         double seconds=std::stod(argv[3], &used);
-        if(used != std::wstring(argv[3]).size() || !(seconds>=1 && seconds<=15))
-            throw std::runtime_error("Duration must be 1..15 seconds");
+        if(used != std::wstring(argv[3]).size() || !(seconds>=1 && seconds<=(record_sequence?6:15)))
+            throw std::runtime_error("Duration outside probe bounds (sequence: 1..6 seconds; still: 1..15)");
         if(!IsWindow(hwnd) || !allowed(hwnd) || !IsWindowVisible(hwnd) || IsIconic(hwnd))
             throw std::runtime_error("Selected emulator window unavailable, hidden or minimized");
         fs::path out=fs::absolute(argv[4]);
         if(out.root_name() != L"D:") throw std::runtime_error("Output must be on D:");
         if(fs::exists(out)) throw std::runtime_error("Output directory must be new");
+        if(record_sequence) {
+            validate_sequence_path(out);
+            check_memory_budget();
+            restrict_capture_cpu();
+        }
         init_apartment(apartment_type::multi_threaded);
         if(!GraphicsCaptureSession::IsSupported()) throw std::runtime_error("WGC not supported");
         auto factory=get_activation_factory<GraphicsCaptureItem, CaptureInterop>();
@@ -109,19 +169,36 @@ int wmain(int argc, wchar_t** argv) {
             DirectXPixelFormat::B8G8R8A8UIntNormalized,2,size);
         guard.session=guard.pool.CreateCaptureSession(item);
         fs::create_directories(out);
+        std::ofstream sequence;
+        int store_w=size.Width, store_h=size.Height;
+        if(record_sequence) {
+            double scale=(std::min)(1.,(std::min)(960./size.Width,540./size.Height));
+            store_w=(std::max)(1,static_cast<int>(size.Width*scale));
+            store_h=(std::max)(1,static_cast<int>(size.Height*scale));
+            sequence.exceptions(std::ios::failbit|std::ios::badbit);
+            sequence.open(out/L"sequence.csv");
+            sequence << "frame_id,monotonic_ns,wgc_100ns,width,height,source_width,source_height,path\n";
+        }
         std::ofstream csv(out/L"frames.csv"); csv.exceptions(std::ios::failbit|std::ios::badbit);
         csv << "frame_id,monotonic_ns,wgc_100ns,width,height,hash_fnv1a,black_pixels,readback_ms\n";
         auto epoch=monotonic_ns();
         std::ofstream meta(out/L"metadata.json"); meta.exceptions(std::ios::failbit|std::ios::badbit);
         meta << "{\"schema_version\":1,\"source\":\"WGC\",\"capture_epoch\":" << epoch
              << ",\"hwnd\":" << handle << ",\"view_id\":\"user-selected\",\"content_rect\":[0,0,"
-             << size.Width << ',' << size.Height << "],\"validity\":\"Uncalibrated\",\"roi\":\"full-window\"}";
+             << size.Width << ',' << size.Height << "],\"validity\":\"Uncalibrated\",\"roi\":\"full-window\"";
+        if(record_sequence) meta << ",\"sequence_format\":\"i0-bmp-v1\",\"nominal_interval_ns\":" << sequence_interval_ns;
+        meta << "}";
         meta.close();
         guard.session.StartCapture();
-        int count=0; com_ptr<ID3D11Texture2D> staging;
+        int count=0, saved=0; int64_t last_saved=0;
+        uint64_t saved_bytes=0;
+        uint64_t bmp_bytes=54ULL+static_cast<uint64_t>(store_w)*store_h*4;
+        com_ptr<ID3D11Texture2D> staging;
         auto deadline=std::chrono::steady_clock::now()+std::chrono::milliseconds(static_cast<int>(seconds*1000));
         while(!stopped && std::chrono::steady_clock::now()<deadline) {
-            if(!IsWindow(hwnd) || IsIconic(hwnd)) throw std::runtime_error("Window lost/minimized");
+            if(record_sequence && (saved>=sequence_frame_cap || saved_bytes+bmp_bytes>sequence_byte_cap)) break;
+            if(!IsWindow(hwnd) || IsIconic(hwnd) || (record_sequence && !IsWindowVisible(hwnd)))
+                throw std::runtime_error("Window lost/minimized/hidden");
             auto frame=guard.pool.TryGetNextFrame();
             if(!frame) { Sleep(2); continue; }
             auto stamp=monotonic_ns(); auto actual=frame.ContentSize();
@@ -148,7 +225,16 @@ int wmain(int argc, wchar_t** argv) {
                         for(int c=0; c<3; ++c) { hash ^= p[c]; hash *= 1099511628211ULL; }
                     }
                 }
-                if(count==0) save_bmp(out/L"first.bmp",mapped,size.Width,size.Height);
+                if(record_sequence) {
+                    if(!last_saved || stamp-last_saved>=sequence_interval_ns) {
+                        check_memory_budget();
+                        std::string name="frame-"+std::to_string(count+1)+".bmp";
+                        save_bmp(out/name,mapped,store_w,store_h,size.Width,size.Height);
+                        sequence << count+1 << ',' << stamp << ',' << frame.SystemRelativeTime().count() << ',' << store_w << ','
+                                 << store_h << ',' << size.Width << ',' << size.Height << ',' << name << '\n';
+                        ++saved; saved_bytes+=bmp_bytes; last_saved=stamp;
+                    }
+                } else if(count==0) save_bmp(out/L"first.bmp",mapped,size.Width,size.Height);
             } catch(...) { context->Unmap(staging.get(),0); throw; }
             context->Unmap(staging.get(),0);
             csv << ++count << ',' << stamp << ',' << frame.SystemRelativeTime().count() << ','
@@ -158,7 +244,8 @@ int wmain(int argc, wchar_t** argv) {
         }
         std::cout << "frames=" << count << " elapsed_ms=" << (monotonic_ns()-epoch)/1e6
                   << " stopped=" << stopped << " output_local_only=1\n";
-        return count>0 ? 0 : 3;
+        if(record_sequence) std::cout << "saved_frames=" << saved << " saved_bytes=" << saved_bytes << '\n';
+        return count>0 && (!record_sequence || saved>0) ? 0 : 3;
     } catch(hresult_error const& e) {
         std::cerr << "WGC HRESULT=0x" << std::hex << static_cast<uint32_t>(e.code()) << '\n'; return 1;
     } catch(std::exception const& e) { std::cerr << e.what() << '\n'; return 1; }

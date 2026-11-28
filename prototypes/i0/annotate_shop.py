@@ -45,6 +45,22 @@ def validate_annotation(data):
             raise ValueError("Card must be inside game content rectangle")
 
 
+NUMERIC_FIELDS = {'funds','round','dispatch_level','recruit_cost','covenant_stacks','refresh_cost'}
+
+
+def validate_numeric_annotation(data):
+    from text_fields import parse_unsigned
+
+    if data.get('schema_version') != 1 or not data['fields']:
+        raise ValueError('At least one verified numeric field is required')
+    width,height=data['image_size']
+    for item in data['fields']:
+        validate_rect(item['rect'],width,height)
+        if (item['field'] not in NUMERIC_FIELDS or type(item['value']) is not int
+                or parse_unsigned(item['visible_text'])!=item['value']):
+            raise ValueError('Invalid numeric field label or value')
+
+
 def main():
     import tkinter as tk
     from tkinter import messagebox, simpledialog
@@ -52,12 +68,15 @@ def main():
 
     parser = argparse.ArgumentParser()
     parser.add_argument("directory", type=Path)
+    parser.add_argument('--numeric',action='store_true',help='Annotate a separate numeric ground-truth file')
     args = parser.parse_args()
     directory = args.directory.resolve()
     image_path = directory / "first.bmp"
-    output_path = directory / "annotation.json"
+    if args.numeric and not directory.is_relative_to(Path(__file__).resolve().parents[2]/'private/i0'):
+        parser.error('Numeric labels are only supported under private/i0')
+    output_path = directory / ('numeric_annotation.json' if args.numeric else 'annotation.json')
     if output_path.exists():
-        raise SystemExit("annotation.json already exists; existing annotations are never overwritten")
+        raise SystemExit("Annotation already exists; existing annotations are never overwritten")
     meta = json.loads((directory / "metadata.json").read_text(encoding="utf-8"))
     with Image.open(image_path) as source:
         source.load()
@@ -75,9 +94,15 @@ def main():
     scale = min(1, (window.winfo_screenwidth() - 100) / width,
                 (window.winfo_screenheight() - 220) / height)
     preview = ImageTk.PhotoImage(picture.resize((int(width * scale), int(height * scale))))
-    tk.Label(window, text="静态样本：先框出游戏内容区（排除模拟器边框），再从左到右逐张框完整商店卡片。\n"
-             "卡片名称可留空；这些是人工标注，不是识别结果。图片仅保存在本机。", justify="left").pack()
-    status = tk.StringVar(value="第1步：按住左键拖动，框出整个游戏内容区域")
+    if args.numeric:
+        data['fields']=[]
+        title="请拖框只圈数字本身。随后填写该数字的含义和画面中真实显示的值；不确定请跳过。"
+        start_hint="字段示例：资金、回合、调度等级、招募费、盟约层数、刷新费"
+    else:
+        title="静态样本：先框出游戏内容区（排除模拟器边框），再从左到右逐张框完整商店卡片。\n卡片名称可留空。图片仅保存在本机。"
+        start_hint="第1步：按住左键拖动，框出整个游戏内容区域"
+    tk.Label(window,text=title,justify="left").pack()
+    status = tk.StringVar(value=start_hint)
     tk.Label(window, textvariable=status).pack()
     canvas = tk.Canvas(window, width=preview.width(), height=preview.height(), highlightthickness=0)
     canvas.pack()
@@ -101,6 +126,26 @@ def main():
             return
         try:
             rect = rectangle(start, (event.x, event.y), scale, width, height)
+            if args.numeric:
+                from text_fields import parse_unsigned
+
+                names={'资金':'funds','回合':'round','调度等级':'dispatch_level','招募费':'recruit_cost',
+                       '盟约层数':'covenant_stacks','刷新费':'refresh_cost'}
+                field=simpledialog.askstring('字段含义','请选择并输入：'+'、'.join(names),parent=window)
+                if field is None:
+                    canvas.delete(current); return
+                if field.strip() not in names:
+                    raise ValueError('请填写列出的单个字段含义')
+                visible=simpledialog.askstring('数值真值','请填可见数字（不要猜测或加入单位）',parent=window)
+                if visible is None:
+                    canvas.delete(current); return
+                actual=parse_unsigned(visible)
+                if actual is None:
+                    raise ValueError('请输入明确可见的非负整数')
+                data['fields'].append({'field':names[field.strip()],'visible_text':visible.strip(),'value':actual,'rect':rect})
+                selections.append(current)
+                status.set(f"已标 {len(data['fields'])} 个数字区域，可继续标注或保存退出")
+                return
             if data["content_rect"] is None:
                 data["content_rect"] = rect
                 canvas.itemconfigure(current, outline="cyan")
@@ -126,6 +171,10 @@ def main():
     def undo():
         if selections:
             canvas.delete(selections.pop())
+            if args.numeric:
+                data['fields'].pop()
+                status.set(f"已标 {len(data['fields'])} 个数字区域")
+                return
             if data["cards"]:
                 data["cards"].pop()
             else:
@@ -134,7 +183,10 @@ def main():
 
     def save():
         try:
-            validate_annotation(data)
+            if args.numeric:
+                validate_numeric_annotation(data)
+            else:
+                validate_annotation(data)
             data["annotated_at_utc"] = datetime.now(timezone.utc).isoformat()
             with output_path.open("x", encoding="utf-8") as stream:
                 json.dump(data, stream, ensure_ascii=False, indent=2)
