@@ -1,0 +1,226 @@
+{
+  "deploy": {
+    "available_at_start": 6480420864,
+    "linker": "D:\\Visual Studio 2017\\VC\\Tools\\MSVC\\14.16.27023\\bin\\Hostx64\\x64\\link.exe",
+    "sdk": "C:\\Program Files (x86)\\Windows Kits\\10\\Lib\\10.0.17763.0",
+    "signature_exit": 0,
+    "components": [
+      {
+        "component": "rustc",
+        "version": "1.95.0 (59807616e 2026-04-14)",
+        "file": "rustc-1.95.0-x86_64-pc-windows-msvc.tar.xz",
+        "sha256": "4cb1f3b578adc6541cbe13a6f85f1fd8c0ce643d90b506a36dee24c680864c67",
+        "url": "https://static.rust-lang.org/dist/2026-04-16/rustc-1.95.0-x86_64-pc-windows-msvc.tar.xz",
+        "origin": "static.rust-lang.org",
+        "payload_bytes": 441226317,
+        "files": 56,
+        "notices": [
+          "share/doc/rust/COPYRIGHT.html",
+          "share/doc/rust/COPYRIGHT-library.html",
+          "share/doc/rust/licenses/Apache-2.0.txt",
+          "share/doc/rust/licenses/Unicode-3.0.txt",
+          "share/doc/rust/licenses/CC-BY-SA-4.0.txt",
+          "share/doc/rust/licenses/OFL-1.1.txt",
+          "share/doc/rust/licenses/GCC-exception-3.1.txt",
+          "share/doc/rust/licenses/NCSA.txt",
+          "share/doc/rust/licenses/ISC.txt",
+          "share/doc/rust/licenses/MIT.txt",
+          "share/doc/rust/licenses/BSD-2-Clause.txt",
+          "share/doc/rust/licenses/LLVM-exception.txt",
+          "share/doc/rust/licenses/GPL-3.0-or-later.txt",
+          "share/doc/rust/licenses/GPL-2.0-only.txt"
+        ]
+      },
+      {
+        "component": "cargo",
+        "version": "0.96.0 (f2d3ce0bd 2026-03-21)",
+        "file": "cargo-1.95.0-x86_64-pc-windows-msvc.tar.xz",
+        "sha256": "cab2606cb2d0aa31c55d50512fe07a9f15e893227566fbeb448306760cd0d2bf",
+        "url": "https://static.rust-lang.org/dist/2026-04-16/cargo-1.95.0-x86_64-pc-windows-msvc.tar.xz",
+        "origin": "static.rust-lang.org",
+        "payload_bytes": 42226565,
+        "files": 45,
+        "notices": [
+          "share/doc/cargo/LICENSE-APACHE",
+          "share/doc/cargo/LICENSE-MIT",
+          "share/doc/cargo/LICENSE-THIRD-PARTY"
+        ]
+      },
+      {
+        "component": "rust-std",
+        "version": "1.95.0 (59807616e 2026-04-14)",
+        "file": "rust-std-1.95.0-x86_64-pc-windows-msvc.tar.xz",
+        "sha256": "7c659bdc88646e7e1befa370881bd311be87b26f006933a28b40dcab2f7cc832",
+        "url": "https://static.rust-lang.org/dist/2026-04-16/rust-std-1.95.0-x86_64-pc-windows-msvc.tar.xz",
+        "origin": "static.rust-lang.org",
+        "payload_bytes": 114579132,
+        "files": 45,
+        "notices": []
+      }
+    ],
+    "deployed_bytes": 598032014
+  },
+  "probe": {
+    "rustc": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-pc-windows-msvc\nrelease: 1.95.0\nLLVM version: 22.1.2",
+    "cargo": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)",
+    "sysroot": "D:\\PRTS-Copilot\\.cache\\i1\\toolchains\\rust-1.95.0-msvc",
+    "target_libdir": "D:\\PRTS-Copilot\\.cache\\i1\\toolchains\\rust-1.95.0-msvc\\lib\\rustlib\\x86_64-pc-windows-msvc\\lib",
+    "direct_exe": {
+      "path": "D:\\PRTS-Copilot\\.cache\\i1\\b1-probe\\native\\direct.exe",
+      "sha256": "85f64084651fbf06b03ed2e3a95ce6bdcd8ba13bbdb38d1d3d5bbbec4513ea31",
+      "bytes": 128000,
+      "pe": {
+        "machine": "0x8664",
+        "embedded_certificate_bytes": 0,
+        "imports": [
+          "api-ms-win-core-synch-l1-2-0.dll",
+          "KERNEL32.dll",
+          "ntdll.dll",
+          "VCRUNTIME140.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "api-ms-win-crt-locale-l1-1-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll"
+        ],
+        "delay_imports": []
+      }
+    },
+    "cargo_exe": {
+      "path": "D:\\PRTS-Copilot\\.cache\\i1\\b1-probe\\target\\x86_64-pc-windows-msvc\\debug\\prts_i1_b1_probe.exe",
+      "sha256": "baefbef33c59c33ab097704dad2bcb047f5cd1c761b6434362d4ad00b09ffd2b",
+      "bytes": 128000,
+      "pe": {
+        "machine": "0x8664",
+        "embedded_certificate_bytes": 0,
+        "imports": [
+          "api-ms-win-core-synch-l1-2-0.dll",
+          "KERNEL32.dll",
+          "ntdll.dll",
+          "VCRUNTIME140.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "api-ms-win-crt-locale-l1-1-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll"
+        ],
+        "delay_imports": []
+      }
+    },
+    "combined_bytes": 602169862
+  },
+  "commands": {
+    "rust-version": {
+      "argv": [
+        "D:\\PRTS-Copilot\\.cache\\i1\\toolchains\\rust-1.95.0-msvc\\bin\\rustc.exe",
+        "-vV"
+      ],
+      "cwd": "D:\\PRTS-Copilot\\.cache\\i1\\b1-probe\\native",
+      "available_min_bytes": 6451175424,
+      "exit": 0,
+      "peak_job_commit_bytes": 3190784,
+      "elapsed_ms": 43.15
+    },
+    "cargo-version": {
+      "argv": [
+        "D:\\PRTS-Copilot\\.cache\\i1\\toolchains\\rust-1.95.0-msvc\\bin\\cargo.exe",
+        "-V"
+      ],
+      "cwd": "D:\\PRTS-Copilot\\.cache\\i1\\b1-probe\\native",
+      "available_min_bytes": 6449905664,
+      "exit": 0,
+      "peak_job_commit_bytes": 3231744,
+      "elapsed_ms": 49.39
+    },
+    "sysroot": {
+      "argv": [
+        "D:\\PRTS-Copilot\\.cache\\i1\\toolchains\\rust-1.95.0-msvc\\bin\\rustc.exe",
+        "--print",
+        "sysroot"
+      ],
+      "cwd": "D:\\PRTS-Copilot\\.cache\\i1\\b1-probe\\native",
+      "available_min_bytes": 6448898048,
+      "exit": 0,
+      "peak_job_commit_bytes": 4247552,
+      "elapsed_ms": 35.14
+    },
+    "target-libdir": {
+      "argv": [
+        "D:\\PRTS-Copilot\\.cache\\i1\\toolchains\\rust-1.95.0-msvc\\bin\\rustc.exe",
+        "--print",
+        "target-libdir",
+        "--target",
+        "x86_64-pc-windows-msvc"
+      ],
+      "cwd": "D:\\PRTS-Copilot\\.cache\\i1\\b1-probe\\native",
+      "available_min_bytes": 6447394816,
+      "exit": 0,
+      "peak_job_commit_bytes": 4243456,
+      "elapsed_ms": 34.01
+    },
+    "rust-link": {
+      "argv": [
+        "D:\\PRTS-Copilot\\.cache\\i1\\toolchains\\rust-1.95.0-msvc\\bin\\rustc.exe",
+        "--target",
+        "x86_64-pc-windows-msvc",
+        "-C",
+        "linker=D:\\Visual Studio 2017\\VC\\Tools\\MSVC\\14.16.27023\\bin\\Hostx64\\x64\\link.exe",
+        "D:\\PRTS-Copilot\\.cache\\i1\\b1-probe\\native\\src\\main.rs",
+        "-o",
+        "D:\\PRTS-Copilot\\.cache\\i1\\b1-probe\\native\\direct.exe"
+      ],
+      "cwd": "D:\\PRTS-Copilot\\.cache\\i1\\b1-probe\\native",
+      "available_min_bytes": 6296010752,
+      "exit": 0,
+      "peak_job_commit_bytes": 98353152,
+      "elapsed_ms": 825.1
+    },
+    "cargo-probe-lock": {
+      "argv": [
+        "D:\\PRTS-Copilot\\.cache\\i1\\toolchains\\rust-1.95.0-msvc\\bin\\cargo.exe",
+        "generate-lockfile",
+        "--offline"
+      ],
+      "cwd": "D:\\PRTS-Copilot\\.cache\\i1\\b1-probe\\native",
+      "available_min_bytes": 6349217792,
+      "exit": 0,
+      "peak_job_commit_bytes": 5685248,
+      "elapsed_ms": 75.16
+    },
+    "cargo-link": {
+      "argv": [
+        "D:\\PRTS-Copilot\\.cache\\i1\\toolchains\\rust-1.95.0-msvc\\bin\\cargo.exe",
+        "build",
+        "--locked",
+        "--offline",
+        "--target",
+        "x86_64-pc-windows-msvc"
+      ],
+      "cwd": "D:\\PRTS-Copilot\\.cache\\i1\\b1-probe\\native",
+      "available_min_bytes": 6276616192,
+      "exit": 0,
+      "peak_job_commit_bytes": 103993344,
+      "elapsed_ms": 925.21
+    },
+    "direct-run": {
+      "argv": [
+        "D:\\PRTS-Copilot\\.cache\\i1\\b1-probe\\native\\direct.exe"
+      ],
+      "cwd": "D:\\PRTS-Copilot\\.cache\\i1\\b1-probe\\native",
+      "available_min_bytes": 6378582016,
+      "exit": 0,
+      "peak_job_commit_bytes": 745472,
+      "elapsed_ms": 37.67
+    },
+    "cargo-run": {
+      "argv": [
+        "D:\\PRTS-Copilot\\.cache\\i1\\b1-probe\\target\\x86_64-pc-windows-msvc\\debug\\prts_i1_b1_probe.exe"
+      ],
+      "cwd": "D:\\PRTS-Copilot\\.cache\\i1\\b1-probe\\native",
+      "available_min_bytes": 6378364928,
+      "exit": 0,
+      "peak_job_commit_bytes": 741376,
+      "elapsed_ms": 38.25
+    }
+  }
+}

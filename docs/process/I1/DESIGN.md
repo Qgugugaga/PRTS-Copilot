@@ -27,3 +27,9 @@ STARTING → READY/DEGRADED → STOPPING → STOPPED，超时或异常清理后 
 宿主与 Core 的握手、鉴权和版本合同已细化为 [API 契约](API_CONTRACT.md)。资源护栏按自有进程归属统计，空闲私有内存 P95 ≤600 MiB，运行峰值 ≤1 GiB。可用物理内存低于 1.5 GiB 延后可选启动，低于 1 GiB 进入暂停/降级，恢复阈值 1.5 GiB 且持续 15 秒。写入中事务必须正常完成或回滚，归属不明进程单列。
 
 A 批已完成部分原包和静态兼容性核验。数据库沿用 PostgreSQL 主库候选，SQLite 隔离对照。前端 Vite 和项目级锁遗留问题在 A 批报告登记。正式组件安装、执行与构建仍受 B 批门禁约束。 [A 批执行](../../../reports/I1/DEP-I1-001-A.md) · [工具链矩阵](../../../reports/I1/TOOLCHAIN_A.md)
+
+## 分批引导设计
+
+B1 使用已审三份组件的 `manifest.in` 直接布局，先校验签名、原包、PE、组件和路径，再在隔离目录部署。项目自有无依赖 Rust 与 Cargo 程序使用显式 x64 MSVC/SDK 路径。解析用独立 Cargo 项目和 D 盘 Cargo home，限定 crates.io sparse 与其官方原包，B3 审查前不编译 Tauri。
+
+B2 使用五个固定根包解析已审 wheel 的实际闭包，项目级离线安装。仅用合成元数据验证 SQLite 和临时回环服务。数据库写入单独走短事务，回环测试独立子进程，凭据只走 stdin，端口由 OS 预分配。正式框架仍走原 T01/T02 门禁。B4 的 EDB 与驱动各自待批。

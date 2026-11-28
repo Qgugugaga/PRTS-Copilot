@@ -1,0 +1,19 @@
+[package]
+name = "prts-copilot-desktop"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+publish = false
+
+[[bin]]
+name = "prts-copilot"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = "=2.7.6"
+
+[dependencies]
+tauri = { version = "=2.12.7" }
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]

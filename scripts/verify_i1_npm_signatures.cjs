@@ -5,7 +5,8 @@ const { createPublicKey, verify } = require('node:crypto');
 const root = path.resolve(__dirname, '..', '.cache', 'i1', 'DEP-I1-001', 'metadata');
 const read = file => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
 const { keys } = read('npm-signing-keys.json');
-const { entries } = read('npm-registry-verified.json');
+const desktop = process.argv[2] === '--desktop';
+const { entries } = read(desktop ? 'b3-npm-win-x64-audit.json' : 'npm-registry-verified.json');
 const results = entries.map(item => ({
   name: item.name,
   version: item.version,
@@ -19,6 +20,8 @@ const results = entries.map(item => ({
     return { keyid: key.keyid, expires: key.expires, cryptographicValid };
   }),
 }));
-fs.writeFileSync(path.join(root, 'npm-signature-results.json'), JSON.stringify(results, null, 2), { flag: 'wx' });
+fs.writeFileSync(path.join(root, desktop ? 'b3-npm-signature-results.json' : 'npm-signature-results.json'),
+  JSON.stringify(results, null, 2), { flag: 'wx' });
 console.log(JSON.stringify({ packages: results.length, signed: results.filter(x => x.signatures.length).length,
   verified: results.filter(x => x.signatures.some(sig => sig.cryptographicValid)).length }));
+if (results.some(x => !x.signatures.some(sig => sig.cryptographicValid))) process.exitCode = 1;

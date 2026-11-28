@@ -1,0 +1,21 @@
+{
+  "name": "prts-copilot-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "24.14.0" },
+  "overrides": { "rolldown": "1.2.18" },
+  "dependencies": {
+    "@tauri-apps/api": "2.12.5",
+    "react": "19.2.6",
+    "react-dom": "19.2.6"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.12.6",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.0.1",
+    "typescript": "6.0.3",
+    "vite": "8.3.7"
+  }
+}

@@ -61,3 +61,10 @@ Flatbuffers官方补充：[v25.12.19/LICENSE](https://github.com/google/flatbuff
 |React、ReactDOM、类型包、TS、Tauri CLI 和 API|React MIT、TypeScript Apache-2.0，分别留包内版权及 NOTICE。原生 CLI 的 npm registry 签名与原包 SRI 已核，最终运行和发行前需继续验证依赖许可。Vite/Rolldown、模板图标、字体及图片仍待对象级核验，未纳入工程。|`npm-registry-audit.json`、`npm-signature-results.json`|
 |Python Core 两个候选|项目许可证、随包许可、wheel 内原生 ABI/依赖按 `METADATA` 和包内正文记录。Psycopg 3.3.4 LGPL-3.0-only，binary 内有 libpq、OpenSSL 及对应版权。保留原始材料，I1 本机采用和未来分发分别送审，分发前审查对应源码、替换/重新链接及许可通知等义务。|`pypi-audit-pe.json`、`i1-core-pure.txt`、`i1-core-binary.txt`|
 |EDB PostgreSQL 17.12-2 ZIP|PostgreSQL License。OpenSSL、ICU、其他原生库、VC 运行时等各自随包声明。登记 267 处许可类条目，包括暂不计划部署的 pgAdmin 和嵌入环境。目标部署集与逐组件义务、Authenticode 状态待 B 前置核对。|`native-audit.json`、EDB 原始 ZIP|
+
+## I1 分批执行更新
+
+- B1 项目级 Rust 1.95.0 已直接复制官方组件清单内容，保留 Cargo 的 MIT、Apache 和 THIRD-PARTY 及 Rust COPYRIGHT、标准库和 bundled LLVM 等许可，保存在 `.cache/i1/toolchains/rust-1.95.0-msvc/share/doc`。工具链仅本机用于验证。 [B1](reports/I1/DEP-I1-001-B1.md)
+- Windows npm 27 包 SRI 与 ECDSA 签名通过。`@tauri-apps/cli-win32-x64-msvc` 与 Rolldown Windows 绑定未自带许可正文，分别保持同版本父包内 MIT/Apache-2.0 与 MIT 正文。Lightning CSS 1.33.0 及对应原生包为 MPL-2.0，B3 安装禁 prepare，发行前需核覆盖文件的源代码获取方式及对应版权。完整原生依赖传递记录以正式分发审计为准。未采用外部模板图标、图片或字体。 [Tauri CLI 2.12.6](https://github.com/tauri-apps/tauri/releases/tag/tauri-cli-v2.12.6) · [Rolldown 1.2.18](https://github.com/rolldown/rolldown/blob/v1.2.18/LICENSE) · [Lightning CSS 1.33.0](https://github.com/parcel-bundler/lightningcss/blob/v1.33.0/LICENSE) · [逐包索引](reports/I1/B3-npm-win-x64-evidence.json)
+- B2 19 wheel 均在原包中有实际许可或版权文件，审计汇总载明逐文本 SHA256。旧锁安全阻塞，I1 仅实际运行现有内置 SQLite。 [B2 许可与安全记录](reports/I1/B2-core-review.json)
+- B4 白名单保留 server 许可和命令行工具第三方许可，包含 PostgreSQL、ICU、OpenSSL 及静态记录依赖。Psycopg LGPL 本机采用和发行分别审批，EDB PE 签名链待验证。 [逐文件清单](reports/I1/B4-postgres-whitelist.json) · [B4 申请](reports/I1/DEP-I1-001-B4.md)

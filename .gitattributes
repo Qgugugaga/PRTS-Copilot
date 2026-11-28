@@ -1,0 +1,3 @@
+# These generated lock files are identified by their exact SHA256 on Windows too.
+apps/desktop/package-lock.json text eol=lf
+apps/desktop/src-tauri/Cargo.lock text eol=lf

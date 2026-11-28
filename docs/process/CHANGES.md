@@ -67,3 +67,12 @@ CAP-I0-004 两段分别在负责人明确确认「采样就绪」「第二段就
 2026-11-28，负责人通过附件《PRTS Copilot — DEP-I1-001 A批正式审批及 I1-A 后续执行指令》明确「A批：APPROVED_WITH_CONDITIONS。B批：PENDING_USER_APPROVAL。」批准固定候选发行材料和必要传递依赖从官方渠道获取，在 D 盘项目审计目录执行静态核验，分别限原包 1 GiB、元数据和许可 50 MiB。新增第三方组件的安装、解包部署、执行、系统修改及 LGPL 采用均需另批。PostgreSQL 和 SQLite 的原设计继续有效。I1 实验资源目标获准，细则已登记于 I1/PLAN.md。4 GiB 安装和构建预算待审批。
 
 Vite 8.0.12 官方安全公告触发该对象的安装准备门禁。建议以 8.3.7 替换 A 批审计候选，状态 **PENDING_USER_APPROVAL**。影响前端构建图、原生 optional 依赖、锁与审计材料，不改变 V0.6 的产品结构或测试要求。保留原版本的静态元数据，实际还原须按将来获批锁的版本审核。 [A 批报告](../../reports/I1/DEP-I1-001-A.md)
+
+## DEP-I1-001 分批裁决
+
+2026-11-28，负责人通过附件《PRTS Copilot — DEP-I1-001 分批审批及工具链引导执行指令》确认 Vite 8.3.7，仅下载、解析及静态审计。A 批原包仍限 1 GiB，静态预算增至 128 MiB。原记录继续归档。
+
+- **B1 APPROVED_WITH_CONDITIONS**。三份已审 Rust 原包可项目级部署并运行无第三方依赖探针，1.5 GiB 新部署材料预算。实际链接后允许官方 Cargo 依赖解析、目标闭包获取及 vendor 准备。
+- **B2 APPROVED_WITH_CONDITIONS**。限定 256 MiB、既有 CPython 3.14.0、非 PostgreSQL 驱动隔离基础栈、SQLite 合成库和临时回环兼容性探针。发现旧锁存在四个受影响包，候选替换范围单独待裁决。 [B2](../../reports/I1/DEP-I1-001-B2.md)
+- **B3 PENDING_USER_APPROVAL**。完整桌面依赖安装、第三方编译和正式 Tauri 构建待批。 [B3](../../reports/I1/DEP-I1-001-B3.md)
+- **B4 PENDING_USER_APPROVAL**。PostgreSQL 签名审计与部署、运行、Psycopg pure 本机采用独立审批。设计保持 PostgreSQL 主库候选、SQLite 轻量候选。 [B4](../../reports/I1/DEP-I1-001-B4.md)

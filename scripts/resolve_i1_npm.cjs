@@ -1,11 +1,13 @@
-/** Resolve an original A-batch manifest with the existing npm's metadata resolver only. */
+/** Resolve the pinned desktop manifest with the existing npm's metadata resolver only. */
 const fs = require('node:fs');
 const path = require('node:path');
 const https = require('node:https');
 const http = require('node:http');
 const child = require('node:child_process');
 
-const root = path.resolve(__dirname, '..', '.cache', 'i1', 'DEP-I1-001', 'metadata', 'npm-candidate');
+const workspace = path.resolve(__dirname, '..');
+const root = path.join(workspace, '.cache', 'i1', 'DEP-I1-001', 'metadata', 'npm-vite-8.3.7-compact');
+const npmLib = 'C:/Program Files/nodejs/node_modules/npm/node_modules';
 function bytes(directory) {
   return fs.readdirSync(directory, { withFileTypes: true }).reduce((sum, entry) => {
     const item = path.join(directory, entry.name);
@@ -17,17 +19,15 @@ for (const method of ['spawn', 'spawnSync', 'exec', 'execFile', 'execSync', 'exe
 http.request = stop;
 const request = https.request;
 let incoming = 0;
-const incomingLimit = Math.min(20 * 1024 * 1024, 48 * 1024 * 1024 - bytes(path.dirname(root)));
+const incomingLimit = Math.min(64 * 1024 * 1024, 120 * 1024 * 1024 - bytes(path.dirname(root)));
 https.request = function (options, callback) {
   const host = options.hostname ?? options.host;
   if (host !== 'registry.npmjs.org') stop();
-  const headers = Object.fromEntries(Object.entries(options.headers ?? {})
-    .filter(([key]) => key.toLowerCase() !== 'accept-encoding'));
-  const guarded = request.call(this, { ...options, headers: { ...headers, 'accept-encoding': 'identity' } }, callback);
+  const guarded = request.call(this, options, callback);
   guarded.prependListener('response', response => {
     response.prependListener('data', chunk => {
       incoming += chunk.length;
-      if (incoming > incomingLimit) {
+      if (incoming > incomingLimit || bytes(path.dirname(root)) > 124 * 1024 * 1024) {
         console.error(`Registry response exceeded ${incomingLimit} bytes of remaining retrieval allowance`);
         guarded.destroy(new Error('npm metadata byte budget exceeded'));
       }
@@ -37,21 +37,34 @@ https.request = function (options, callback) {
 };
 
 async function main() {
-  const Arborist = require('C:/Program Files/nodejs/node_modules/npm/node_modules/@npmcli/arborist');
+  const pacote = require(`${npmLib}/pacote`);
+  const fetch = require(`${npmLib}/npm-registry-fetch`);
+  const semver = require(`${npmLib}/semver`);
+  const readManifest = pacote.manifest;
+  pacote.manifest = async (spec, options) => {
+    if (!spec.registry) stop();
+    if (spec.type !== 'version') return readManifest(spec, { ...options, fullMetadata: false });
+    const version = semver.clean(spec.fetchSpec);
+    if (!version) stop();
+    const filename = path.join(path.dirname(root), `b3-meta-${spec.name.replace('@', '').replace('/', '-')}.json`);
+    const cached = fs.existsSync(filename) ? JSON.parse(fs.readFileSync(filename, 'utf8')) : null;
+    const row = cached?.version === version ? cached :
+      await fetch.json(`https://registry.npmjs.org/${spec.escapedName}/${version}`, options);
+    if (row.version !== version || row.name !== spec.name || !row.dist.integrity) stop();
+    return { ...row, _resolved: row.dist.tarball, _integrity: row.dist.integrity,
+      _from: `${row.name}@${row.version}` };
+  };
+  const Arborist = require(`${npmLib}/@npmcli/arborist`);
   if (incomingLimit <= 0) throw new Error('No remaining npm metadata capacity');
   fs.mkdirSync(root, { recursive: true });
-  const manifest = {
-    name: 'prts-i1-a-static-review', version: '0.0.0', private: true,
-    dependencies: { '@tauri-apps/api': '2.12.5', react: '19.2.6', 'react-dom': '19.2.6' },
-    devDependencies: {
-      '@tauri-apps/cli': '2.12.6', '@types/react': '19.2.14', '@types/react-dom': '19.2.3',
-      '@vitejs/plugin-react': '6.0.1', typescript: '6.0.3', vite: '8.0.12',
-    },
-  };
   const packagePath = path.join(root, 'package.json');
-  const intended = JSON.stringify(manifest, null, 2);
+  const intended = fs.readFileSync(path.join(workspace, 'apps', 'desktop', 'package.json'), 'utf8');
   if (fs.existsSync(packagePath)) {
-    if (fs.readFileSync(packagePath, 'utf8') !== intended) throw new Error('Existing manifest changed');
+    if (fs.readFileSync(packagePath, 'utf8') !== intended) {
+      if (fs.existsSync(path.join(root, 'package-lock.json'))) throw new Error('Existing locked manifest changed');
+      fs.renameSync(packagePath, path.join(root, 'previous-package.json'));
+      fs.writeFileSync(packagePath, intended, { flag: 'wx' });
+    }
   } else {
     fs.writeFileSync(packagePath, intended, { flag: 'wx' });
   }
@@ -71,6 +84,10 @@ async function main() {
   }));
   for (const row of entries) {
     if (new URL(row.resolved).origin !== 'https://registry.npmjs.org' || !row.integrity) stop();
+  }
+  const roles = entries.filter(row => ['rolldown', '@rolldown/binding-win32-x64-msvc'].includes(row.name));
+  if (roles.length !== 2 || roles.some(row => row.version !== '1.2.18')) {
+    throw new Error(`Vite lock does not match the reviewed Rolldown and Windows binding versions: ${JSON.stringify(roles)}`);
   }
   fs.writeFileSync(path.join(root, 'package-lock.json'), JSON.stringify(lock, null, 2), { flag: 'wx' });
   fs.writeFileSync(path.join(root, 'inventory.json'), JSON.stringify({ incoming, entries }, null, 2), { flag: 'wx' });
