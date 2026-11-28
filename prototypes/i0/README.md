@@ -1,6 +1,6 @@
 # I0 预研工具
 
-当前交付环境审计、WGC短采集、人工标注、Windows OCR离线校准及合成调度工具。自动布局、独立识别验收和真实录像回放尚未交付。
+当前交付环境审计、WGC短采集、人工标注、Windows OCR离线校准、动态商店ROI和混合识别原型及合成调度工具。独立识别与真实录像回放仍在验证。
 在项目根目录执行（PowerShell）：
 
 ```powershell
@@ -71,3 +71,5 @@ TEMP目录需预先存在；变量只影响当前进程会话，不修改系统�
 复现环境/父用例状态及历史失败见reports/I0/test_report_0004.md。新增第三方依赖先按oss_survey及PLAN审批；不能因本README可运行基线就跳过开源选型或真实样本验证。
 
 DEP-I0-002 已限定批准 RapidOCR CPU 离线实验。复现使用 `.venv-i0-ocr\Scripts\python.exe -I -B prototypes/i0/rapidocr_benchmark.py --output D:\PRTS-Copilot\private\i0\ocr-compare-0001\<新子目录>`。工作进程日志和OCR原文留在该子目录。使用既有商店校准图与人工框。逐项安装及版本证据见 `reports/I0/install-0001.json`、`reports/I0/install-step-04.log`。报告0007记录原始样本索引和测量口径。
+
+动态定位另用 `shop_experiment.py`，例子和软硬件条件见 `reports/I0/test_report_0008.md`。使用新目录重跑，或执行 `reports/I0/summarize_shop_0001.py` 对已归档实验复算。V2对失败四槽样本归类为回归。`--holdout-sample`可传独立首帧目录名，标题与控件锚点均来自初始校准截图。定位不读取卡片真值框。包含坐标、名称和原始素材的记录留在本机 `private/i0`。样本的适用范围见报告。
