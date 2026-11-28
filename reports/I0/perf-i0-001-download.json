@@ -1,0 +1,14 @@
+{
+  "approval": "PERF-I0-001 APPROVED_WITH_CONDITIONS",
+  "url": "https://github.com/GameTechDev/PresentMon/releases/download/v2.3.1/PresentMon-2.3.1-x64.exe",
+  "commit": "717c5bf14e80a4a06b70cd16415ae8d40a7ce201",
+  "expected_size": 421312,
+  "expected_sha256": "364e5d98d4d134bd54dd25c22ed2ca2f4883f8bc3ed6502bee0c151e3436d30c",
+  "executed": false,
+  "status": "Pass",
+  "download_host": "release-assets.githubusercontent.com",
+  "http_status": 200,
+  "actual_size": 421312,
+  "actual_sha256": "364e5d98d4d134bd54dd25c22ed2ca2f4883f8bc3ed6502bee0c151e3436d30c",
+  "cached_path": ".cache/i0-tools/PERF-I0-001/PresentMon-2.3.1-x64.exe"
+}

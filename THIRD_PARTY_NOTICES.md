@@ -36,6 +36,8 @@ Flatbuffers官方补充：[v25.12.19/LICENSE](https://github.com/google/flatbuff
 
 安装后逐字节验证 `wheel-audit-0001.json` 索引的34个许可文件，全部SHA256一致，结果见 `ocr-benchmark-0001.json`。内嵌字典派生自已批准的识别ONNX，实验副本留在私人目录，文件哈希在报告索引中。
 
-2026-11-28 第三轮仅复用已批准依赖及授权本机实拍画面切片。外部标准/卫戍专属头像、原作数据库与Wiki整理分别审查，未纳入实验或分发物。参见 `reports/I0/operator_asset_audit.md`。PresentMon v2.3.1 MIT CLI处于候选待批，CapFrameX不选，本次没有下载、安装或运行二者。固定版本、来源和边界见 `reports/I0/round3_collection_request.md`。
+2026-11-28 第三轮图库仅复用已批准依赖及授权本机实拍画面。外部标准/卫戍专属头像、原作数据库与Wiki整理分别审查，未纳入实验或分发物。PresentMon v2.3.1 MIT CLI在PERF-I0-001条件批准下下载核验，Intel签名Valid，并于普通用户短时冒烟。固定源码LICENSE与依赖边界见 `reports/I0/round3_collection_request.md`，实际签名和哈希见perf-i0-001证据。程序保留在D盘缓存，不作为产品依赖或发行物。CapFrameX和MSI未取用。素材来源及独立权利核查见 `reports/I0/operator_asset_audit.md`。
+
+官方 [THIRD_PARTY.txt](https://github.com/GameTechDev/PresentMon/blob/717c5bf14e80a4a06b70cd16415ae8d40a7ce201/THIRD_PARTY.txt) 与 `LICENSE.txt` 保存在 `.cache/i0-tools/PERF-I0-001`，源blob及静态导入证据见报告0009。完整第三方声明和导入检查晚于冒烟，已记录DEF-I0-R3-02并将许可完整性加入未来入口前置条件。
 
 仍未完成：所有捆绑资产逐对象权利/原生构建供应链及最终分发材料审查；不将静态完整性当作无漏洞保证。开源选型来源与排除项见reports/I0/oss_survey.md、oss_candidates.json；无许可候选没有代码/素材复用。

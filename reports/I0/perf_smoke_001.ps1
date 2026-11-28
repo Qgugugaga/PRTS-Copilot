@@ -12,6 +12,17 @@ if ($sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notmatch 'CN=Int
     (Get-Item -LiteralPath $exe).Length -ne 421312 -or $hash -ne '364e5d98d4d134bd54dd25c22ed2ca2f4883f8bc3ed6502bee0c151e3436d30c') {
     throw 'Approved binary trust check failed'
 }
+$notices = @{
+    'LICENSE.txt'='01B3CC4017FA1978A5BB5B9B636AC32B68B7FE3F452B66982EA692F1163993C4'
+    'THIRD_PARTY.txt'='B4E9CA6FE2E375BF197D6A1248CC72617396032C8A21BA3F98F42702198D07CB'
+}
+foreach($name in $notices.Keys) {
+    $notice = Join-Path (Split-Path $exe -Parent) $name
+    if (!(Test-Path -LiteralPath $notice -PathType Leaf) -or
+        (Get-FileHash -LiteralPath $notice -Algorithm SHA256).Hash -ne $notices[$name]) {
+        throw "Fixed license document required before execution: $name"
+    }
+}
 $scratch = Join-Path $root '.cache/i0-perf-tmp'
 New-Item -ItemType Directory -Path $scratch -Force | Out-Null
 $env:TEMP=$scratch

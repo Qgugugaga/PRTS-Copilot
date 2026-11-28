@@ -52,6 +52,20 @@ int64_t monotonic_ns() {
     return (ticks.QuadPart / freq.QuadPart) * 1000000000LL
         + (ticks.QuadPart % freq.QuadPart) * 1000000000LL / freq.QuadPart;
 }
+
+struct LinearSample { int first; int second; int fraction; };
+
+std::vector<LinearSample> linear_grid(int source, int output) {
+    std::vector<LinearSample> grid(output);
+    for(int i=0;i<output;++i) {
+        double center=(i+.5)*source/output-.5;
+        int first=(std::max)(0,static_cast<int>(center));
+        int second=(std::min)(first+1,source-1);
+        grid[i]={first,second,(std::max)(0,static_cast<int>((center-first)*256+.5))};
+    }
+    return grid;
+}
+
 void save_bmp(fs::path const& path, D3D11_MAPPED_SUBRESOURCE const& map, int w, int h,
               int source_w=0, int source_h=0) {
     BITMAPFILEHEADER file{}; BITMAPINFOHEADER info{};
@@ -68,10 +82,22 @@ void save_bmp(fs::path const& path, D3D11_MAPPED_SUBRESOURCE const& map, int w, 
             out.write(static_cast<char*>(map.pData)+y*map.RowPitch, w*4);
         return;
     }
-    std::vector<uint32_t> row(w);
+    auto grid_x=linear_grid(source_w,w);
+    auto grid_y=linear_grid(source_h,h);
+    std::vector<unsigned char> row(static_cast<size_t>(w)*4);
     for (int y=0; y<h; ++y) {
-        auto source=reinterpret_cast<uint32_t const*>(static_cast<char const*>(map.pData)+(y*source_h/h)*map.RowPitch);
-        for (int x=0; x<w; ++x) row[x]=source[x*source_w/w];
+        auto ys=grid_y[y];
+        auto above=static_cast<unsigned char const*>(map.pData)+ys.first*map.RowPitch;
+        auto below=static_cast<unsigned char const*>(map.pData)+ys.second*map.RowPitch;
+        for (int x=0; x<w; ++x) {
+            auto xs=grid_x[x];
+            for(int c=0;c<4;++c) {
+                int left=xs.first*4+c, right=xs.second*4+c;
+                int top=above[left]*(256-xs.fraction)+above[right]*xs.fraction;
+                int bottom=below[left]*(256-xs.fraction)+below[right]*xs.fraction;
+                row[x*4+c]=static_cast<unsigned char>((top*(256-ys.fraction)+bottom*ys.fraction+32768)>>16);
+            }
+        }
         out.write(reinterpret_cast<char const*>(row.data()),w*4);
     }
 }
@@ -116,6 +142,39 @@ void validate_sequence_path(fs::path const& out) {
     if(fs::space(private_root).available<sequence_byte_cap+2*MiB)
         throw std::runtime_error("Insufficient free space for sequence");
 }
+
+std::pair<int,int> sequence_dimensions(int width, int height) {
+    double scale=(std::min)(1.,(std::min)(960./width,540./height));
+    return {(std::max)(1,static_cast<int>(width*scale)),(std::max)(1,static_cast<int>(height*scale))};
+}
+
+int resample_check(fs::path const& input, fs::path const& output) {
+    auto root=fs::canonical(L"D:\\PRTS-Copilot\\private\\i0");
+    auto source=fs::canonical(input);
+    auto relative=fs::relative(source,root);
+    if(relative.empty() || relative.is_absolute() || *relative.begin()==L".." ||
+       fs::canonical(output.parent_path())!=root/L"operator-round3" || fs::exists(output))
+        throw std::runtime_error("Offline resample check requires local private input and new operator-round3 output");
+    check_memory_budget();
+    restrict_capture_cpu();
+    std::ifstream stream(source,std::ios::binary);
+    stream.exceptions(std::ios::failbit|std::ios::badbit);
+    BITMAPFILEHEADER file{}; BITMAPINFOHEADER info{};
+    stream.read(reinterpret_cast<char*>(&file),sizeof(file));
+    stream.read(reinterpret_cast<char*>(&info),sizeof(info));
+    if(file.bfType!=0x4D42 || file.bfOffBits!=54 || info.biSize!=40 || info.biBitCount!=32 ||
+       info.biCompression!=BI_RGB || info.biWidth<=0 || info.biWidth>4096 || info.biHeight>=0 || info.biHeight < -4096)
+        throw std::runtime_error("Offline resample requires top-down 32-bit WGC BMP");
+    int source_w=info.biWidth, source_h=-info.biHeight;
+    std::vector<char> pixels(static_cast<size_t>(source_w)*source_h*4);
+    stream.read(pixels.data(),pixels.size());
+    D3D11_MAPPED_SUBRESOURCE view{};
+    view.pData=pixels.data(); view.RowPitch=static_cast<UINT>(source_w*4);
+    auto [w,h]=sequence_dimensions(source_w,source_h);
+    save_bmp(output,view,w,h,source_w,source_h);
+    std::cout << "offline_resample=bilinear width=" << w << " height=" << h << '\n';
+    return 0;
+}
 struct SessionGuard {
     GraphicsCaptureSession session{nullptr};
     Direct3D11CaptureFramePool pool{nullptr};
@@ -127,6 +186,7 @@ int wmain(int argc, wchar_t** argv) {
         if (argc == 2 && std::wstring(argv[1]) == L"list-sources") {
             EnumWindows(enumerate, 0); return 0;
         }
+        if (argc == 4 && std::wstring(argv[1]) == L"resample-check") return resample_check(argv[2],argv[3]);
         bool record_sequence=argc==5 && std::wstring(argv[1])==L"capture-sequence";
         if (argc != 5 || (!record_sequence && std::wstring(argv[1]) != L"capture")) {
             std::cerr << "Usage: capture.exe list-sources | capture HWND SECONDS NEW_OUTPUT_DIR | capture-sequence HWND SECONDS NEW_PRIVATE_DIR\n";
@@ -172,9 +232,8 @@ int wmain(int argc, wchar_t** argv) {
         std::ofstream sequence;
         int store_w=size.Width, store_h=size.Height;
         if(record_sequence) {
-            double scale=(std::min)(1.,(std::min)(960./size.Width,540./size.Height));
-            store_w=(std::max)(1,static_cast<int>(size.Width*scale));
-            store_h=(std::max)(1,static_cast<int>(size.Height*scale));
+            auto dimensions=sequence_dimensions(size.Width,size.Height);
+            store_w=dimensions.first; store_h=dimensions.second;
             sequence.exceptions(std::ios::failbit|std::ios::badbit);
             sequence.open(out/L"sequence.csv");
             sequence << "frame_id,monotonic_ns,wgc_100ns,width,height,source_width,source_height,path\n";
@@ -186,7 +245,7 @@ int wmain(int argc, wchar_t** argv) {
         meta << "{\"schema_version\":1,\"source\":\"WGC\",\"capture_epoch\":" << epoch
              << ",\"hwnd\":" << handle << ",\"view_id\":\"user-selected\",\"content_rect\":[0,0,"
              << size.Width << ',' << size.Height << "],\"validity\":\"Uncalibrated\",\"roi\":\"full-window\"";
-        if(record_sequence) meta << ",\"sequence_format\":\"i0-bmp-v1\",\"nominal_interval_ns\":" << sequence_interval_ns;
+        if(record_sequence) meta << ",\"sequence_format\":\"i0-bmp-v1\",\"resample\":\"bilinear\",\"nominal_interval_ns\":" << sequence_interval_ns;
         meta << "}";
         meta.close();
         guard.session.StartCapture();

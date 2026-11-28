@@ -1,0 +1,9 @@
+{
+  "path": ".cache/i0-tools/PERF-I0-001/PresentMon-2.3.1-x64.exe",
+  "status": "Valid",
+  "status_message": "Signature verified.",
+  "signer": "CN=Intel Corporation, O=Intel Corporation, S=California, C=US",
+  "thumbprint": "9532F93661E3AAE2F6EFB34F1F926AE50530B5CF",
+  "timestamp_signer": "CN=Sectigo Public Time Stamping Signer R36, O=Sectigo Limited, S=West Yorkshire, C=GB",
+  "executed": false
+}
