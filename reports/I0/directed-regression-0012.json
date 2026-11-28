@@ -1,0 +1,122 @@
+{
+  "static": {
+    "shop-20261127-independent-01": {
+      "sha256": "aff1a14975990293439ed037fab96b71f4aac0abec27d6080ad85c4821290d2c",
+      "cards": 4,
+      "min_card_iou": 0.9224268035013583
+    },
+    "shop-20261127-independent-02": {
+      "sha256": "a098d78f993612ade1b2eeeb18a487538c621fb4f1b742c128843b141e0d5c06",
+      "cards": 5,
+      "min_card_iou": 0.9191284587621976
+    }
+  },
+  "negatives": {
+    "home-20261126-01": {
+      "type": "real_home",
+      "v2": "anchor_missing",
+      "v3": "anchor_missing",
+      "sha256": "ae67468bbf2349155358b6e7809d433e498b93863c90f06c7b389e64e35b934d"
+    },
+    "home-20261126-02": {
+      "type": "real_home",
+      "v2": "anchor_missing",
+      "v3": "anchor_missing",
+      "sha256": "264a56e99d6ea613de10e06451a107805e8c03666f1e9e3bd83fd2b71dbe8e2f"
+    },
+    "black": {
+      "type": "derived",
+      "v2": "anchor_missing",
+      "v3": "anchor_missing"
+    },
+    "title_occluded": {
+      "type": "derived",
+      "v2": "anchor_missing",
+      "v3": "anchor_geometry"
+    },
+    "center_dialog": {
+      "type": "derived",
+      "v2": "anchor_geometry",
+      "v3": "card_edges_unreliable"
+    },
+    "row_edges_lost": {
+      "type": "derived",
+      "v2": "anchor_geometry",
+      "v3": "card_edges_unreliable"
+    }
+  },
+  "sequences": {
+    "seq-01": {
+      "annotation": "historical_diagnostic_only",
+      "source_sha256": "260bd93af4baa11e28b26489f5de6c5fc549de562fcfa1e8b2865a0a3490175f",
+      "roi_counts": {
+        "0": 107
+      },
+      "reasons": {
+        "anchor_missing": 107
+      },
+      "submitted": 0,
+      "committed": 0,
+      "old_results_dropped": 0,
+      "roi_ms": {
+        "n": 107,
+        "p50_ms": 7.8741,
+        "p95_ms": 9.28933,
+        "p99_ms": 9.931531999999999,
+        "max_ms": 11.212
+      }
+    },
+    "seq-02": {
+      "annotation": "historical_diagnostic_only",
+      "source_sha256": "208bc313d010c5b388200f3179a7c17bb8c6f369b7c327c17d82a5324b9b6414",
+      "roi_counts": {
+        "4": 106,
+        "0": 1
+      },
+      "reasons": {
+        "shop_candidate": 106,
+        "card_edges_unreliable": 1
+      },
+      "submitted": 33,
+      "committed": 30,
+      "old_results_dropped": 3,
+      "roi_ms": {
+        "n": 107,
+        "p50_ms": 7.8308,
+        "p95_ms": 8.577159999999997,
+        "p99_ms": 9.017859999999999,
+        "max_ms": 9.8209
+      }
+    },
+    "seq-03": {
+      "annotation": "historical_diagnostic_only",
+      "source_sha256": "8d977061a09f7ddb65c5936d24e0be859943c6c3ca8486741783c2474c22cb49",
+      "roi_counts": {
+        "4": 105,
+        "0": 2
+      },
+      "reasons": {
+        "shop_candidate": 105,
+        "card_edges_unreliable": 2
+      },
+      "submitted": 33,
+      "committed": 31,
+      "old_results_dropped": 2,
+      "roi_ms": {
+        "n": 107,
+        "p50_ms": 7.9725,
+        "p95_ms": 8.79575,
+        "p99_ms": 9.614726,
+        "max_ms": 9.7164
+      },
+      "human_stable_frames": 104,
+      "located_in_human_stable": 103,
+      "human_slot_errors": null
+    }
+  },
+  "thresholds": {
+    "anchor_geometry_scale_tolerance": 0.17,
+    "anchor_min": 0.75,
+    "card_edge_persistence": 0.55
+  }
+}

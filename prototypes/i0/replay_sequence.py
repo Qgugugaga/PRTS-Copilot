@@ -151,7 +151,7 @@ def card_signature(image, cards):
                             (192,48),interpolation=cv2.INTER_AREA) for box in cards)
 
 
-def replay(folder, gallery_dir, target_name, injected_delay_ms, watch_region='shop'):
+def replay(folder, gallery_dir, target_name, injected_delay_ms, watch_region='shop', locator_version='v2'):
     import cv2
     from operator_library import Gallery, operator_key, load_gallery, sha
     from scheduler import Scheduler
@@ -168,7 +168,14 @@ def replay(folder, gallery_dir, target_name, injected_delay_ms, watch_region='sh
         identity=operator_key(target_name)
         if identity not in refs:
             raise ValueError('Target not in gallery')
-    locator=ShopLocator(cv2.imread(str(local_file(PRIVATE/'shop-20261126-01/first.bmp',PRIVATE))),'v2')
+    reference=cv2.imread(str(local_file(PRIVATE/'shop-20261126-01/first.bmp',PRIVATE)))
+    if locator_version=='v3':
+        from shop_roi_v3 import ShopLocatorV3
+        locator=ShopLocatorV3(reference)
+    elif locator_version=='v2':
+        locator=ShopLocator(reference,'v2')
+    else:
+        raise ValueError('Unsupported locator version')
     scheduler=Scheduler(kinds=('target',))
     scheduler.switch('replay',0)
     old_layout=None; previous=None; stable=0; pending=None
@@ -232,6 +239,7 @@ def replay(folder, gallery_dir, target_name, injected_delay_ms, watch_region='sh
         events.append({'frame_id':key,'event_ms':now,'pixel_change':dirty,'roi_count':len(geometry),
                        'algorithm_state':'stable' if stable else 'changing' if geometry else 'unreliable',
                        'roi_reason':layout.reason,'anchor_scores':layout.scores,
+                       'cards':geometry,
                        'display_candidate':output,'busy':pending is not None})
     last=(rows[-1][1]-start)//1_000_000
     complete(last+injected_delay_ms)

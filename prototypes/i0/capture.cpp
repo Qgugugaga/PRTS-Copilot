@@ -137,10 +137,19 @@ void validate_sequence_path(fs::path const& out) {
         if(item.is_regular_file() && !item.is_symlink()) used+=item.file_size();
         if(used>2048*MiB-sequence_byte_cap-2*MiB) throw std::runtime_error("Private I0 recording budget unavailable");
     }
-    if(fs::exists(sequence_root) && std::distance(fs::directory_iterator(sequence_root),fs::directory_iterator{})>=3)
-        throw std::runtime_error("Three segment quota reached");
-    if(fs::space(private_root).available<sequence_byte_cap+2*MiB)
-        throw std::runtime_error("Insufficient free space for sequence");
+    std::wstring slot=out.filename().wstring();
+    if(slot!=L"seq-04" && slot!=L"seq-05")
+        throw std::runtime_error("CAP-I0-004 allows only the two new named sequence slots");
+    uint64_t previously_recorded=0;
+    for(auto const* name : {L"seq-04",L"seq-05"}) {
+        auto part=sequence_root/name;
+        if(fs::is_symlink(part)) throw std::runtime_error("Invalid CAP-I0-004 sequence location");
+        if(fs::is_directory(part))
+            for(auto const& file: fs::directory_iterator(part))
+                if(file.is_regular_file()) previously_recorded+=file.file_size();
+    }
+    if(previously_recorded>sequence_byte_cap || fs::space(private_root).available<sequence_byte_cap+2*MiB)
+        throw std::runtime_error("CAP-I0-004 budget or free space unavailable");
 }
 
 std::pair<int,int> sequence_dimensions(int width, int height) {

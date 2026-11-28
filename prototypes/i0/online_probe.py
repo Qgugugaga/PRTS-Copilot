@@ -12,6 +12,7 @@ from scheduler import Scheduler
 
 PRIVATE=ROOT/'private/i0'
 FINAL=PRIVATE/'replay-round3/seq-03'
+DIRECTED_SLOTS=('seq-04','seq-05')
 CALIBRATION=PRIVATE/'shop-20261126-01/first.bmp'
 GALLERY=PRIVATE/'operator-round3/study-01/gallery'
 TARGET='霜叶'
@@ -32,28 +33,40 @@ def last_published_frame(data):
     return key,ns,wgc,w,h,row[7]
 
 
-def run(handle, binary_hash):
+def status_text(result):
+    if result is None:
+        return 'Unknown'
+    identities,target_seen=result
+    known=sum(identity is not None for identity in identities)
+    return f'Matched={known} Unknown={len(identities)-known} Target={"Candidate" if target_seen else "NoCandidate"}'
+
+
+def run(handle, binary_hash, slot):
     controls=configure_process()
     budget_bytes()
     resource_sample()
     import cv2
     from operator_library import Gallery, operator_key, load_gallery, sha
     from replay_sequence import card_signature
-    from shop_roi import ShopLocator, changed
+    from shop_roi import changed
+    from shop_roi_v3 import ShopLocatorV3
     from vision_methods import crop, portrait, TARGET_MIN
     cv2.setNumThreads(1)
-    exe=ROOT/'build/i0-final/capture.exe'
-    if sha(exe)!=binary_hash or FINAL.exists() or FINAL.resolve()!=FINAL:
+    if slot not in DIRECTED_SLOTS:
+        raise ValueError('Invalid directed capture slot')
+    folder=FINAL.parent/slot
+    exe=ROOT/'build/i0-v3/capture.exe'
+    if sha(exe)!=binary_hash or folder.exists() or folder.resolve()!=folder:
         raise ValueError('Capture binary SHA or final sequence path mismatch')
     _,refs=load_gallery(GALLERY)
     gallery=Gallery(refs)
     target=operator_key(TARGET)
     if target not in refs:
         raise ValueError('Frozen target absent')
-    locator=ShopLocator(cv2.imread(str(CALIBRATION)),'v2')
+    locator=ShopLocatorV3(cv2.imread(str(CALIBRATION)))
     scheduler=Scheduler(kinds=('target',))
     scheduler.switch('user-selected',0)
-    index=FINAL/'sequence.csv'
+    index=folder/'sequence.csv'
     epoch=None
     last_key=0
     previous_boxes=()
@@ -68,15 +81,18 @@ def run(handle, binary_hash):
 
     def match(image,boxes):
         start=time.perf_counter_ns()
-        result=any(gallery.identify(portrait(crop(image,box)),(target,),threshold=TARGET_MIN)==target for box in boxes)
-        return result,start,time.perf_counter_ns()
+        portraits=tuple(portrait(crop(image,box)) for box in boxes)
+        identities=tuple(gallery.identify(item) for item in portraits)
+        target_seen=any(gallery.identify(item,(target,),threshold=TARGET_MIN)==target for item in portraits)
+        return (identities,target_seen),start,time.perf_counter_ns()
 
     def publish(value,now_ns):
-        text='Candidate' if value is True else 'NoCandidate' if value is False else 'Unknown'
+        text=status_text(value)
         print(text,flush=True)
         return {'kind':'feedback','value':text,'publish_ns':time.perf_counter_ns(),'decision_ns':now_ns}
 
-    args=[str(exe),'capture-sequence',str(handle),'6',str(FINAL)]
+    journal.append({**publish(None,begin),'reason':'startup'})
+    args=[str(exe),'capture-sequence',str(handle),'6',str(folder)]
     child=subprocess.Popen(args,cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
     with ThreadPoolExecutor(max_workers=1) as worker:
         try:
@@ -91,14 +107,14 @@ def run(handle, binary_hash):
                     now_ns=time.perf_counter_ns()
                     key,observed_ns,wgc_ns100,w,h,name=row
                     if epoch is None:
-                        meta=json.loads((FINAL/'metadata.json').read_text(encoding='utf-8'))
+                        meta=json.loads((folder/'metadata.json').read_text(encoding='utf-8'))
                         if meta['hwnd']!=handle or meta['source']!='WGC' or meta['resample']!='bilinear':
                             raise ValueError('Unexpected capture source')
                         epoch=meta['capture_epoch']
                     if not epoch<=observed_ns<=now_ns or not 0<=now_ns-observed_ns<9_000_000_000:
                         raise ValueError('Capture QPC and Python clock disagree')
                     start=time.perf_counter_ns()
-                    image=cv2.imread(str(FINAL/name))
+                    image=cv2.imread(str(folder/name))
                     if image is None or image.shape[:2]!=(h,w):
                         raise ValueError('Invalid published frame pixels')
                     decoded=time.perf_counter_ns()
@@ -116,10 +132,12 @@ def run(handle, binary_hash):
                                       reliable=bool(boxes) and recent,stable=not dirty)
                     previous,previous_boxes,last_key=signature,boxes,key
                     journal.append({'kind':'observation','frame':key,'epoch':epoch,'capture_ns':observed_ns,
-                                    'wgc_100ns':wgc_ns100,'consumed_ns':now_ns,'decode_start_ns':start,
+                                    'wgc_100ns':wgc_ns100,'consumed_ns':now_ns,'decode_start_ns':start,'boxes':boxes,
                                     'decoded_ns':decoded,'processed_ns':complete,'roi_count':len(boxes),
                                     'changed':dirty,'revision':scheduler.revision})
                 now_ns=time.perf_counter_ns()
+                if child.poll() not in (None,0):
+                    raise RuntimeError('WGC source exited with an error')
                 if pending is not None and pending[0].done():
                     task,token,observed_ns=pending
                     value,match_start,match_end=task.result()
@@ -127,10 +145,11 @@ def run(handle, binary_hash):
                     committed=fresh and scheduler.commit(token,value,now_ns//1_000_000)
                     journal.append({'kind':'result','frame':token.frame,'epoch':epoch,'revision':token.revision,
                                     'submitted_frame_capture_ns':observed_ns,'match_start_ns':match_start,
-                                    'match_end_ns':match_end,'commit_ns':now_ns,'committed':committed})
+                                    'match_end_ns':match_end,'commit_ns':now_ns,'committed':committed,
+                                    'slots':value[0],'target_candidate':value[1]})
                     pending=None
                 value=scheduler.display('target',now_ns//1_000_000)
-                if value is not displayed:
+                if value != displayed:
                     publish_event=publish(value,now_ns)
                     token=scheduler.displayed.get('target')
                     journal.append({**publish_event,'frame':token[0].frame if token else last_key,
@@ -149,16 +168,16 @@ def run(handle, binary_hash):
             else:
                 raise TimeoutError('I0 final online time limit exceeded')
         finally:
+            if displayed is not None:
+                journal.append({**publish(None,time.perf_counter_ns()),'reason':'source_exit','epoch':epoch})
             if child.poll() is None:
                 child.kill()
             native_log=child.communicate()[0]
-            if FINAL.is_dir():
-                if displayed is not None:
-                    journal.append({**publish(None,time.perf_counter_ns()),'reason':'source_exit','epoch':epoch})
+            if folder.is_dir():
                 report={'command':args,'capture_exit':child.returncode,'native_log':native_log,'controls':controls,
                         'reader_wall_ns':time.perf_counter_ns()-begin,'reader_cpu_ns':time.process_time_ns()-cpu_begin,
                         'resource_samples':samples,'events':journal,'capture_epoch':epoch}
-                with (FINAL/'online-sealed.json').open('x',encoding='utf-8') as out:
+                with (folder/'online-sealed.json').open('x',encoding='utf-8') as out:
                     json.dump(report,out,indent=2)
     if child.returncode!=0 or last_key<1:
         raise RuntimeError('Online WGC did not complete correctly')
@@ -168,5 +187,6 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('hwnd',type=int)
     parser.add_argument('--binary-sha256',required=True)
+    parser.add_argument('--sequence',choices=DIRECTED_SLOTS,required=True)
     args=parser.parse_args()
-    run(args.hwnd,args.binary_sha256)
+    run(args.hwnd,args.binary_sha256,args.sequence)
