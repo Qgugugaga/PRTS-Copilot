@@ -291,6 +291,7 @@ int wmain(int argc, wchar_t** argv) {
                         save_bmp(out/name,mapped,store_w,store_h,size.Width,size.Height);
                         sequence << count+1 << ',' << stamp << ',' << frame.SystemRelativeTime().count() << ',' << store_w << ','
                                  << store_h << ',' << size.Width << ',' << size.Height << ',' << name << '\n';
+                        sequence.flush(); // Publish the index only after the complete BMP has closed.
                         ++saved; saved_bytes+=bmp_bytes; last_saved=stamp;
                     }
                 } else if(count==0) save_bmp(out/L"first.bmp",mapped,size.Width,size.Height);
@@ -304,6 +305,15 @@ int wmain(int argc, wchar_t** argv) {
         std::cout << "frames=" << count << " elapsed_ms=" << (monotonic_ns()-epoch)/1e6
                   << " stopped=" << stopped << " output_local_only=1\n";
         if(record_sequence) std::cout << "saved_frames=" << saved << " saved_bytes=" << saved_bytes << '\n';
+        if(record_sequence) {
+            FILETIME created{}, exited{}, kernel{}, user{};
+            if(GetProcessTimes(GetCurrentProcess(), &created, &exited, &kernel, &user)) {
+                ULARGE_INTEGER a{}, b{};
+                a.LowPart=kernel.dwLowDateTime; a.HighPart=kernel.dwHighDateTime;
+                b.LowPart=user.dwLowDateTime; b.HighPart=user.dwHighDateTime;
+                std::cout << "capture_cpu_100ns=" << a.QuadPart+b.QuadPart << '\n';
+            }
+        }
         return count>0 && (!record_sequence || saved>0) ? 0 : 3;
     } catch(hresult_error const& e) {
         std::cerr << "WGC HRESULT=0x" << std::hex << static_cast<uint32_t>(e.code()) << '\n'; return 1;
