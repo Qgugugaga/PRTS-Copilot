@@ -1,11 +1,11 @@
 # 项目状态
 
-更新日期2026-11-28（Asia/Shanghai）。V0.6，规范/专项指令v1.1。当前增量 **I0 ONLY / BLOCKED**。
-报告 0011 获专项归档确认。最新报告为 [0012](../../reports/I0/test_report_0012.md)，以文末「报告 0012 定向验证结束」为当前状态。I1–I7：NOT_STARTED。无 I0 签收记录。
+更新日期 2026-11-28（Asia/Shanghai）。V0.6，正式文档 1.1，执行规范 1.2。当前增量 **I0 ONLY / READY_FOR_REVIEW**。
+报告 0012 获专项归档确认。最新报告为 [0013](../../reports/I0/test_report_0013.md)，以文末「0013 正式签收申请」为当前状态。I1–I7：NOT_STARTED。无 I0 签收记录。
 
 ## 恢复入口与授权
 
-每次恢复先读根 AGENTS.md、五份 V0.6 正式文档、I0 执行提示词、本文件、I0/PLAN.md、I0/DIRECTED_FIX.md、报告 0012、I0/GATE_DRAFT.md、I0/CR-I0-004_TRACE.md、oss_survey.md，再检查 Git 与代码。全项目流程见 I0/WORKFLOW.md。
+每次恢复先读根 AGENTS.md、五份 V0.6 正式文档、I0 执行提示词、本文件、I0/PLAN.md、报告 0013、I0/GATE_DRAFT.md、I0/CR-I0-004_TRACE.md、oss_survey.md，再检查 Git 与代码。全项目流程见 I0/WORKFLOW.md。
 用户本日更新两份指令并要求“更新任务并继续…分别按照对应的流程去找开源项目，不要重复造轮子”。根与prototypes下两组指令副本哈希分别一致，原样保留。
 已批准：I0、有限公开资料调查、仓库内低风险实现/测试；可见雷电窗口只读短采集及少量本地保存，private/i0≤2GiB、无上传/无Git。用户已还原窗口、确认主界面与商店，并完成首张5卡人工标注。
 2026-11-27 DEP-I0-001下载与DEP-I0-002隔离本地实验均已批准完成。额外依赖和模型、ADB连接/设置、scrcpy、全局修改或发布需另批。可见画面采集沿用现有授权，游戏由用户操作。
@@ -76,3 +76,7 @@ CAP-I0-003 已用满 3/3 段，同步 I0 原型仅获最后一段授权。实际
 ## 报告 0012 定向验证结束
 
 CR-I0-004 已批准并落地，现 I0 **BLOCKED**，I1–I7 NOT_STARTED。CAP-I0-004 2/2 段已用；停止扩大试验。冻结 24b9621，seq-04 独立稳定 103/103 并经真实在线撤销恢复。新独立库外 2/2 拒绝、人工已知阳性 N=0，保留 A02/A03/T00 BLOCKED。A00-R/A00/A01/A04/A05/A06 Pass，其他范围按生效追踪移交。报告 [0012](../../reports/I0/test_report_0012.md)，当前门禁 [GATE_DRAFT](I0/GATE_DRAFT.md)。
+
+## 0013 正式签收申请
+
+I0 READY_FOR_REVIEW。负责人确认 0012 与缺陷验证通过并冻结 24b9621。三帧补标达到基础门禁，跨局 1 个稳定 ID、两处商店卡位匹配，库外 6/6 拒识，误接受 0，42 项回归通过。A00-R/A00/A01–A06/T00 Pass。等待签收且 I1–I7 NOT_STARTED。

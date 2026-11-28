@@ -1,0 +1,184 @@
+{
+  "frozen_commit": "24b9621",
+  "task_sha256": "6f9c15dabb4a62c8aaeb81ccb7ee5a3e0866a2fe362a6fd3f1816e19bb12693a",
+  "labels_sha256": "b48b94e276737e7578300403c611643cdbaa35a8b3e7d4449bcbb23499c0e713",
+  "match_confirmation_sha256": "8b664070ca0f63e3ff7703c28aa9c724b4a7cb562f8d7bb453936b66b3e7b5a0",
+  "match_status": {
+    "seq-04": "与图库来源不同对局",
+    "seq-05": "不确定"
+  },
+  "library_sha256": "632002e42c5110e2bd82cb3a28c241c3e502b8c49383c61dec2f74f754c64a11",
+  "gallery_sources": {
+    "i0op:3b68708a-2d6e-51be-a49d-7d3449d58242": {
+      "source_match": "match-a",
+      "source_sha256": "536864cabce6565f1eb4ac4a8265593971e42d55f9656ac2d671dacb4025a130",
+      "source_epoch": 182478382061700,
+      "template_sha256": "987beca150e1381d4cbed7386cda84e20e2aa1c0c0789fb554db71f7fa514911"
+    },
+    "i0op:edc3fa25-8ddf-5aa7-9531-ba0fc0ac66e0": {
+      "source_match": "match-a",
+      "source_sha256": "536864cabce6565f1eb4ac4a8265593971e42d55f9656ac2d671dacb4025a130",
+      "source_epoch": 182478382061700,
+      "template_sha256": "a470f0b1cfb5434e29d16f0086bc2bb363c7e0e8b98aea9c206143359c7e41f2"
+    },
+    "i0op:8bbc03db-b179-5bd3-93a8-89355777e260": {
+      "source_match": "match-a",
+      "source_sha256": "536864cabce6565f1eb4ac4a8265593971e42d55f9656ac2d671dacb4025a130",
+      "source_epoch": 182478382061700,
+      "template_sha256": "0486cdc9345315d3e09fde38baa66d0dd215e8afa8e937e2460f9222497df4c5"
+    },
+    "i0op:baa298b2-4f67-557b-b42b-87b391c547d0": {
+      "source_match": "match-a",
+      "source_sha256": "536864cabce6565f1eb4ac4a8265593971e42d55f9656ac2d671dacb4025a130",
+      "source_epoch": 182478382061700,
+      "template_sha256": "56f7ee02d1fea1d2341abd236f78ae61d9167cf28a105c0019da0d1386fc2a95"
+    },
+    "i0op:18d4b602-8ffb-5bf5-a14e-67e87e944e8d": {
+      "source_match": "match-b",
+      "source_sha256": "aff1a14975990293439ed037fab96b71f4aac0abec27d6080ad85c4821290d2c",
+      "source_epoch": 71989093071300,
+      "template_sha256": "978aa0f71e0fe1d86a864ddf1f89d630966195496834a308fd16f29ed9ae5c6f"
+    },
+    "i0op:1d89a99a-ca4a-5599-a56f-2bd3f95807c4": {
+      "source_match": "match-b",
+      "source_sha256": "aff1a14975990293439ed037fab96b71f4aac0abec27d6080ad85c4821290d2c",
+      "source_epoch": 71989093071300,
+      "template_sha256": "9396ad53337861c2181a2e429231c86d8b55f6fd7044a4b5700bc52586d2a2fb"
+    },
+    "i0op:c9751184-4591-5ff4-a33c-c459990f9202": {
+      "source_match": "match-b",
+      "source_sha256": "aff1a14975990293439ed037fab96b71f4aac0abec27d6080ad85c4821290d2c",
+      "source_epoch": 71989093071300,
+      "template_sha256": "3887b4b460f5196beb241d9ab10d1ad91cb1dfb8c7f542212adf96d9debc8d09"
+    }
+  },
+  "frames": [
+    {
+      "sequence": "seq-04",
+      "frame": 1,
+      "image_sha256": "9c8fe29777e5fbb6471e03be1af699f2f41daba17c1f5045935ee4ecce25f520",
+      "slots": 4,
+      "v3_slots": 4,
+      "cross_match_verified": true,
+      "same_visible_shop_excluded": false,
+      "identity": {
+        "known": 1,
+        "outside": 2,
+        "known_correct": 1,
+        "operator_wrong_accepts": 0,
+        "item_wrong_accepts": 0,
+        "operator_rejected": 2,
+        "item_rejected": 1,
+        "unverified_accepts": 0,
+        "unverified_rejects": 0,
+        "outside_wrong_accepts": 0,
+        "outside_rejected": 2,
+        "cross_match_known_correct": 1,
+        "assessed_wrong_accepts": 0,
+        "assessed_rejections": 3,
+        "accepted_accuracy": 1.0,
+        "known_match_coverage": 1.0,
+        "outside_false_accept_rate": 0.0
+      }
+    },
+    {
+      "sequence": "seq-04",
+      "frame": 127,
+      "image_sha256": "5a7df39c20436eaba98f022459f77148ee7d9208c07e81f3ab24f6a6a3a65737",
+      "slots": 4,
+      "v3_slots": 4,
+      "cross_match_verified": true,
+      "same_visible_shop_excluded": false,
+      "identity": {
+        "known": 2,
+        "outside": 1,
+        "known_correct": 1,
+        "operator_wrong_accepts": 0,
+        "item_wrong_accepts": 0,
+        "operator_rejected": 2,
+        "item_rejected": 1,
+        "unverified_accepts": 0,
+        "unverified_rejects": 0,
+        "outside_wrong_accepts": 0,
+        "outside_rejected": 1,
+        "cross_match_known_correct": 1,
+        "assessed_wrong_accepts": 0,
+        "assessed_rejections": 3,
+        "accepted_accuracy": 1.0,
+        "known_match_coverage": 0.5,
+        "outside_false_accept_rate": 0.0
+      }
+    },
+    {
+      "sequence": "seq-05",
+      "frame": 1,
+      "image_sha256": "8e83af0d8e414f05b69cd156915c98bf8c8736ec9d96825bdbe4adfad24d58d3",
+      "slots": 4,
+      "v3_slots": 4,
+      "cross_match_verified": false,
+      "same_visible_shop_excluded": false,
+      "identity": {
+        "known": 0,
+        "outside": 3,
+        "known_correct": 0,
+        "operator_wrong_accepts": 0,
+        "item_wrong_accepts": 0,
+        "operator_rejected": 3,
+        "item_rejected": 1,
+        "unverified_accepts": 0,
+        "unverified_rejects": 0,
+        "outside_wrong_accepts": 0,
+        "outside_rejected": 3,
+        "cross_match_known_correct": 0,
+        "assessed_wrong_accepts": 0,
+        "assessed_rejections": 4,
+        "accepted_accuracy": null,
+        "known_match_coverage": null,
+        "outside_false_accept_rate": 0.0
+      }
+    }
+  ],
+  "aggregate": {
+    "known": 3,
+    "outside": 6,
+    "known_correct": 2,
+    "operator_wrong_accepts": 0,
+    "item_wrong_accepts": 0,
+    "operator_rejected": 7,
+    "item_rejected": 3,
+    "unverified_accepts": 0,
+    "unverified_rejects": 0,
+    "outside_wrong_accepts": 0,
+    "outside_rejected": 6,
+    "cross_match_known_correct": 2,
+    "assessed_wrong_accepts": 0,
+    "assessed_rejections": 10,
+    "accepted_accuracy": 1.0,
+    "known_match_coverage": 0.6666666666666666,
+    "outside_false_accept_rate": 0.0
+  },
+  "all_observations": {
+    "known": 3,
+    "outside": 6,
+    "known_correct": 2,
+    "operator_wrong_accepts": 0,
+    "item_wrong_accepts": 0,
+    "operator_rejected": 7,
+    "item_rejected": 3,
+    "unverified_accepts": 0,
+    "unverified_rejects": 0,
+    "outside_wrong_accepts": 0,
+    "outside_rejected": 6,
+    "cross_match_known_correct": 2,
+    "assessed_wrong_accepts": 0,
+    "assessed_rejections": 10,
+    "accepted_accuracy": 1.0,
+    "known_match_coverage": 0.6666666666666666,
+    "outside_false_accept_rate": 0.0
+  },
+  "distinct_verified_known_identities": 1,
+  "historical_combined_slot_text": {
+    "seq-04": true,
+    "seq-05": true
+  }
+}

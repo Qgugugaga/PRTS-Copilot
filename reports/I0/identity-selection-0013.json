@@ -1,0 +1,52 @@
+{
+  "freeze_commit": "24b9621",
+  "source": "manual stable markers; selected before scoring",
+  "task_sha256": "6f9c15dabb4a62c8aaeb81ccb7ee5a3e0866a2fe362a6fd3f1816e19bb12693a",
+  "frames": [
+    {
+      "sequence": "seq-04",
+      "mark": "stable_first",
+      "title": "刷新前稳定商店",
+      "frame": 1,
+      "sha256": "9c8fe29777e5fbb6471e03be1af699f2f41daba17c1f5045935ee4ecce25f520",
+      "capture_epoch": 134312835159500,
+      "prior_label_sha256": "675f044ec3338492140366f69ab0c063dc374bf50f51dd9213c8acc2f8932d1d",
+      "slots": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "sequence": "seq-04",
+      "mark": "stable_restored",
+      "title": "刷新后稳定商店",
+      "frame": 127,
+      "sha256": "5a7df39c20436eaba98f022459f77148ee7d9208c07e81f3ab24f6a6a3a65737",
+      "capture_epoch": 134312835159500,
+      "prior_label_sha256": "675f044ec3338492140366f69ab0c063dc374bf50f51dd9213c8acc2f8932d1d",
+      "slots": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "sequence": "seq-05",
+      "mark": "stable_first",
+      "title": "另一段稳定商店",
+      "frame": 1,
+      "sha256": "8e83af0d8e414f05b69cd156915c98bf8c8736ec9d96825bdbe4adfad24d58d3",
+      "capture_epoch": 134545818520200,
+      "prior_label_sha256": "4acd5883f43f3a44015e75ff80a1800b2e6181485859529b05a0ac8311fba819",
+      "slots": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ]
+}
