@@ -1,0 +1,6 @@
+build/i0/capture.exe capture-sequence 918168 6 D:\PRTS-Copilot\private\i0\replay-round3\seq-02
+CAP-I0-003: user readiness recorded before invocation
+approved binary SHA256 ae70045adf983a4a04d662adb8265e4cd0854ebb8a3faeac60cd36f9c6a92b0f
+frames=320 elapsed_ms=6002.79 stopped=0 output_local_only=1
+saved_frames=107 saved_bytes=215409618
+exit_code=0

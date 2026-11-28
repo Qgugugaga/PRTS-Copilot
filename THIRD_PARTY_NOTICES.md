@@ -41,3 +41,5 @@ Flatbuffers官方补充：[v25.12.19/LICENSE](https://github.com/google/flatbuff
 官方 [THIRD_PARTY.txt](https://github.com/GameTechDev/PresentMon/blob/717c5bf14e80a4a06b70cd16415ae8d40a7ce201/THIRD_PARTY.txt) 与 `LICENSE.txt` 保存在 `.cache/i0-tools/PERF-I0-001`，源blob及静态导入证据见报告0009。完整第三方声明和导入检查晚于冒烟，已记录DEF-I0-R3-02并将许可完整性加入未来入口前置条件。
 
 仍未完成：所有捆绑资产逐对象权利/原生构建供应链及最终分发材料审查；不将静态完整性当作无漏洞保证。开源选型来源与排除项见reports/I0/oss_survey.md、oss_candidates.json；无许可候选没有代码/素材复用。
+
+2026-11-28 第四轮复核：PERF-I0-001 固定二进制与两份许可哈希通过只读核验，缺失及篡改许可会被启动前门控拒绝。未运行 PresentMon、未开启 ETW；原 0009 冒烟与 DEF-I0-R3-02 证据保留。未引入新组件、模型、数据或外部图像。新原型仍限 DEP-I0-002 开源组件以及用户批准的 D 盘私有素材。
