@@ -1,11 +1,11 @@
 # 项目状态
 
 更新日期2026-11-28（Asia/Shanghai）。V0.6，规范/专项指令v1.1。当前增量 **I0 ONLY / BLOCKED**。
-报告 0010 获专项归档确认。最新报告为 [0011](../../reports/I0/test_report_0011.md)，以文末「最终收敛归档」为当前状态。I1–I7：NOT_STARTED。无 I0 签收记录。
+报告 0011 获专项归档确认。最新报告为 [0012](../../reports/I0/test_report_0012.md)，以文末「报告 0012 定向验证结束」为当前状态。I1–I7：NOT_STARTED。无 I0 签收记录。
 
 ## 恢复入口与授权
 
-每次恢复先读根 AGENTS.md、五份 V0.6 基线、I0 执行提示词、本文件、I0/PLAN.md、I0/FINAL_VALIDATION.md、报告 0011、I0/GATE_DRAFT.md、I0/CR-I0-004.md、oss_survey.md，再检查 Git 与代码。全项目流程见 I0/WORKFLOW.md。
+每次恢复先读根 AGENTS.md、五份 V0.6 正式文档、I0 执行提示词、本文件、I0/PLAN.md、I0/DIRECTED_FIX.md、报告 0012、I0/GATE_DRAFT.md、I0/CR-I0-004_TRACE.md、oss_survey.md，再检查 Git 与代码。全项目流程见 I0/WORKFLOW.md。
 用户本日更新两份指令并要求“更新任务并继续…分别按照对应的流程去找开源项目，不要重复造轮子”。根与prototypes下两组指令副本哈希分别一致，原样保留。
 已批准：I0、有限公开资料调查、仓库内低风险实现/测试；可见雷电窗口只读短采集及少量本地保存，private/i0≤2GiB、无上传/无Git。用户已还原窗口、确认主界面与商店，并完成首张5卡人工标注。
 2026-11-27 DEP-I0-001下载与DEP-I0-002隔离本地实验均已批准完成。额外依赖和模型、ADB连接/设置、scrcpy、全局修改或发布需另批。可见画面采集沿用现有授权，游戏由用户操作。
@@ -72,3 +72,7 @@ DEP-I0-002已获用户限定批准并执行，设计、资源中止与补测记�
 最新报告为 [0011](../../reports/I0/test_report_0011.md)。I0 **BLOCKED**，等待负责人评审 [门禁](I0/GATE_DRAFT.md) 和 [CR-I0-004](I0/CR-I0-004.md)。恢复时以本节、FINAL_VALIDATION、CANDIDATE_BASELINE、FINAL_DEBTS 及归档提交为准。负责人已同意归档 0010，未签收。
 
 CAP-I0-003 已用满 3/3 段，同步 I0 原型仅获最后一段授权。实际第三段 107 帧，人工三界标证据先于揭示结果。稳定区 0/104，全部 107 帧锚点几何拒识，在线和回放均无任务提交，恢复证据阻塞。基线 4f112e4；Python 40 项通过，数字试验维持 Fail，合约安全通过。I2 核心合法数据缺口显式阻塞。等待裁决，停止主动扩展，不重跑 PresentMon 或数字。I1–I7 NOT_STARTED。
+
+## 报告 0012 定向验证结束
+
+CR-I0-004 已批准并落地，现 I0 **BLOCKED**，I1–I7 NOT_STARTED。CAP-I0-004 2/2 段已用；停止扩大试验。冻结 24b9621，seq-04 独立稳定 103/103 并经真实在线撤销恢复。新独立库外 2/2 拒绝、人工已知阳性 N=0，保留 A02/A03/T00 BLOCKED。A00-R/A00/A01/A04/A05/A06 Pass，其他范围按生效追踪移交。报告 [0012](../../reports/I0/test_report_0012.md)，当前门禁 [GATE_DRAFT](I0/GATE_DRAFT.md)。
