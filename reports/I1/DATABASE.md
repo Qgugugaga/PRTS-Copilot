@@ -1,0 +1,22 @@
+# I1-A 数据库选型预审
+
+2026-11-28。V0.6 以 PostgreSQL 为主数据库，SQLite 为轻量候选/兼容缓存。现阶段保留已批准设计。两种数据库均仅规划项目隔离验证，正式部署方式或主库切换须由负责人评审。
+
+|方面|PostgreSQL 17.12 候选|CPython 3.14 自带 SQLite 3.50.4|
+|---|---|---|
+|空闲内存、连接与冷启动|独立 postmaster、共享缓存和每连接服务端逻辑。会话池应限量，实际占用与启动未测；默认配置件不代表本机值。|嵌入 Core，进程开销合并在服务内，连接打开本地文件；仍有页缓存、文件锁与 WAL 开销，实测未跑。|
+|单用户桌面与部署|引入独立进程树与动态端口管理；Windows x64 官方下载页链接 EDB 便携 ZIP；二进制、VC 运行时、工具与被捆绑许可需实包审核。|标准库已经可导入，无系统服务，单进程数据访问实现简单。文件和附属 WAL/SHM 需留本机受控目录。|
+|并发和一致性|MVCC、多个并发写事务及锁冲突检测。可管查询、索引、事务、约束与可重复读，适合后续工作并发。|WAL 模式可并行读和一名写者，长读可能推迟 checkpoint。显式事务、索引、外键需配置，无跨后端自动兼容。|
+|版本化和后续增量|Schema 版本与数据快照/正式 ID 分离，主库适合关联查询和并发批任务；I2–I6 实际规模尚未验证。|可版本化，复杂迁移常需重建表；缓存/轻量方案须明确定义只在授权用途内。产品规模及并发风险待测试。|
+|可靠性、异常断电|WAL 重放依赖同步设置及存储持久性；真实断电未执行，用测试库强制进程中止验证事务和重启。|WAL 或 rollback journal 的持久性取决于 journal/synchronous 及文件系统；同样需隔离故障验证，不拷贝活库裸文件。|
+|备份与实际恢复|用匹配主版本的 `pg_dump -Fc` 和 `pg_restore --exit-on-error`。逻辑备份后恢复到新隔离库，校对内容和版本，再决定切换。|SQLite 在线 Backup API（`Connection.backup`），校验 `integrity_check`、`foreign_key_check` 与逻辑校验和，保留原文件。|
+
+权威材料：[PostgreSQL WAL](https://www.postgresql.org/docs/17/wal-intro.html)、[内存选项](https://www.postgresql.org/docs/17/runtime-config-resource.html)、[pg_dump](https://www.postgresql.org/docs/17/app-pgdump.html)、[SQLite WAL](https://www.sqlite.org/wal.html)、[SQLite Backup API](https://sqlite.org/backup.html)、[SQLite 3.50.4 backup.c](https://github.com/sqlite/sqlite/blob/version-3.50.4/src/backup.c)、[Alembic 批迁移](https://alembic.sqlalchemy.org/en/latest/batch.html)。
+
+## 候选实验与决策点
+
+同目标机、同稳定资源条件、同测试元数据和迁移脚本，分别跑单引擎，建议冷启动/关闭各 10 次、读写并发 1/4、空闲 60 秒和目标机与模拟器并行的 30 分钟运行。报告进程组私有内存/CPU、P50/P95 冷启动与连接、读写、事务回滚、异常中止后数据一致性、备份大小及恢复时间。PostgreSQL 建议单独在 D 盘测试 cluster，以项目拥有的非系统服务进程启动，回环绑定、专用用户、SCRAM 和随机高端口。首次测连接池上限 2，shared_buffers 初始候选 32MiB，保留默认安全持久性选项，参数与版本必须随结果归档。正式打包和生产运行方式另行评审。
+
+SQLite 仅验证独立测试文件及同等数据、事务/回滚场景。运行配置包含数据库 engine ID、实例标识、schema revision，用户数据目录与测试目录分开。数据库暂不可用时 Core 可报 DEGRADED 并停止业务写入；不得静默切引擎或回退到空库。恢复或迁移失败保原实例和校验记录。
+
+此时 PostgreSQL 便携包安装、实际运行、实体比较均 **Not Run**。SQLite 仅确认内置版本，性能/断电/恢复均 **Not Run**。待 [合并审批](DEP-I1-001.md) 固定版本与许可证后，才实施隔离实测。

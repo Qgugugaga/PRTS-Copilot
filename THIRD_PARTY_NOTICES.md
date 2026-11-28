@@ -47,3 +47,7 @@ Flatbuffers官方补充：[v25.12.19/LICENSE](https://github.com/google/flatbuff
 2026-11-28 最终收敛：最小在线探针沿用 WGC/Windows SDK 与已审 OpenCV 及本机图库；原画标注复用已安装的 Python Tk/Pillow，不引入第三方发行物。PresentMon 未运行，0010 的前置许可通过与历史冒烟失败留档。数据、代码、攻略、模型、游戏图片使用权分别登记，最终发行权复核为 CR-I0-004 待裁事项。
 
 2026-11-28 定向修复继续沿用既有 WGC/SDK、OpenCV、Python/Tk/Pillow 和私有授权画面，无新依赖或第三方素材。I7 按 CR004-6 核发行与分发权，本机试验许可和 I2 数据入场权仍各自审核。
+
+## I1-A 候选第三方审查
+
+[调研](reports/I1/oss_survey.md) 和 [DEP-I1-001](reports/I1/DEP-I1-001.md) 记录候选版本、许可证及原生随包义务。I1 没有引入新组件。Psycopg LGPL 条件与 EDB/Win32 运行时分别审核，先锁包/签名/闭包后审批。已批准 I0 许可归档。

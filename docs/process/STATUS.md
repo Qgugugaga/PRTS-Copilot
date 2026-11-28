@@ -1,7 +1,7 @@
 # 项目状态
 
-更新日期 2026-11-28（Asia/Shanghai）。V0.6，正式文档 1.1，执行规范 1.2。I0 **ACCEPTED**。
-负责人确认 0013 并正式签收 CR-I0-004 修订后的 I0。结项见 [签收与归档](../../reports/I0/CLOSEOUT.md)；I1 另获准在结项后启动。此归档提交时 I1–I7 为 NOT_STARTED。
+更新日期 2026-11-28（Asia/Shanghai）。V0.6，正式文档 1.1，执行规范 1.2。I0 **ACCEPTED**，I1 **IN_PROGRESS**，I2–I7 **NOT_STARTED**。
+负责人确认 0013 并正式签收 CR-I0-004 修订后的 I0。结项 `6af7942`、标签 `inc-00-accepted`。I1-A 审计和开源证据已提交，DEP-I1-001 A 批待批。 [I0 结项](../../reports/I0/CLOSEOUT.md) · [I1-A](../../reports/I1/I1-A.md)
 
 ## 恢复入口与授权
 
@@ -80,3 +80,7 @@ CR-I0-004 已批准并落地，现 I0 **BLOCKED**，I1–I7 NOT_STARTED。CAP-I0
 ## 0013 正式签收申请
 
 I0 READY_FOR_REVIEW。负责人确认 0012 与缺陷验证通过并冻结 24b9621。三帧补标达到基础门禁，跨局 1 个稳定 ID、两处商店卡位匹配，库外 6/6 拒识，误接受 0，42 项回归通过。A00-R/A00/A01–A06/T00 Pass。等待签收且 I1–I7 NOT_STARTED。
+
+## I1-A 当前恢复点
+
+恢复时读 I1/PLAN.md、I1/DESIGN.md、I1/TEST_PLAN.md、reports/I1/I1-A.md 与 DEP-I1-001。Node/npm、Python 和 WebView2 可复用，Rust/Cargo、PostgreSQL 及项目依赖需后续审批。保留 PostgreSQL 主库，SQLite 可用于隔离对照。正式 EXE、Core、迁移和 T01/T02 均未执行。

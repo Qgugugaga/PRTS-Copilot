@@ -1,0 +1,27 @@
+# I1 基础工程设计复核
+
+2026-11-28，设计草案。V0.6 技术栈保持 Tauri/Rust、React/TypeScript、独立 Python/FastAPI/Pydantic Core。代码实现、应用构建和正式数据库部署尚未启动。采用 [I1-A 证据](../../../reports/I1/I1-A.md) 和 [测试计划](TEST_PLAN.md)。
+
+## 最小结构与边界
+
+|模块|职责|
+|---|---|
+|apps/desktop|从官方 React TS 模板最小落盘；主窗与首页、设置、状态、诊断、关于、许可入口。本机打包资源。WebView 仅访问必要 invoke 命令。首页明确区分工程验收与未开放的后续模块。|
+|桌面 Rust 宿主|应用实例锁（同用户且项目实例唯一）和进程所有权。创建隔离 Job，管理 Core 真实句柄、单次启动、健康探测、有限重启、退出清理。|
+|services/core|单 worker，版本化 FastAPI，Pydantic 校验，不启动 WGC、OCR 或后台 LLM。健康与就绪分离，持久化异常时 DEGRADED；数据库暂不可用依然可提供授权诊断。|
+|contracts|版本、固定 schema、错误码与状态映射，前端不接触 token、网络监听或物理数据库路径。|
+|D 盘路径|D:\PRTS-Copilot\data\i1（配置/项目数据）、logs\i1、backup\i1、build\i1 与 .cache\i1；测试独立临时根。WebView2 系统安装保持原样；应用专用数据目录优先显式指定 D 盘，实际路径仍待验证。|
+
+## Windows 生命周期与本机认证
+
+STARTING → READY/DEGRADED → STOPPING → STOPPED，超时或异常清理后 FAILED。宿主只处理自己创建的子进程句柄。优先复用 Windows Job Object 的 KILL_ON_JOB_CLOSE，候选实现为可核查的进程创建/入 Job 后才允许 Core 初始化。系统注册方式与全局服务不纳入。子进程创建后入 Job 失败直接撤销；不采用按名字结束进程。正常先经受控本机通道发退出请求并等待，超时仅回收本应用 Job；测试宿主异常退出、嵌套 Job 限制和 race。暂定启动 10s、请求 2s、停止 5s，每个失败窗口最多自动尝试 2 次，此后显示 FAILED 等用户重试。
+
+宿主用 OS CSPRNG 生成每次启动随机 token（≥32 随机字节），走受控 stdin/握手管道，token 不入参数、配置、环境或日志。Core 只绑定 127.0.0.1，默认由 OS 选端口，持有实际监听 socket 后从单独协议流认领端口；严格验证握手协议和 schema。进程重启即轮换令牌和会话版本。WebView 的 invoke 仅固定应用功能，传输由 Rust 宿主代理，HTTP 客户端禁代理/跳转，不接收跨域 Origin，验证 Host；不提供 WebView 的 HTTP/shell/文件任意访问。401/400/409/413/503 按统一错误 JSON，默认正文上限 64KiB，读取时也限长及总时限。无通用查询或执行。最小事件先由宿主状态回调，只有可核需求才另行设计 WebSocket。以上须 T02 验收，Same User 攻击进程边界及系统权限约束需显式记录。
+
+## 配置、迁移、备份和诊断
+
+版本化配置 JSON/Pydantic，明确数据路径、schema、连接配置（秘密单独处理）、恢复策略和资源参数。写入同目录临时文件并原子替换，留上一已验证备份；损坏读入只报错或在用户明确选择后恢复，保留原件。数据库 engine/实例 ID 持久绑定，迁移失败进入保护态。真实迁移及恢复遵循 [数据库预审](../../../reports/I1/DATABASE.md)。
+
+日志 JSONL 时间、模块、等级、request_id、固定事件和错误码。过滤 token、绝对私有输出、存库字段等，优先标准库 RotatingFileHandler，由每进程持有独立日志。建议两类主日志每个 5MiB、最多 4 份保留，额外测试/迁移/备份记录分根按预算管理。遇内存压力仅暂停可选任务，已开始的事务安全完成或明确回滚。初始预算见 [计划](PLAN.md)。
+
+目录、构建与安装命令待正式切片建立后记录，当前无源码占位声明。只读环境与开源审查允许进行；实际安装/运行外部组件按 [合并申请](../../../reports/I1/DEP-I1-001.md) 决策。
