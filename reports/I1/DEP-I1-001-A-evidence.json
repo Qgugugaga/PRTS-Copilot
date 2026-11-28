@@ -1,0 +1,4381 @@
+{
+  "scope": "DEP-I1-001 A; no dependency installation or binary execution",
+  "cache": "D:\\PRTS-Copilot\\.cache\\i1\\DEP-I1-001",
+  "storage": {
+    "raw_bytes": 524134866,
+    "raw_count": 48,
+    "metadata_bytes": 43408550,
+    "raw_limit_bytes": 1073741824,
+    "metadata_limit_bytes": 52428800
+  },
+  "records": {
+    "channel-rust-1.95.0.toml": {
+      "sha256": "821ff14e4c4a1cbe1e8915f35aff0a3fbbdf8d293ad48ab8f31e3b0440c581f9",
+      "bytes": 848342
+    },
+    "channel-rust-1.95.0.toml.sha256": {
+      "sha256": "52e6493c928f1cb0504652c7dd18446f590c9f697cd7071d94c562a6c03ff0a1",
+      "bytes": 91
+    },
+    "channel-rust-1.95.0.toml.asc": {
+      "sha256": "3a675df488a0be0e110c99b8c944c2ff4b6a416f34a4862e600a8144e7152dc3",
+      "bytes": 801
+    },
+    "rust-signature.log": {
+      "sha256": "26c404abd47f29c961a17c5c29bcaa4f88ca96afb3d05269a9d877483610f378",
+      "bytes": 925
+    },
+    "postgresql-17.12-2-windows-x64-binaries.zip.sha256": {
+      "sha256": "e1e216ce16aef0eac90714bc8cfcf53fff6df9d83957d49b22973bd59cc76595",
+      "bytes": 110
+    },
+    "pypi-lock.json": {
+      "sha256": "83dde4d4a2505138eaffb1a891b81cab12ab7bd7914d8e8f4aa0e343eee2f922",
+      "bytes": 26400
+    },
+    "pypi-audit-pe.json": {
+      "sha256": "58753971e2484cc69b6256d53dc1df8f52d4cba72d8d65029cea7af550c896ef",
+      "bytes": 21382
+    },
+    "native-lock.json": {
+      "sha256": "63f5f08d0eb59079e415498d3144d20d545ee10493423cc723428a3fd793c28f",
+      "bytes": 1532
+    },
+    "native-audit.json": {
+      "sha256": "c5d6d6e73cf43f16a58d0da1710434d15fd53c1767f040b112225e9885a199ce",
+      "bytes": 65252
+    },
+    "npm-registry-verified.json": {
+      "sha256": "6be54f7803766348efc461f8cf9a0f75ee2961e53227ae7015b716689c406c7f",
+      "bytes": 19865
+    },
+    "cargo-registry-verified.json": {
+      "sha256": "e053eb3fe1f8da29d7f8f39ce77d8ba2998714d9d63013329ee8c51825e1a4e0",
+      "bytes": 88642
+    },
+    "tauri-upstream-Cargo.lock": {
+      "sha256": "7e36112211953bb09926760298269c143935d69bdf8b403892929c8fb0532e72",
+      "bytes": 262268
+    },
+    "i1-core-pure.txt": {
+      "sha256": "53e15ea25381e2d2d1992bd79314d6f702e80c7034bbb603a8b58d12feb80577",
+      "bytes": 2043
+    },
+    "i1-core-binary.txt": {
+      "sha256": "85110d050abc2053c2ebc32f861f2fd473d34195ed2bc9340824f7d2c7e8a945",
+      "bytes": 2153
+    },
+    "npm-signature-results.json": {
+      "sha256": "f6ce1ed7cc69565f2bf3455c90c5eecf9c0d5d008ceaa3e4ec0c0032aa07933b",
+      "bytes": 3916
+    },
+    "npm-signing-keys.json": {
+      "sha256": "faf23d8753d5bb79df250f10391ac89b63ecf7743e48487a544a99c847f9c8df",
+      "bytes": 580
+    }
+  },
+  "native": [
+    {
+      "component": "rustc",
+      "version": "1.95.0 (59807616e 2026-04-14)",
+      "file": "rustc-1.95.0-x86_64-pc-windows-msvc.tar.xz",
+      "sha256": "4cb1f3b578adc6541cbe13a6f85f1fd8c0ce643d90b506a36dee24c680864c67",
+      "url": "https://static.rust-lang.org/dist/2026-04-16/rustc-1.95.0-x86_64-pc-windows-msvc.tar.xz",
+      "origin": "static.rust-lang.org",
+      "entries": 85,
+      "expanded_bytes": 441282684,
+      "component_markers": [
+        "rustc-1.95.0-x86_64-pc-windows-msvc/rustc/bin/rustc.exe"
+      ],
+      "bytes": 71577136,
+      "notice_count": 6,
+      "selected_native_count": 0
+    },
+    {
+      "component": "cargo",
+      "version": "0.96.0 (f2d3ce0bd 2026-03-21)",
+      "file": "cargo-1.95.0-x86_64-pc-windows-msvc.tar.xz",
+      "sha256": "cab2606cb2d0aa31c55d50512fe07a9f15e893227566fbeb448306760cd0d2bf",
+      "url": "https://static.rust-lang.org/dist/2026-04-16/cargo-1.95.0-x86_64-pc-windows-msvc.tar.xz",
+      "origin": "static.rust-lang.org",
+      "entries": 69,
+      "expanded_bytes": 42351632,
+      "component_markers": [
+        "cargo-1.95.0-x86_64-pc-windows-msvc/cargo/bin/cargo.exe"
+      ],
+      "bytes": 10006024,
+      "notice_count": 8,
+      "selected_native_count": 0
+    },
+    {
+      "component": "rust-std",
+      "version": "1.95.0 (59807616e 2026-04-14)",
+      "file": "rust-std-1.95.0-x86_64-pc-windows-msvc.tar.xz",
+      "sha256": "7c659bdc88646e7e1befa370881bd311be87b26f006933a28b40dcab2f7cc832",
+      "url": "https://static.rust-lang.org/dist/2026-04-16/rust-std-1.95.0-x86_64-pc-windows-msvc.tar.xz",
+      "origin": "static.rust-lang.org",
+      "entries": 64,
+      "expanded_bytes": 114636837,
+      "component_markers": [
+        "rust-std-1.95.0-x86_64-pc-windows-msvc/rust-std-x86_64-pc-windows-msvc/lib/rustlib/x86_64-pc-windows-msvc/lib"
+      ],
+      "bytes": 22068624,
+      "notice_count": 5,
+      "selected_native_count": 0
+    },
+    {
+      "component": "postgresql",
+      "version": "17.12-2",
+      "file": "postgresql-17.12-2-windows-x64-binaries.zip",
+      "sha256": "520c8c6f19abb3b31fa83ec5e486e2f769eedd7593d94e60a7cda8a5bfb4df91",
+      "url": "https://get.enterprisedb.com/postgresql/postgresql-17.12-2-windows-x64-binaries.zip",
+      "origin": "get.enterprisedb.com",
+      "entries": 22221,
+      "expanded_bytes": 1007692593,
+      "bytes": 386262342,
+      "notice_count": 267,
+      "selected_native_count": 24
+    }
+  ],
+  "python": {
+    "variants": {
+      "pure": {
+        "status": "metadata-closed",
+        "graph": {
+          "alembic": [
+            "SQLAlchemy>=1.4.23",
+            "Mako",
+            "typing-extensions>=4.12"
+          ],
+          "annotated-doc": [],
+          "annotated-types": [],
+          "anyio": [
+            "idna>=2.8"
+          ],
+          "click": [
+            "colorama; platform_system == \"Windows\""
+          ],
+          "colorama": [],
+          "fastapi": [
+            "starlette<1.0.0,>=0.40.0",
+            "pydantic>=2.7.0",
+            "typing-extensions>=4.8.0",
+            "typing-inspection>=0.4.2",
+            "annotated-doc>=0.0.2"
+          ],
+          "greenlet": [],
+          "h11": [],
+          "idna": [],
+          "mako": [
+            "MarkupSafe>=0.9.2"
+          ],
+          "markupsafe": [],
+          "psycopg": [
+            "tzdata; sys_platform == \"win32\""
+          ],
+          "pydantic": [
+            "annotated-types>=0.6.0",
+            "pydantic-core==2.41.5",
+            "typing-extensions>=4.14.1",
+            "typing-inspection>=0.4.2"
+          ],
+          "pydantic-core": [
+            "typing-extensions>=4.14.1"
+          ],
+          "sqlalchemy": [
+            "greenlet>=1; platform_machine == \"aarch64\" or (platform_machine == \"ppc64le\" or (platform_machine == \"x86_64\" or (platform_machine == \"amd64\" or (platform_machine == \"AMD64\" or (platform_machine == \"win32\" or platform_machine == \"WIN32\")))))",
+            "typing-extensions>=4.6.0"
+          ],
+          "starlette": [
+            "anyio<5,>=3.6.2"
+          ],
+          "typing-extensions": [],
+          "typing-inspection": [
+            "typing-extensions>=4.12.0"
+          ],
+          "tzdata": [],
+          "uvicorn": [
+            "click>=7.0",
+            "h11>=0.8"
+          ]
+        }
+      },
+      "binary": {
+        "status": "metadata-closed",
+        "graph": {
+          "alembic": [
+            "SQLAlchemy>=1.4.23",
+            "Mako",
+            "typing-extensions>=4.12"
+          ],
+          "annotated-doc": [],
+          "annotated-types": [],
+          "anyio": [
+            "idna>=2.8"
+          ],
+          "click": [
+            "colorama; platform_system == \"Windows\""
+          ],
+          "colorama": [],
+          "fastapi": [
+            "starlette<1.0.0,>=0.40.0",
+            "pydantic>=2.7.0",
+            "typing-extensions>=4.8.0",
+            "typing-inspection>=0.4.2",
+            "annotated-doc>=0.0.2"
+          ],
+          "greenlet": [],
+          "h11": [],
+          "idna": [],
+          "mako": [
+            "MarkupSafe>=0.9.2"
+          ],
+          "markupsafe": [],
+          "psycopg": [
+            "tzdata; sys_platform == \"win32\""
+          ],
+          "psycopg[binary]": [
+            "tzdata; sys_platform == \"win32\"",
+            "psycopg-binary==3.3.4; implementation_name != \"pypy\" and extra == \"binary\""
+          ],
+          "psycopg-binary": [],
+          "pydantic": [
+            "annotated-types>=0.6.0",
+            "pydantic-core==2.41.5",
+            "typing-extensions>=4.14.1",
+            "typing-inspection>=0.4.2"
+          ],
+          "pydantic-core": [
+            "typing-extensions>=4.14.1"
+          ],
+          "sqlalchemy": [
+            "greenlet>=1; platform_machine == \"aarch64\" or (platform_machine == \"ppc64le\" or (platform_machine == \"x86_64\" or (platform_machine == \"amd64\" or (platform_machine == \"AMD64\" or (platform_machine == \"win32\" or platform_machine == \"WIN32\")))))",
+            "typing-extensions>=4.6.0"
+          ],
+          "starlette": [
+            "anyio<5,>=3.6.2"
+          ],
+          "typing-extensions": [],
+          "typing-inspection": [
+            "typing-extensions>=4.12.0"
+          ],
+          "tzdata": [],
+          "uvicorn": [
+            "click>=7.0",
+            "h11>=0.8"
+          ]
+        }
+      }
+    },
+    "selected": [
+      {
+        "name": "alembic",
+        "version": "1.18.4",
+        "license": "MIT",
+        "requires_python": ">=3.10",
+        "provides_extra": [
+          "tz"
+        ],
+        "metadata_url": "https://pypi.org/pypi/alembic/1.18.4/json",
+        "file": "alembic-1.18.4-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/d2/29/6533c317b74f707ea28f8d633734dbda2119bbadfc61b2f3640ba835d0f7/alembic-1.18.4-py3-none-any.whl",
+        "bytes": 263893,
+        "sha256": "a5ed4adcf6d8a4cb575f3d759f071b03cd6e5c7618eb796cb52497be25bfe19a",
+        "uploaded": "2026-02-10T16:00:49.997126Z"
+      },
+      {
+        "name": "annotated-doc",
+        "version": "0.0.4",
+        "license": "MIT",
+        "requires_python": ">=3.8",
+        "provides_extra": null,
+        "metadata_url": "https://pypi.org/pypi/annotated-doc/0.0.4/json",
+        "file": "annotated_doc-0.0.4-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/1e/d3/26bf1008eb3d2daa8ef4cacc7f3bfdc11818d111f7e2d0201bc6e3b49d45/annotated_doc-0.0.4-py3-none-any.whl",
+        "bytes": 5303,
+        "sha256": "571ac1dc6991c450b25a9c2d84a3705e2ae7a53467b5d111c24fa8baabbed320",
+        "uploaded": "2025-11-10T22:07:40.673400Z"
+      },
+      {
+        "name": "annotated-types",
+        "version": "0.7.0",
+        "license": null,
+        "requires_python": ">=3.8",
+        "provides_extra": null,
+        "metadata_url": "https://pypi.org/pypi/annotated-types/0.7.0/json",
+        "file": "annotated_types-0.7.0-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/78/b6/6307fbef88d9b5ee7421e68d78a9f162e0da4900bc5f5793f6d3d0e34fb8/annotated_types-0.7.0-py3-none-any.whl",
+        "bytes": 13643,
+        "sha256": "1f02e8b43a8fbbc3f3e0d4f0f4bfc8131bcb4eebe8849b8e5c773f3a1c582a53",
+        "uploaded": "2024-05-20T21:33:24.100469Z"
+      },
+      {
+        "name": "anyio",
+        "version": "4.12.1",
+        "license": "MIT",
+        "requires_python": ">=3.9",
+        "provides_extra": [
+          "trio"
+        ],
+        "metadata_url": "https://pypi.org/pypi/anyio/4.12.1/json",
+        "file": "anyio-4.12.1-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/38/0e/27be9fdef66e72d64c0cdc3cc2823101b80585f8119b5c112c2e8f5f7dab/anyio-4.12.1-py3-none-any.whl",
+        "bytes": 113592,
+        "sha256": "d405828884fc140aa80a3c667b8beed277f1dfedec42ba031bd6ac3db606ab6c",
+        "uploaded": "2026-01-06T11:45:19.497480Z"
+      },
+      {
+        "name": "click",
+        "version": "8.3.1",
+        "license": "BSD-3-Clause",
+        "requires_python": ">=3.10",
+        "provides_extra": null,
+        "metadata_url": "https://pypi.org/pypi/click/8.3.1/json",
+        "file": "click-8.3.1-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/98/78/01c019cdb5d6498122777c1a43056ebb3ebfeef2076d9d026bfe15583b2b/click-8.3.1-py3-none-any.whl",
+        "bytes": 108274,
+        "sha256": "981153a64e25f12d547d3426c367a4857371575ee7ad18df2a6183ab0545b2a6",
+        "uploaded": "2025-11-15T20:45:41.139301Z"
+      },
+      {
+        "name": "colorama",
+        "version": "0.4.6",
+        "license": "",
+        "requires_python": "!=3.0.*,!=3.1.*,!=3.2.*,!=3.3.*,!=3.4.*,!=3.5.*,!=3.6.*,>=2.7",
+        "provides_extra": null,
+        "metadata_url": "https://pypi.org/pypi/colorama/0.4.6/json",
+        "file": "colorama-0.4.6-py2.py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/d1/d6/3965ed04c63042e047cb6a3e6ed1a63a35087b6a609aa3a15ed8ac56c221/colorama-0.4.6-py2.py3-none-any.whl",
+        "bytes": 25335,
+        "sha256": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6",
+        "uploaded": "2022-10-25T02:36:20.889702Z"
+      },
+      {
+        "name": "fastapi",
+        "version": "0.128.8",
+        "license": "MIT",
+        "requires_python": ">=3.9",
+        "provides_extra": [
+          "standard",
+          "standard-no-fastapi-cloud-cli",
+          "all"
+        ],
+        "metadata_url": "https://pypi.org/pypi/fastapi/0.128.8/json",
+        "file": "fastapi-0.128.8-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/9f/37/37b07e276f8923c69a5df266bfcb5bac4ba8b55dfe4a126720f8c48681d1/fastapi-0.128.8-py3-none-any.whl",
+        "bytes": 103630,
+        "sha256": "5618f492d0fe973a778f8fec97723f598aa9deee495040a8d51aaf3cf123ecf1",
+        "uploaded": "2026-02-11T15:19:35.209673Z"
+      },
+      {
+        "name": "greenlet",
+        "version": "3.3.1",
+        "license": "MIT AND Python-2.0",
+        "requires_python": ">=3.10",
+        "provides_extra": [
+          "docs",
+          "test"
+        ],
+        "metadata_url": "https://pypi.org/pypi/greenlet/3.3.1/json",
+        "file": "greenlet-3.3.1-cp314-cp314-win_amd64.whl",
+        "url": "https://files.pythonhosted.org/packages/52/cb/c21a3fd5d2c9c8b622e7bede6d6d00e00551a5ee474ea6d831b5f567a8b4/greenlet-3.3.1-cp314-cp314-win_amd64.whl",
+        "bytes": 228125,
+        "sha256": "96aff77af063b607f2489473484e39a0bbae730f2ea90c9e5606c9b73c44174a",
+        "uploaded": "2026-01-23T15:32:45.265894Z"
+      },
+      {
+        "name": "h11",
+        "version": "0.16.0",
+        "license": "MIT",
+        "requires_python": ">=3.8",
+        "provides_extra": null,
+        "metadata_url": "https://pypi.org/pypi/h11/0.16.0/json",
+        "file": "h11-0.16.0-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/04/4b/29cac41a4d98d144bf5f6d33995617b185d14b22401f75ca86f384e87ff1/h11-0.16.0-py3-none-any.whl",
+        "bytes": 37515,
+        "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+        "uploaded": "2025-04-24T03:35:24.344199Z"
+      },
+      {
+        "name": "idna",
+        "version": "3.11",
+        "license": "BSD-3-Clause",
+        "requires_python": ">=3.8",
+        "provides_extra": [
+          "all"
+        ],
+        "metadata_url": "https://pypi.org/pypi/idna/3.11/json",
+        "file": "idna-3.11-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/0e/61/66938bbb5fc52dbdf84594873d5b51fb1f7c7794e9c0f5bd885f30bc507b/idna-3.11-py3-none-any.whl",
+        "bytes": 71008,
+        "sha256": "771a87f49d9defaf64091e6e6fe9c18d4833f140bd19464795bc32d966ca37ea",
+        "uploaded": "2025-10-12T14:55:18.883979Z"
+      },
+      {
+        "name": "mako",
+        "version": "1.3.10",
+        "license": "MIT",
+        "requires_python": ">=3.8",
+        "provides_extra": [
+          "testing",
+          "babel",
+          "lingua"
+        ],
+        "metadata_url": "https://pypi.org/pypi/mako/1.3.10/json",
+        "file": "mako-1.3.10-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/87/fb/99f81ac72ae23375f22b7afdb7642aba97c00a713c217124420147681a2f/mako-1.3.10-py3-none-any.whl",
+        "bytes": 78509,
+        "sha256": "baef24a52fc4fc514a0887ac600f9f1cff3d82c61d4d700a1fa84d597b88db59",
+        "uploaded": "2025-04-10T12:50:53.297730Z"
+      },
+      {
+        "name": "markupsafe",
+        "version": "3.0.3",
+        "license": "BSD-3-Clause",
+        "requires_python": ">=3.9",
+        "provides_extra": null,
+        "metadata_url": "https://pypi.org/pypi/markupsafe/3.0.3/json",
+        "file": "markupsafe-3.0.3-cp314-cp314-win_amd64.whl",
+        "url": "https://files.pythonhosted.org/packages/28/52/182836104b33b444e400b14f797212f720cbc9ed6ba34c800639d154e821/markupsafe-3.0.3-cp314-cp314-win_amd64.whl",
+        "bytes": 15341,
+        "sha256": "bdc919ead48f234740ad807933cdf545180bfbe9342c2bb451556db2ed958581",
+        "uploaded": "2025-09-27T18:37:16.496852Z"
+      },
+      {
+        "name": "psycopg",
+        "version": "3.3.4",
+        "license": "LGPL-3.0-only",
+        "requires_python": ">=3.10",
+        "provides_extra": [
+          "c",
+          "binary",
+          "pool",
+          "test",
+          "dev",
+          "docs"
+        ],
+        "metadata_url": "https://pypi.org/pypi/psycopg/3.3.4/json",
+        "file": "psycopg-3.3.4-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/5c/e0/7b3dee031daae7743609ce3c746565d4a3ed7c2c186479eb48e34e838c64/psycopg-3.3.4-py3-none-any.whl",
+        "bytes": 213001,
+        "sha256": "b6bbc25ccf05c8fad3b061d9db2ef0909a555171b84b07f29458a447253d679a",
+        "uploaded": "2026-05-01T23:20:50.816614Z"
+      },
+      {
+        "name": "psycopg-binary",
+        "version": "3.3.4",
+        "license": "LGPL-3.0-only",
+        "requires_python": ">=3.10",
+        "provides_extra": null,
+        "metadata_url": "https://pypi.org/pypi/psycopg-binary/3.3.4/json",
+        "file": "psycopg_binary-3.3.4-cp314-cp314-win_amd64.whl",
+        "url": "https://files.pythonhosted.org/packages/eb/e6/5fff07a70d1f945ed90ae131c3bd76cab32beff7c58c6db15ad5820b6d1f/psycopg_binary-3.3.4-cp314-cp314-win_amd64.whl",
+        "bytes": 3666849,
+        "sha256": "c37e024c07308cd06cf3ec51bfd0e7f6157585a4d84d1bce4a7f5f7913719bf8",
+        "uploaded": "2026-05-01T23:31:51.165107Z"
+      },
+      {
+        "name": "pydantic",
+        "version": "2.12.5",
+        "license": "MIT",
+        "requires_python": ">=3.9",
+        "provides_extra": [
+          "email",
+          "timezone"
+        ],
+        "metadata_url": "https://pypi.org/pypi/pydantic/2.12.5/json",
+        "file": "pydantic-2.12.5-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/5a/87/b70ad306ebb6f9b585f114d0ac2137d792b48be34d732d60e597c2f8465a/pydantic-2.12.5-py3-none-any.whl",
+        "bytes": 463580,
+        "sha256": "e561593fccf61e8a20fc46dfc2dfe075b8be7d0188df33f221ad1f0139180f9d",
+        "uploaded": "2025-11-26T15:11:44.605145Z"
+      },
+      {
+        "name": "pydantic-core",
+        "version": "2.41.5",
+        "license": "MIT",
+        "requires_python": ">=3.9",
+        "provides_extra": null,
+        "metadata_url": "https://pypi.org/pypi/pydantic-core/2.41.5/json",
+        "file": "pydantic_core-2.41.5-cp314-cp314-win_amd64.whl",
+        "url": "https://files.pythonhosted.org/packages/48/5d/56ba7b24e9557f99c9237e29f5c09913c81eeb2f3217e40e922353668092/pydantic_core-2.41.5-cp314-cp314-win_amd64.whl",
+        "bytes": 2015489,
+        "sha256": "8e7c86f27c585ef37c35e56a96363ab8de4e549a95512445b85c96d3e2f7c1bf",
+        "uploaded": "2025-11-04T13:41:24.076832Z"
+      },
+      {
+        "name": "sqlalchemy",
+        "version": "2.0.47",
+        "license": "MIT",
+        "requires_python": ">=3.7",
+        "provides_extra": [
+          "asyncio",
+          "mypy",
+          "mssql",
+          "mssql-pymssql",
+          "mssql-pyodbc",
+          "mysql",
+          "mysql-connector",
+          "mariadb-connector",
+          "oracle",
+          "oracle-oracledb",
+          "postgresql",
+          "postgresql-pg8000",
+          "postgresql-asyncpg",
+          "postgresql-psycopg2binary",
+          "postgresql-psycopg2cffi",
+          "postgresql-psycopg",
+          "postgresql-psycopgbinary",
+          "pymysql",
+          "aiomysql",
+          "aioodbc",
+          "asyncmy",
+          "aiosqlite",
+          "sqlcipher"
+        ],
+        "metadata_url": "https://pypi.org/pypi/sqlalchemy/2.0.47/json",
+        "file": "sqlalchemy-2.0.47-cp314-cp314-win_amd64.whl",
+        "url": "https://files.pythonhosted.org/packages/aa/ef/1035a90d899e61810791c052004958be622a2cf3eb3df71c3fe20778c5d0/sqlalchemy-2.0.47-cp314-cp314-win_amd64.whl",
+        "bytes": 2142181,
+        "sha256": "209467ff73ea1518fe1a5aaed9ba75bb9e33b2666e2553af9ccd13387bf192cb",
+        "uploaded": "2026-02-24T17:23:01.001523Z"
+      },
+      {
+        "name": "starlette",
+        "version": "0.52.1",
+        "license": "BSD-3-Clause",
+        "requires_python": ">=3.10",
+        "provides_extra": [
+          "full"
+        ],
+        "metadata_url": "https://pypi.org/pypi/starlette/0.52.1/json",
+        "file": "starlette-0.52.1-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/81/0d/13d1d239a25cbfb19e740db83143e95c772a1fe10202dda4b76792b114dd/starlette-0.52.1-py3-none-any.whl",
+        "bytes": 74272,
+        "sha256": "0029d43eb3d273bc4f83a08720b4912ea4b071087a3b48db01b7c839f7954d74",
+        "uploaded": "2026-01-18T13:34:09.188742Z"
+      },
+      {
+        "name": "typing-extensions",
+        "version": "4.15.0",
+        "license": "PSF-2.0",
+        "requires_python": ">=3.9",
+        "provides_extra": null,
+        "metadata_url": "https://pypi.org/pypi/typing-extensions/4.15.0/json",
+        "file": "typing_extensions-4.15.0-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/18/67/36e9267722cc04a6b9f15c7f3441c2363321a3ea07da7ae0c0707beb2a9c/typing_extensions-4.15.0-py3-none-any.whl",
+        "bytes": 44614,
+        "sha256": "f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548",
+        "uploaded": "2025-08-25T13:49:24.860024Z"
+      },
+      {
+        "name": "typing-inspection",
+        "version": "0.4.2",
+        "license": "MIT",
+        "requires_python": ">=3.9",
+        "provides_extra": null,
+        "metadata_url": "https://pypi.org/pypi/typing-inspection/0.4.2/json",
+        "file": "typing_inspection-0.4.2-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/dc/9b/47798a6c91d8bdb567fe2698fe81e0c6b7cb7ef4d13da4114b41d239f65d/typing_inspection-0.4.2-py3-none-any.whl",
+        "bytes": 14611,
+        "sha256": "4ed1cacbdc298c220f1bd249ed5287caa16f34d44ef4e9c3d0cbad5b521545e7",
+        "uploaded": "2025-10-01T02:14:40.154613Z"
+      },
+      {
+        "name": "tzdata",
+        "version": "2025.3",
+        "license": "Apache-2.0",
+        "requires_python": ">=2",
+        "provides_extra": null,
+        "metadata_url": "https://pypi.org/pypi/tzdata/2025.3/json",
+        "file": "tzdata-2025.3-py2.py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/c7/b0/003792df09decd6849a5e39c28b513c06e84436a54440380862b5aeff25d/tzdata-2025.3-py2.py3-none-any.whl",
+        "bytes": 348521,
+        "sha256": "06a47e5700f3081aab02b2e513160914ff0694bce9947d6b76ebd6bf57cfc5d1",
+        "uploaded": "2025-12-13T17:45:33.889947Z"
+      },
+      {
+        "name": "uvicorn",
+        "version": "0.41.0",
+        "license": "BSD-3-Clause",
+        "requires_python": ">=3.10",
+        "provides_extra": [
+          "standard"
+        ],
+        "metadata_url": "https://pypi.org/pypi/uvicorn/0.41.0/json",
+        "file": "uvicorn-0.41.0-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/83/e4/d04a086285c20886c0daad0e026f250869201013d18f81d9ff5eada73a88/uvicorn-0.41.0-py3-none-any.whl",
+        "bytes": 68783,
+        "sha256": "29e35b1d2c36a04b9e180d4007ede3bcb32a85fbdfd6c6aeb3f26839de088187",
+        "uploaded": "2026-02-16T23:07:22.357459Z"
+      }
+    ],
+    "audit_errors": {},
+    "archive_count": 22,
+    "expanded_bytes": 36767836
+  },
+  "npm": {
+    "project_lock": "blocked",
+    "entries": [
+      {
+        "name": "@tauri-apps/api",
+        "version": "2.12.5",
+        "url": "https://registry.npmjs.org/@tauri-apps/api/-/api-2.12.5.tgz",
+        "origin": "registry.npmjs.org",
+        "algorithm": "sha512",
+        "digest": "1bd40832de5fcc40fe692e108552b7c351d62caa4b2301ff327a42afdcf5ba01841e74b63919aaacb91cd2e00b3a344ae2a5c9cbee188b0f0b0e5fca89c0b51e",
+        "integrity": "sha512-G9QIMt5fzED+aS4QhVK3w1HWLKpLIwH/MnpCr9z1ugGEHnS2ORmqrLkc0uALOjRK4qXJy+4Yiw8LDl/KicC1Hg==",
+        "metadata_url": "https://registry.npmjs.org/@tauri-apps%2Fapi/2.12.5",
+        "registry_signatures": [
+          {
+            "sig": "MEUCIBZmqQUYpsS3kYVO5iohmWSBATnuxzLRQF2XoxNN4CsXAiEAvTvBRQKPkV3N5PNqxpl7VpLlPXBgJmRkO+r0gB5zDo0=",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          },
+          {
+            "sig": "MEYCIQDKA15u4N3DIgKSQkIUvDX8UaQariG/M7FfHKdBlTRQugIhAJH3JSjIKQANT+ceXu/xD32pI09O/Q0JkZCsFhA7ob+6",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "license": "Apache-2.0 OR MIT",
+        "engine": null,
+        "dependencies": {},
+        "optional_dependencies": {},
+        "peers": {},
+        "os": null,
+        "cpu": null,
+        "lifecycle": {},
+        "file": "api-2.12.5.tgz",
+        "bytes": 180838,
+        "inspection": {
+          "entries": 67,
+          "expanded_bytes": 892556,
+          "notices": {
+            "package/LICENSE-MIT": "9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d",
+            "package/LICENSE-APACHE-2.0": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+          },
+          "build_rs": [],
+          "license": "Apache-2.0 OR MIT",
+          "proc_macro": false,
+          "lifecycle": {},
+          "native_headers": []
+        },
+        "status": "official digest matched"
+      },
+      {
+        "name": "@tauri-apps/cli",
+        "version": "2.12.6",
+        "url": "https://registry.npmjs.org/@tauri-apps/cli/-/cli-2.12.6.tgz",
+        "origin": "registry.npmjs.org",
+        "algorithm": "sha512",
+        "digest": "fdc39e420aaaf0f0433ce0ce8e34f4607b38ab12821dc40c58c8819b8acb33724dafd99913e3c734a38ae3302484852d60c34bff47f0796e3c54dbf30f501ba8",
+        "integrity": "sha512-/cOeQgqq8PBDPODOjjT0YHs4qxKCHcQMWMiBm4rLM3JNr9mZE+PHNKOK4zAkhIUtYMNL/0fweW48VNvzD1AbqA==",
+        "metadata_url": "https://registry.npmjs.org/@tauri-apps%2Fcli/2.12.6",
+        "registry_signatures": [
+          {
+            "sig": "MEYCIQCTZWaV2lud4rFA6SjPaMzYP5JUXNYZpu2qaOV/Kk4sSwIhAJmgDyrrhLkGy2+fJGkRIhz9BvEtsx6PddrT+tm5skDW",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          },
+          {
+            "sig": "MEUCIARhMi2YrRdgzEExR5gKooK7zJclan7Y6bCJ274jkrisAiEA1YcsKJIHqrdRDzXOBnuangbOBRoDdBN8X2viamxy6Xo=",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "license": "Apache-2.0 OR MIT",
+        "engine": {
+          "node": ">= 10"
+        },
+        "dependencies": {},
+        "optional_dependencies": {
+          "@tauri-apps/cli-darwin-x64": "2.12.6",
+          "@tauri-apps/cli-darwin-arm64": "2.12.6",
+          "@tauri-apps/cli-linux-x64-gnu": "2.12.6",
+          "@tauri-apps/cli-linux-x64-musl": "2.12.6",
+          "@tauri-apps/cli-win32-x64-msvc": "2.12.6",
+          "@tauri-apps/cli-linux-arm64-gnu": "2.12.6",
+          "@tauri-apps/cli-win32-ia32-msvc": "2.12.6",
+          "@tauri-apps/cli-linux-arm64-musl": "2.12.6",
+          "@tauri-apps/cli-win32-arm64-msvc": "2.12.6",
+          "@tauri-apps/cli-linux-riscv64-gnu": "2.12.6",
+          "@tauri-apps/cli-linux-arm-gnueabihf": "2.12.6"
+        },
+        "peers": {},
+        "os": null,
+        "cpu": null,
+        "lifecycle": {},
+        "file": "cli-2.12.6.tgz",
+        "bytes": 102840,
+        "inspection": {
+          "entries": 12,
+          "expanded_bytes": 437444,
+          "notices": {
+            "package/LICENSE-MIT": "9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d",
+            "package/LICENSE-APACHE-2.0": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+          },
+          "build_rs": [],
+          "license": "Apache-2.0 OR MIT",
+          "proc_macro": false,
+          "lifecycle": {},
+          "native_headers": []
+        },
+        "status": "official digest matched"
+      },
+      {
+        "name": "@tauri-apps/cli-win32-x64-msvc",
+        "version": "2.12.6",
+        "url": "https://registry.npmjs.org/@tauri-apps/cli-win32-x64-msvc/-/cli-win32-x64-msvc-2.12.6.tgz",
+        "origin": "registry.npmjs.org",
+        "algorithm": "sha512",
+        "digest": "8a89fb0a16e3db544ec4c4698d0ec6f2bcf9b0839a23b228050ba6d68ab9b25d55e73196c9cfe86270ab42156a3b64f12bf9410d6c6deb8f01ccb8b4d926375e",
+        "integrity": "sha512-ion7Chbj21ROxMRpjQ7G8rz5sIOaI7IoBQum1oq5sl1V5zGWyc/oYnCrQhVqO2TxK/lBDWxt648BzLi02SY3Xg==",
+        "metadata_url": "https://registry.npmjs.org/@tauri-apps%2Fcli-win32-x64-msvc/2.12.6",
+        "registry_signatures": [
+          {
+            "sig": "MEYCIQCiZkKIZKpTV4ayJ+BrIa3+B3284038bEGDc6TPD4QQ2wIhANEKJnM0kl+QoB0CdYsq44nzL3EXKfsltrCfw47BtiUN",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          },
+          {
+            "sig": "MEQCIFxlqBdoCCG52woiEcVxSgLkAkqG+OamxzHcPfJWihF5AiBRHXbvX1BxZ953wHAMOfpEyEyqvfcwKp+s9XS90OJ/3A==",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "license": "Apache-2.0 OR MIT",
+        "engine": {
+          "node": ">= 10"
+        },
+        "dependencies": {},
+        "optional_dependencies": {},
+        "peers": {},
+        "os": [
+          "win32"
+        ],
+        "cpu": [
+          "x64"
+        ],
+        "lifecycle": {},
+        "file": "cli-win32-x64-msvc-2.12.6.tgz",
+        "bytes": 8166054,
+        "inspection": {
+          "entries": 3,
+          "expanded_bytes": 16441132,
+          "notices": {},
+          "build_rs": [],
+          "license": "Apache-2.0 OR MIT",
+          "proc_macro": false,
+          "lifecycle": {},
+          "native_headers": [
+            {
+              "name": "package/cli.win32-x64-msvc.node",
+              "machine": "0x8664",
+              "embedded_certificate_bytes": 0,
+              "imports": [
+                "kernel32.dll",
+                "shell32.dll",
+                "ntdll.dll",
+                "advapi32.dll",
+                "userenv.dll",
+                "shlwapi.dll",
+                "ole32.dll",
+                "oleaut32.dll",
+                "bcryptprimitives.dll",
+                "api-ms-win-core-synch-l1-2-0.dll",
+                "ws2_32.dll",
+                "bcrypt.dll",
+                "iphlpapi.dll",
+                "crypt32.dll",
+                "user32.dll"
+              ],
+              "delay_imports": []
+            }
+          ]
+        },
+        "status": "official digest matched"
+      },
+      {
+        "name": "react",
+        "version": "19.2.6",
+        "url": "https://registry.npmjs.org/react/-/react-19.2.6.tgz",
+        "origin": "registry.npmjs.org",
+        "algorithm": "sha512",
+        "digest": "b1f58619f6af8b4c6bf0f834b15b321cc00ece25582a03cb36b4bb8a0fa2bcc35bdf06c2070dcac6d7e5b06040c03de0610944fc0119b132e04e846b4828dbd1",
+        "integrity": "sha512-sfWGGfavi0xr8Pg0sVsyHMAOziVYKgPLNrS7ig+ivMNb3wbCBw3KxtflsGBAwD3gYQlE/AEZsTLgToRrSCjb0Q==",
+        "metadata_url": "https://registry.npmjs.org/react/19.2.6",
+        "registry_signatures": [
+          {
+            "sig": "MEUCIQDvotUIZ3Jr9C7AGrEfK9AdQVflI5kuVvAGAw9va/cUFQIgA343f54aJ6pZnCFI8kvE8NdRjR/MrZtq1tf4NJB+xdw=",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "license": "MIT",
+        "engine": {
+          "node": ">=0.10.0"
+        },
+        "dependencies": {},
+        "optional_dependencies": {},
+        "peers": {},
+        "os": null,
+        "cpu": null,
+        "lifecycle": {},
+        "file": "react-19.2.6.tgz",
+        "bytes": 24804,
+        "inspection": {
+          "entries": 27,
+          "expanded_bytes": 171604,
+          "notices": {
+            "package/LICENSE": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+          },
+          "build_rs": [],
+          "license": "MIT",
+          "proc_macro": false,
+          "lifecycle": {},
+          "native_headers": []
+        },
+        "status": "official digest matched"
+      },
+      {
+        "name": "react-dom",
+        "version": "19.2.6",
+        "url": "https://registry.npmjs.org/react-dom/-/react-dom-19.2.6.tgz",
+        "origin": "registry.npmjs.org",
+        "algorithm": "sha512",
+        "digest": "d29acc23e86f05b3e3b169f10cbc65086c8cf0f37a52e5a311409899984eebbc4857d5dab1afebfef0e7abe5f2ab82e8dbb83c4126cee58cc046ed03d52a6cde",
+        "integrity": "sha512-0prMI+hvBbPjsWnxDLxlCGyM8PN6UuWjEUCYmZhO67xIV9Xasa/r/vDnq+Xyq4Lo27g8QSbO5YzARu0D1Sps3g==",
+        "metadata_url": "https://registry.npmjs.org/react-dom/19.2.6",
+        "registry_signatures": [
+          {
+            "sig": "MEUCIDsUmh7uYMuiI1fMEryzI2Lc1kS5wbsask8vgzr9L42HAiEA1fjU5n/z6ApCSUINaTbTPKU2nvLD2zjOaVrRha5b6qc=",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "license": "MIT",
+        "engine": null,
+        "dependencies": {
+          "scheduler": "^0.27.0"
+        },
+        "optional_dependencies": {},
+        "peers": {
+          "react": "^19.2.6"
+        },
+        "os": null,
+        "cpu": null,
+        "lifecycle": {},
+        "file": "react-dom-19.2.6.tgz",
+        "bytes": 1276390,
+        "inspection": {
+          "entries": 43,
+          "expanded_bytes": 7319413,
+          "notices": {
+            "package/LICENSE": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+          },
+          "build_rs": [],
+          "license": "MIT",
+          "proc_macro": false,
+          "lifecycle": {},
+          "native_headers": []
+        },
+        "status": "official digest matched"
+      },
+      {
+        "name": "scheduler",
+        "version": "0.27.0",
+        "url": "https://registry.npmjs.org/scheduler/-/scheduler-0.27.0.tgz",
+        "origin": "registry.npmjs.org",
+        "algorithm": "sha512",
+        "digest": "78dbfe5ab55b2aed5fdef6d8253ff1b62179b320391cf20cb5ff48818fe72a0d2c5aacc0504bea63fc66ece71973fa9a7cbc7f88ef4580e99e480a78bf9b62fd",
+        "integrity": "sha512-eNv+WrVbKu1f3vbYJT/xtiF5syA5HPIMtf9IgY/nKg0sWqzAUEvqY/xm7OcZc/qafLx/iO9FgOmeSAp4v5ti/Q==",
+        "metadata_url": "https://registry.npmjs.org/scheduler/0.27.0",
+        "registry_signatures": [
+          {
+            "sig": "MEUCIQCack5vHWKaO0QKERoq6u2nwR4oANQ9dLApCdNzJ7eJNgIgW7gYxV4eIWVrzAII08xKwzgRFPaa4iJFwfZAQWlUSsE=",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "license": "MIT",
+        "engine": null,
+        "dependencies": {},
+        "optional_dependencies": {},
+        "peers": {},
+        "os": null,
+        "cpu": null,
+        "lifecycle": {},
+        "file": "scheduler-0.27.0.tgz",
+        "bytes": 10015,
+        "inspection": {
+          "entries": 15,
+          "expanded_bytes": 82665,
+          "notices": {
+            "package/LICENSE": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+          },
+          "build_rs": [],
+          "license": "MIT",
+          "proc_macro": false,
+          "lifecycle": {},
+          "native_headers": []
+        },
+        "status": "official digest matched"
+      },
+      {
+        "name": "typescript",
+        "version": "6.0.3",
+        "url": "https://registry.npmjs.org/typescript/-/typescript-6.0.3.tgz",
+        "origin": "registry.npmjs.org",
+        "algorithm": "sha512",
+        "digest": "cb64efbb14993c3c906a490544f6472859be28a56a222b1d83dfc26709bd7edbca5cb3fc3515a3dfcfce0e335baf8dd2b285ea36e022b047f519d0b1a9671d07",
+        "integrity": "sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==",
+        "metadata_url": "https://registry.npmjs.org/typescript/6.0.3",
+        "registry_signatures": [
+          {
+            "sig": "MEYCIQDv8tVB8x5z1EeS+UHLgSqOywErEEFERRmMNef6kTXsPQIhAMO+L+ktR6FwCDSc+z0KD68md8mvKukeVzgjuBhoie9i",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "license": "Apache-2.0",
+        "engine": {
+          "node": ">=14.17"
+        },
+        "dependencies": {},
+        "optional_dependencies": {},
+        "peers": {},
+        "os": null,
+        "cpu": null,
+        "lifecycle": {},
+        "file": "typescript-6.0.3.tgz",
+        "bytes": 4515854,
+        "inspection": {
+          "entries": 140,
+          "expanded_bytes": 24346827,
+          "notices": {
+            "package/LICENSE.txt": "a7d00bfd54525bc694b6e32f64c7ebcf5e6b7ae3657be5cc12767bce74654a47"
+          },
+          "build_rs": [],
+          "license": "Apache-2.0",
+          "proc_macro": false,
+          "lifecycle": {},
+          "native_headers": []
+        },
+        "status": "official digest matched"
+      },
+      {
+        "name": "@types/react",
+        "version": "19.2.14",
+        "url": "https://registry.npmjs.org/@types/react/-/react-19.2.14.tgz",
+        "origin": "registry.npmjs.org",
+        "algorithm": "sha512",
+        "digest": "8a57131ff52788290c76d7b192808dd1b23ba4c7090ef99014fbee3ef98469803f3527c54c081d5122c0a158da4499bbfba3ef70cfaad7360ec12e304d8305f7",
+        "integrity": "sha512-ilcTH/UniCkMdtexkoCN0bI7pMcJDvmQFPvuPvmEaYA/NSfFTAgdUSLAoVjaRJm7+6PvcM+q1zYOwS4wTYMF9w==",
+        "metadata_url": "https://registry.npmjs.org/@types%2Freact/19.2.14",
+        "registry_signatures": [
+          {
+            "sig": "MEQCIAJUcO4HTvDtH4BdlAoIRxTkj7KsgDrlBwzSt4CgyljYAiBwdoqUsDXh1aGHO143xyHH1BSsscTIjtA/hb3UrFa9/A==",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "license": "MIT",
+        "engine": null,
+        "dependencies": {
+          "csstype": "^3.2.2"
+        },
+        "optional_dependencies": {},
+        "peers": {},
+        "os": null,
+        "cpu": null,
+        "lifecycle": {},
+        "file": "react-19.2.14.tgz",
+        "bytes": 77920,
+        "inspection": {
+          "entries": 18,
+          "expanded_bytes": 410399,
+          "notices": {
+            "react/LICENSE": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+          },
+          "build_rs": [],
+          "license": "MIT",
+          "proc_macro": false,
+          "lifecycle": {},
+          "native_headers": []
+        },
+        "status": "official digest matched"
+      },
+      {
+        "name": "@types/react-dom",
+        "version": "19.2.3",
+        "url": "https://registry.npmjs.org/@types/react-dom/-/react-dom-19.2.3.tgz",
+        "origin": "registry.npmjs.org",
+        "algorithm": "sha512",
+        "digest": "8e9d8bfde63a7e7f8a81555000ea9822d6c5d1563f600a5ee4ccf61746b29123bc831df56d8099caf49e6310872afcc71b97998dcfb3c9a4b906b056c9adbe91",
+        "integrity": "sha512-jp2L/eY6fn+KgVVQAOqYItbF0VY/YApe5Mz2F0aykSO8gx31bYCZyvSeYxCHKvzHG5eZjc+zyaS5BrBWya2+kQ==",
+        "metadata_url": "https://registry.npmjs.org/@types%2Freact-dom/19.2.3",
+        "registry_signatures": [
+          {
+            "sig": "MEQCIHq+/ba8qxYDp71NctNCbL57+47Zp5xc9+YlGhxgcouWAiAseK206xFqk3tneDsBKw5PxLCyGlvPpLe22X52XjILWg==",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "license": "MIT",
+        "engine": null,
+        "dependencies": {},
+        "optional_dependencies": {},
+        "peers": {
+          "@types/react": "^19.2.0"
+        },
+        "os": null,
+        "cpu": null,
+        "lifecycle": {},
+        "file": "react-dom-19.2.3.tgz",
+        "bytes": 7725,
+        "inspection": {
+          "entries": 19,
+          "expanded_bytes": 30063,
+          "notices": {
+            "react-dom/LICENSE": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+          },
+          "build_rs": [],
+          "license": "MIT",
+          "proc_macro": false,
+          "lifecycle": {},
+          "native_headers": []
+        },
+        "status": "official digest matched"
+      },
+      {
+        "name": "csstype",
+        "version": "3.2.3",
+        "url": "https://registry.npmjs.org/csstype/-/csstype-3.2.3.tgz",
+        "origin": "registry.npmjs.org",
+        "algorithm": "sha512",
+        "digest": "cf51c629c632db103c00641fc2b9f43c0cbe3c1ed7fc64a3dd45495bda8aca7e37c566be825e675e6538aaa2cc4735952c50bc2aeb145fc4ffd240a2398a4021",
+        "integrity": "sha512-z1HGKcYy2xA8AGQfwrn0PAy+PB7X/GSj3UVJW9qKyn43xWa+gl5nXmU4qqLMRzWVLFC8KusUX8T/0kCiOYpAIQ==",
+        "metadata_url": "https://registry.npmjs.org/csstype/3.2.3",
+        "registry_signatures": [
+          {
+            "sig": "MEUCIQCW+CNKJwot6/l093k7h2clXR0Ucofwk9ZTjRiRC02OjwIgAYsOZV+Mfm2Bj8yEH7GbF3VGBDmDxQtNVg0JE6wj8mo=",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "license": "MIT",
+        "engine": null,
+        "dependencies": {},
+        "optional_dependencies": {},
+        "peers": {},
+        "os": null,
+        "cpu": null,
+        "lifecycle": {},
+        "file": "csstype-3.2.3.tgz",
+        "bytes": 138324,
+        "inspection": {
+          "entries": 5,
+          "expanded_bytes": 1253449,
+          "notices": {
+            "package/LICENSE": "11d55bd4541c75ee7879547ac49089c489163dae49551389713c3d026cab383e"
+          },
+          "build_rs": [],
+          "license": "MIT",
+          "proc_macro": false,
+          "lifecycle": {},
+          "native_headers": []
+        },
+        "status": "official digest matched"
+      },
+      {
+        "name": "vite",
+        "version": "8.0.12",
+        "url": "https://registry.npmjs.org/vite/-/vite-8.0.12.tgz",
+        "origin": "registry.npmjs.org",
+        "algorithm": "sha512",
+        "digest": "c36743a1f396bf6401d3d6484d906cbca4d502562f3d1e08026ad8fefd22afd2af2ecd31c9b47b8b8f30c61335fe8c8158edf8c0f9ecf9b3c6c3966b66a0e966",
+        "integrity": "sha512-w2dDofOWv2QB09ZITZBsvKTVAlYvPR4IAmrY/v0ir9KvLs0xybR7i48wxhM1/oyBWO34wPns+bPGw5ZrZqDpZg==",
+        "metadata_url": "https://registry.npmjs.org/vite/8.0.12",
+        "registry_signatures": [
+          {
+            "sig": "MEUCIHWpeGqrYv0SSA66JMVtoNnieV9jX5XK2spmFm1eqXjbAiEAuWviBS3TPUHyKoUDyurSlp3ehs4yLkicWb0MWyM57iY=",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "license": "MIT",
+        "engine": {
+          "node": "^20.19.0 || >=22.12.0"
+        },
+        "dependencies": {
+          "postcss": "^8.5.14",
+          "rolldown": "1.0.0",
+          "picomatch": "^4.0.4",
+          "tinyglobby": "^0.2.16",
+          "lightningcss": "^1.32.0"
+        },
+        "optional_dependencies": {
+          "fsevents": "~2.3.3"
+        },
+        "peers": {
+          "tsx": "^4.8.1",
+          "jiti": ">=1.21.0",
+          "less": "^4.0.0",
+          "sass": "^1.70.0",
+          "yaml": "^2.4.2",
+          "stylus": ">=0.54.8",
+          "terser": "^5.16.0",
+          "esbuild": "^0.27.0 || ^0.28.0",
+          "sugarss": "^5.0.0",
+          "@types/node": "^20.19.0 || >=22.12.0",
+          "sass-embedded": "^1.70.0",
+          "@vitejs/devtools": "^0.1.18"
+        },
+        "os": null,
+        "cpu": null,
+        "lifecycle": {},
+        "status": "metadata-only; Vite security decision pending"
+      },
+      {
+        "name": "@vitejs/plugin-react",
+        "version": "6.0.1",
+        "url": "https://registry.npmjs.org/@vitejs/plugin-react/-/plugin-react-6.0.1.tgz",
+        "origin": "registry.npmjs.org",
+        "algorithm": "sha512",
+        "digest": "97d5ff1377036fec58dd25b3946d4c386b76bac7c41c630d21a7a0694185b0b91bdd10a7fe4f3f4ce5c171a6fe3a77432384c1b64b53f3ff41c305bc562f4a51",
+        "integrity": "sha512-l9X/E3cDb+xY3SWzlG1MOGt2usfEHGMNIaegaUGFsLkb3RCn/k8/TOXBcab+OndDI4TBtktT8/9BwwW8Vi9KUQ==",
+        "metadata_url": "https://registry.npmjs.org/@vitejs%2Fplugin-react/6.0.1",
+        "registry_signatures": [
+          {
+            "sig": "MEMCIFwU3mBpV+bOf61NYVcm5t9FCMtGQOnd28RxtmkjtDnsAh8gF+U7KEXlMo/hB2Wvu/v7VlwCgnhhO0Yr4LTb4csE",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "license": "MIT",
+        "engine": {
+          "node": "^20.19.0 || >=22.12.0"
+        },
+        "dependencies": {
+          "@rolldown/pluginutils": "1.0.0-rc.7"
+        },
+        "optional_dependencies": {},
+        "peers": {
+          "vite": "^8.0.0",
+          "@rolldown/plugin-babel": "^0.1.7 || ^0.2.0",
+          "babel-plugin-react-compiler": "^1.0.0"
+        },
+        "os": null,
+        "cpu": null,
+        "lifecycle": {},
+        "status": "metadata-only; Vite security decision pending"
+      }
+    ],
+    "errors": {}
+  },
+  "cargo": {
+    "project_lock": "blocked; upstream is multi-target reference",
+    "entries": [
+      {
+        "name": "tauri",
+        "version": "2.12.7",
+        "url": "https://static.crates.io/crates/tauri/tauri-2.12.7.crate",
+        "origin": "static.crates.io",
+        "algorithm": "sha256",
+        "digest": "30fbfbb9dc9a2697b0e96d909ddc295fb18d2d82a58ed542ab8d9eba2edbe6da",
+        "metadata_url": "https://index.crates.io/ta/ur/tauri",
+        "rust_version": "1.90",
+        "dependencies": [
+          {
+            "name": "anyhow",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "bytes",
+            "req": "^1",
+            "features": [
+              "serde"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(any(target_os = \"android\", all(target_vendor = \"apple\", not(target_os = \"macos\"))))",
+            "kind": "normal"
+          },
+          {
+            "name": "cargo_toml",
+            "req": "^1.0",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "cookie",
+            "req": "^0.18",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "data-url",
+            "req": "^0.3",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "dirs",
+            "req": "^7",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "dunce",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "embed_plist",
+            "req": "^1.2",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(target_os = \"macos\")",
+            "kind": "normal"
+          },
+          {
+            "name": "getrandom",
+            "req": "^0.3",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "glob",
+            "req": "^0.3",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "glob",
+            "req": "^0.3",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "build"
+          },
+          {
+            "name": "gtk",
+            "req": "^0.18",
+            "features": [
+              "v3_24"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"openbsd\", target_os = \"netbsd\"))",
+            "kind": "normal"
+          },
+          {
+            "name": "heck",
+            "req": "^0.5",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(any(target_os = \"android\", all(target_vendor = \"apple\", not(target_os = \"macos\"))))",
+            "kind": "normal"
+          },
+          {
+            "name": "heck",
+            "req": "^0.5",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "build"
+          },
+          {
+            "name": "http",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "http-range",
+            "req": "^0.1",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "http-range",
+            "req": "^0.1.5",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "image",
+            "req": "^0.25",
+            "features": [],
+            "optional": true,
+            "default_features": false,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "jni",
+            "req": "^0.21",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(target_os = \"android\")",
+            "kind": "normal"
+          },
+          {
+            "name": "libc",
+            "req": "^0.2",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(all(target_vendor = \"apple\", not(target_os = \"macos\")))",
+            "kind": "normal"
+          },
+          {
+            "name": "log",
+            "req": "^0.4.21",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "mime",
+            "req": "^0.3",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "muda",
+            "req": "^0.20",
+            "features": [
+              "serde",
+              "gtk3"
+            ],
+            "optional": false,
+            "default_features": false,
+            "target": "cfg(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"openbsd\", target_os = \"netbsd\", target_os = \"windows\", target_os = \"macos\"))",
+            "kind": "normal"
+          },
+          {
+            "name": "objc2",
+            "req": "^0.6",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(target_vendor = \"apple\")",
+            "kind": "normal"
+          },
+          {
+            "name": "objc2-app-kit",
+            "req": "^0.3.2",
+            "features": [
+              "std",
+              "NSApplication",
+              "NSColor",
+              "NSResponder",
+              "NSView",
+              "NSWindow",
+              "NSImage"
+            ],
+            "optional": false,
+            "default_features": false,
+            "target": "cfg(target_os = \"macos\")",
+            "kind": "normal"
+          },
+          {
+            "name": "objc2-foundation",
+            "req": "^0.3.2",
+            "features": [
+              "std",
+              "NSData",
+              "NSEnumerator",
+              "NSThread"
+            ],
+            "optional": false,
+            "default_features": false,
+            "target": "cfg(target_os = \"macos\")",
+            "kind": "normal"
+          },
+          {
+            "name": "objc2-ui-kit",
+            "req": "^0.3.2",
+            "features": [
+              "UIApplication",
+              "UIResponder",
+              "UIView"
+            ],
+            "optional": false,
+            "default_features": false,
+            "target": "cfg(all(target_vendor = \"apple\", not(target_os = \"macos\")))",
+            "kind": "normal"
+          },
+          {
+            "name": "objc2-web-kit",
+            "req": "^0.3.2",
+            "features": [
+              "objc2-app-kit",
+              "WKWebView",
+              "WKWebViewConfiguration",
+              "WKUserContentController"
+            ],
+            "optional": false,
+            "default_features": false,
+            "target": "cfg(target_os = \"macos\")",
+            "kind": "normal"
+          },
+          {
+            "name": "percent-encoding",
+            "req": "^2",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "plist",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(target_os = \"macos\")",
+            "kind": "normal"
+          },
+          {
+            "name": "proptest",
+            "req": "^1.6.0",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "quickcheck",
+            "req": "^1.0.3",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "quickcheck_macros",
+            "req": "^1.0.0",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "raw-window-handle",
+            "req": "^0.6",
+            "features": [
+              "std"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "reqwest",
+            "req": "^0.13",
+            "features": [
+              "json",
+              "stream"
+            ],
+            "optional": false,
+            "default_features": false,
+            "target": "cfg(any(target_os = \"android\", all(target_vendor = \"apple\", not(target_os = \"macos\"))))",
+            "kind": "normal"
+          },
+          {
+            "name": "rustls",
+            "req": "^0.23",
+            "features": [
+              "ring"
+            ],
+            "optional": true,
+            "default_features": false,
+            "target": "cfg(any(target_os = \"android\", all(target_vendor = \"apple\", not(target_os = \"macos\"))))",
+            "kind": "normal"
+          },
+          {
+            "name": "serde",
+            "req": "^1",
+            "features": [
+              "derive",
+              "rc"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "serde",
+            "req": "^1",
+            "features": [
+              "derive"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "serde_json",
+            "req": "^1",
+            "features": [
+              "raw_value"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "serde_json",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "serde_repr",
+            "req": "^0.1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "serialize-to-javascript",
+            "req": "^0.1.2",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "specta",
+            "req": "^2.0.0-rc.16",
+            "features": [
+              "function",
+              "derive"
+            ],
+            "optional": true,
+            "default_features": false,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "swift-rs",
+            "req": "^1.0.9",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(all(target_vendor = \"apple\", not(target_os = \"macos\")))",
+            "kind": "normal"
+          },
+          {
+            "name": "tauri-build",
+            "req": "^2.7.6",
+            "features": [],
+            "optional": false,
+            "default_features": false,
+            "target": "cfg(false)",
+            "kind": "build"
+          },
+          {
+            "name": "tauri-macros",
+            "req": "~2.7.6",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "tauri-runtime",
+            "req": "~2.12.4",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "tauri-runtime-wry",
+            "req": "~2.12.5",
+            "features": [],
+            "optional": true,
+            "default_features": false,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "tauri-utils",
+            "req": "~2.10.4",
+            "features": [
+              "resources"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "tauri-utils",
+            "req": "~2.10.4",
+            "features": [
+              "build-2"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "build"
+          },
+          {
+            "name": "thiserror",
+            "req": "^2",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "tokio",
+            "req": "^1",
+            "features": [
+              "rt",
+              "rt-multi-thread",
+              "sync",
+              "fs",
+              "io-util"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "tokio",
+            "req": "^1",
+            "features": [
+              "full"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "tracing",
+            "req": "^0.1",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "tray-icon",
+            "req": "^0.25",
+            "features": [
+              "serde",
+              "libappindicator"
+            ],
+            "optional": true,
+            "default_features": false,
+            "target": "cfg(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"openbsd\", target_os = \"netbsd\", target_os = \"windows\", target_os = \"macos\"))",
+            "kind": "normal"
+          },
+          {
+            "name": "url",
+            "req": "^2",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "uuid",
+            "req": "^1",
+            "features": [
+              "v4"
+            ],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "webkit2gtk",
+            "req": "^2",
+            "features": [
+              "v2_40"
+            ],
+            "optional": true,
+            "default_features": true,
+            "target": "cfg(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"openbsd\", target_os = \"netbsd\"))",
+            "kind": "normal"
+          },
+          {
+            "name": "webview2-com",
+            "req": "^0.39",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": "cfg(windows)",
+            "kind": "normal"
+          },
+          {
+            "name": "window-vibrancy",
+            "req": "^0.8.1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(target_os = \"macos\")",
+            "kind": "normal"
+          },
+          {
+            "name": "window-vibrancy",
+            "req": "^0.8.1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(windows)",
+            "kind": "normal"
+          },
+          {
+            "name": "windows",
+            "req": "^0.62",
+            "features": [
+              "Win32_Foundation",
+              "Win32_UI",
+              "Win32_UI_WindowsAndMessaging",
+              "Win32_System_LibraryLoader",
+              "Win32_Graphics_Gdi"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(windows)",
+            "kind": "normal"
+          }
+        ],
+        "links": "Tauri",
+        "file": "tauri-2.12.7.crate",
+        "bytes": 329025,
+        "inspection": {
+          "entries": 143,
+          "expanded_bytes": 1485134,
+          "notices": {
+            "tauri-2.12.7/LICENSE-APACHE-2.0": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+            "tauri-2.12.7/LICENSE-MIT": "9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d"
+          },
+          "build_rs": [
+            "tauri-2.12.7/build.rs"
+          ],
+          "license": "Apache-2.0 OR MIT",
+          "proc_macro": false,
+          "lifecycle": {},
+          "native_headers": []
+        },
+        "status": "official digest matched"
+      },
+      {
+        "name": "tauri-build",
+        "version": "2.7.6",
+        "url": "https://static.crates.io/crates/tauri-build/tauri-build-2.7.6.crate",
+        "origin": "static.crates.io",
+        "algorithm": "sha256",
+        "digest": "73d80784e874fa117b9b00a6680cf2f9b8a51bbd14406bea980cf8f328b00646",
+        "metadata_url": "https://index.crates.io/ta/ur/tauri-build",
+        "rust_version": "1.90",
+        "dependencies": [
+          {
+            "name": "anyhow",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "cargo_toml",
+            "req": "^1.0",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "dirs",
+            "req": "^7",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "glob",
+            "req": "^0.3",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "heck",
+            "req": "^0.5",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "json-patch",
+            "req": "^4",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "quote",
+            "req": "^1",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "schemars",
+            "req": "^0.8.22",
+            "features": [
+              "preserve_order"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "semver",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "serde",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "serde_json",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "serial_test",
+            "req": "^3.5",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "static_vcruntime",
+            "req": "^3.0",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "strsim",
+            "req": "^0.11",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "tauri-codegen",
+            "req": "~2.7.6",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "tauri-utils",
+            "req": "~2.10.4",
+            "features": [
+              "build-2",
+              "resources"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "tauri-winres",
+            "req": "^0.3",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "walkdir",
+            "req": "^2",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          }
+        ],
+        "links": null,
+        "file": "tauri-build-2.7.6.crate",
+        "bytes": 44874,
+        "inspection": {
+          "entries": 14,
+          "expanded_bytes": 164711,
+          "notices": {
+            "tauri-build-2.7.6/LICENSE-APACHE-2.0": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+            "tauri-build-2.7.6/LICENSE-MIT": "9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d"
+          },
+          "build_rs": [],
+          "license": "Apache-2.0 OR MIT",
+          "proc_macro": false,
+          "lifecycle": {},
+          "native_headers": []
+        },
+        "status": "official digest matched"
+      },
+      {
+        "name": "tauri-runtime",
+        "version": "2.12.4",
+        "url": "https://static.crates.io/crates/tauri-runtime/tauri-runtime-2.12.4.crate",
+        "origin": "static.crates.io",
+        "algorithm": "sha256",
+        "digest": "60c2b14bd5265b63993cdc34ad526fb836e0fd0cf64a4634a895db0784844d5e",
+        "metadata_url": "https://index.crates.io/ta/ur/tauri-runtime",
+        "rust_version": "1.90",
+        "dependencies": [
+          {
+            "name": "cookie",
+            "req": "^0.18",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "dpi",
+            "req": "^0.1",
+            "features": [
+              "serde"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "gtk",
+            "req": "^0.18",
+            "features": [
+              "v3_24"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"openbsd\", target_os = \"netbsd\"))",
+            "kind": "normal"
+          },
+          {
+            "name": "http",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "jni",
+            "req": "^0.21",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(target_os = \"android\")",
+            "kind": "normal"
+          },
+          {
+            "name": "objc2",
+            "req": "^0.6",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(all(target_vendor = \"apple\", not(target_os = \"macos\")))",
+            "kind": "normal"
+          },
+          {
+            "name": "objc2",
+            "req": "^0.6",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(target_os = \"macos\")",
+            "kind": "normal"
+          },
+          {
+            "name": "objc2-ui-kit",
+            "req": "^0.3.2",
+            "features": [
+              "UIView",
+              "UIResponder",
+              "UIScene",
+              "UISceneOptions"
+            ],
+            "optional": false,
+            "default_features": false,
+            "target": "cfg(all(target_vendor = \"apple\", not(target_os = \"macos\")))",
+            "kind": "normal"
+          },
+          {
+            "name": "objc2-web-kit",
+            "req": "^0.3.2",
+            "features": [
+              "objc2-app-kit",
+              "WKWebView",
+              "WKWebViewConfiguration"
+            ],
+            "optional": false,
+            "default_features": false,
+            "target": "cfg(target_os = \"macos\")",
+            "kind": "normal"
+          },
+          {
+            "name": "raw-window-handle",
+            "req": "^0.6",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "serde",
+            "req": "^1",
+            "features": [
+              "derive"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "serde_json",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "tauri-utils",
+            "req": "~2.10.4",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "thiserror",
+            "req": "^2",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "url",
+            "req": "^2",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "url",
+            "req": "^2",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(target_os = \"macos\")",
+            "kind": "normal"
+          },
+          {
+            "name": "webkit2gtk",
+            "req": "=2.0",
+            "features": [
+              "v2_40"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"openbsd\", target_os = \"netbsd\"))",
+            "kind": "normal"
+          },
+          {
+            "name": "webview2-com",
+            "req": "^0.39",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(windows)",
+            "kind": "normal"
+          },
+          {
+            "name": "windows",
+            "req": "^0.62",
+            "features": [
+              "Win32_Foundation",
+              "Win32_System_WinRT"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(windows)",
+            "kind": "normal"
+          }
+        ],
+        "links": null,
+        "file": "tauri-runtime-2.12.4.crate",
+        "bytes": 47091,
+        "inspection": {
+          "entries": 14,
+          "expanded_bytes": 180523,
+          "notices": {
+            "tauri-runtime-2.12.4/LICENSE-APACHE-2.0": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+            "tauri-runtime-2.12.4/LICENSE-MIT": "9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d"
+          },
+          "build_rs": [
+            "tauri-runtime-2.12.4/build.rs"
+          ],
+          "license": "Apache-2.0 OR MIT",
+          "proc_macro": false,
+          "lifecycle": {},
+          "native_headers": []
+        },
+        "status": "official digest matched"
+      },
+      {
+        "name": "tauri-runtime-wry",
+        "version": "2.12.5",
+        "url": "https://static.crates.io/crates/tauri-runtime-wry/tauri-runtime-wry-2.12.5.crate",
+        "origin": "static.crates.io",
+        "algorithm": "sha256",
+        "digest": "b8c14a025255cc9816d401635035075b09b6cc9973b7b8fd7b8fcb8753f30f92",
+        "metadata_url": "https://index.crates.io/ta/ur/tauri-runtime-wry",
+        "rust_version": "1.90",
+        "dependencies": [
+          {
+            "name": "gtk",
+            "req": "^0.18",
+            "features": [
+              "v3_24"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"openbsd\", target_os = \"netbsd\"))",
+            "kind": "normal"
+          },
+          {
+            "name": "http",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "jni",
+            "req": "^0.21",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(target_os = \"android\")",
+            "kind": "normal"
+          },
+          {
+            "name": "log",
+            "req": "^0.4.21",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "objc2",
+            "req": "^0.6",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(target_vendor = \"apple\")",
+            "kind": "normal"
+          },
+          {
+            "name": "objc2-app-kit",
+            "req": "^0.3.2",
+            "features": [
+              "block2",
+              "NSApplication",
+              "NSResponder",
+              "NSView",
+              "NSWindow",
+              "NSScreen",
+              "NSGraphics"
+            ],
+            "optional": false,
+            "default_features": false,
+            "target": "cfg(target_os = \"macos\")",
+            "kind": "normal"
+          },
+          {
+            "name": "percent-encoding",
+            "req": "^2",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"openbsd\", target_os = \"netbsd\"))",
+            "kind": "normal"
+          },
+          {
+            "name": "raw-window-handle",
+            "req": "^0.6",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "softbuffer",
+            "req": "^0.4",
+            "features": [],
+            "optional": false,
+            "default_features": false,
+            "target": "cfg(windows)",
+            "kind": "normal"
+          },
+          {
+            "name": "tao",
+            "req": "^0.37.0",
+            "features": [
+              "rwh_06"
+            ],
+            "optional": false,
+            "default_features": false,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "tauri-runtime",
+            "req": "~2.12.4",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "tauri-utils",
+            "req": "~2.10.4",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "tracing",
+            "req": "^0.1",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "url",
+            "req": "^2",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "webkit2gtk",
+            "req": "=2.0",
+            "features": [
+              "v2_40"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"openbsd\", target_os = \"netbsd\"))",
+            "kind": "normal"
+          },
+          {
+            "name": "webview2-com",
+            "req": "^0.39",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(windows)",
+            "kind": "normal"
+          },
+          {
+            "name": "windows",
+            "req": "^0.62",
+            "features": [
+              "Win32_Foundation",
+              "Win32_Graphics_Dwm",
+              "Win32_UI_WindowsAndMessaging"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(windows)",
+            "kind": "normal"
+          },
+          {
+            "name": "wry",
+            "req": "^0.57.0",
+            "features": [
+              "os-webview",
+              "linux-body"
+            ],
+            "optional": false,
+            "default_features": false,
+            "target": null,
+            "kind": "normal"
+          }
+        ],
+        "links": null,
+        "file": "tauri-runtime-wry-2.12.5.crate",
+        "bytes": 73360,
+        "inspection": {
+          "entries": 23,
+          "expanded_bytes": 323181,
+          "notices": {
+            "tauri-runtime-wry-2.12.5/LICENSE-APACHE-2.0": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+            "tauri-runtime-wry-2.12.5/LICENSE-MIT": "9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d"
+          },
+          "build_rs": [
+            "tauri-runtime-wry-2.12.5/build.rs"
+          ],
+          "license": "Apache-2.0 OR MIT",
+          "proc_macro": false,
+          "lifecycle": {},
+          "native_headers": []
+        },
+        "status": "official digest matched"
+      },
+      {
+        "name": "tauri-utils",
+        "version": "2.10.4",
+        "url": "https://static.crates.io/crates/tauri-utils/tauri-utils-2.10.4.crate",
+        "origin": "static.crates.io",
+        "algorithm": "sha256",
+        "digest": "28d1d33d4453c5df0bf1672dbc7ada69d8ed74f56a4316d964a4aa73d4ecd3ad",
+        "metadata_url": "https://index.crates.io/ta/ur/tauri-utils",
+        "rust_version": "1.90",
+        "dependencies": [
+          {
+            "name": "aes-gcm",
+            "req": "^0.10",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "anyhow",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "brotli",
+            "req": "^9",
+            "features": [
+              "std"
+            ],
+            "optional": true,
+            "default_features": false,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "cargo_metadata",
+            "req": "^0.19",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "ctor",
+            "req": "^1.0",
+            "features": [],
+            "optional": false,
+            "default_features": false,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "dom_query",
+            "req": "^0.28",
+            "features": [],
+            "optional": true,
+            "default_features": false,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "dunce",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "getrandom",
+            "req": "^0.3",
+            "features": [
+              "std"
+            ],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "getrandom",
+            "req": "^0.3",
+            "features": [
+              "std"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "glob",
+            "req": "^0.3.1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "html5ever",
+            "req": "^0.29",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "http",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "infer",
+            "req": "^0.22",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "json-patch",
+            "req": "^4.0",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "json5",
+            "req": "^0.4",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "kuchiki",
+            "req": "^0.8.8-speedreader",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal",
+            "package": "kuchikiki"
+          },
+          {
+            "name": "log",
+            "req": "^0.4.21",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "memchr",
+            "req": "^2",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "phf",
+            "req": "^0.13",
+            "features": [
+              "macros"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "plist",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "proc-macro2",
+            "req": "^1",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "quote",
+            "req": "^1",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "regex",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "schemars",
+            "req": "^0.8.22",
+            "features": [
+              "url",
+              "uuid1"
+            ],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "semver",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "serde",
+            "req": "^1",
+            "features": [
+              "derive"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "serde-untagged",
+            "req": "^0.1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "serde_json",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "serde_with",
+            "req": "^3",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "serial_test",
+            "req": "^3.5",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "serialize-to-javascript",
+            "req": "^0.1.2",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "swift-rs",
+            "req": "^1.0.9",
+            "features": [
+              "build"
+            ],
+            "optional": true,
+            "default_features": true,
+            "target": "cfg(target_os = \"macos\")",
+            "kind": "normal"
+          },
+          {
+            "name": "tempfile",
+            "req": "^3.15.0",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "thiserror",
+            "req": "^2",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "toml",
+            "req": ">=0.9, <=1",
+            "features": [
+              "parse"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "url",
+            "req": "^2",
+            "features": [
+              "serde"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "urlpattern",
+            "req": "^0.6",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "uuid",
+            "req": "^1",
+            "features": [
+              "serde"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "walkdir",
+            "req": "^2",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          }
+        ],
+        "links": null,
+        "file": "tauri-utils-2.10.4.crate",
+        "bytes": 160961,
+        "inspection": {
+          "entries": 35,
+          "expanded_bytes": 659242,
+          "notices": {
+            "tauri-utils-2.10.4/LICENSE-APACHE-2.0": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+            "tauri-utils-2.10.4/LICENSE-MIT": "9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d"
+          },
+          "build_rs": [
+            "tauri-utils-2.10.4/build.rs",
+            "tauri-utils-2.10.4/src/acl/build.rs",
+            "tauri-utils-2.10.4/src/build.rs"
+          ],
+          "license": "Apache-2.0 OR MIT",
+          "proc_macro": false,
+          "lifecycle": {},
+          "native_headers": []
+        },
+        "status": "official digest matched"
+      },
+      {
+        "name": "wry",
+        "version": "0.57.0",
+        "url": "https://static.crates.io/crates/wry/wry-0.57.0.crate",
+        "origin": "static.crates.io",
+        "algorithm": "sha256",
+        "digest": "a819957a01b3119af85e638a38d242af76dbc87d130dca67bfd0441072e21ff0",
+        "metadata_url": "https://index.crates.io/3/w/wry",
+        "rust_version": "1.85",
+        "dependencies": [
+          {
+            "name": "base64",
+            "req": "^0.22",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(target_os = \"android\")",
+            "kind": "normal"
+          },
+          {
+            "name": "base64",
+            "req": "^0.22",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "block2",
+            "req": "^0.6",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(target_vendor = \"apple\")",
+            "kind": "normal"
+          },
+          {
+            "name": "cookie",
+            "req": "^0.18",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "crossbeam-channel",
+            "req": "^0.5",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(target_os = \"android\")",
+            "kind": "normal"
+          },
+          {
+            "name": "dirs",
+            "req": "^7",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"openbsd\", target_os = \"netbsd\"))",
+            "kind": "normal"
+          },
+          {
+            "name": "dirs",
+            "req": "^7",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(target_vendor = \"apple\")",
+            "kind": "normal"
+          },
+          {
+            "name": "dom_query",
+            "req": "^0.28.0",
+            "features": [],
+            "optional": false,
+            "default_features": false,
+            "target": "cfg(target_os = \"android\")",
+            "kind": "normal"
+          },
+          {
+            "name": "dom_query",
+            "req": "^0.28.0",
+            "features": [],
+            "optional": false,
+            "default_features": false,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "dpi",
+            "req": "^0.1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "dunce",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(target_os = \"windows\")",
+            "kind": "normal"
+          },
+          {
+            "name": "gdkx11",
+            "req": "^0.18",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": "cfg(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"openbsd\", target_os = \"netbsd\"))",
+            "kind": "normal"
+          },
+          {
+            "name": "getrandom",
+            "req": "^0.3",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "glow",
+            "req": "^0.18.0",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "gtk",
+            "req": "^0.18",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": "cfg(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"openbsd\", target_os = \"netbsd\"))",
+            "kind": "normal"
+          },
+          {
+            "name": "http",
+            "req": "^1.1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "http-range",
+            "req": "^0.1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "javascriptcore-rs",
+            "req": "=1.1.2",
+            "features": [
+              "v2_28"
+            ],
+            "optional": true,
+            "default_features": true,
+            "target": "cfg(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"openbsd\", target_os = \"netbsd\"))",
+            "kind": "normal"
+          },
+          {
+            "name": "jni",
+            "req": "^0.21",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(target_os = \"android\")",
+            "kind": "normal"
+          },
+          {
+            "name": "libc",
+            "req": "^0.2",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(target_os = \"android\")",
+            "kind": "normal"
+          },
+          {
+            "name": "libloading",
+            "req": "^0.8.9",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "ndk",
+            "req": "^0.9",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(target_os = \"android\")",
+            "kind": "normal"
+          },
+          {
+            "name": "objc2",
+            "req": "^0.6.4",
+            "features": [
+              "exception",
+              "disable-encoding-assertions"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(target_vendor = \"apple\")",
+            "kind": "normal"
+          },
+          {
+            "name": "objc2-app-kit",
+            "req": "^0.3.2",
+            "features": [
+              "std",
+              "objc2-core-foundation",
+              "NSApplication",
+              "NSButton",
+              "NSControl",
+              "NSEvent",
+              "NSWindow",
+              "NSView",
+              "NSPasteboard",
+              "NSPanel",
+              "NSResponder",
+              "NSOpenPanel",
+              "NSSavePanel",
+              "NSMenu",
+              "NSGraphics",
+              "NSScreen"
+            ],
+            "optional": false,
+            "default_features": false,
+            "target": "cfg(target_os = \"macos\")",
+            "kind": "normal"
+          },
+          {
+            "name": "objc2-core-foundation",
+            "req": "^0.3.2",
+            "features": [
+              "std",
+              "CFCGTypes"
+            ],
+            "optional": false,
+            "default_features": false,
+            "target": "cfg(target_vendor = \"apple\")",
+            "kind": "normal"
+          },
+          {
+            "name": "objc2-foundation",
+            "req": "^0.3.2",
+            "features": [
+              "std",
+              "block2",
+              "objc2-core-foundation",
+              "NSURLRequest",
+              "NSURL",
+              "NSString",
+              "NSKeyValueCoding",
+              "NSStream",
+              "NSDictionary",
+              "NSObject",
+              "NSData",
+              "NSEnumerator",
+              "NSKeyValueObserving",
+              "NSThread",
+              "NSJSONSerialization",
+              "NSDate",
+              "NSBundle",
+              "NSProcessInfo",
+              "NSValue",
+              "NSRange",
+              "NSRunLoop"
+            ],
+            "optional": false,
+            "default_features": false,
+            "target": "cfg(target_vendor = \"apple\")",
+            "kind": "normal"
+          },
+          {
+            "name": "objc2-foundation",
+            "req": "^0.3.2",
+            "features": [
+              "std",
+              "NSProcessInfo"
+            ],
+            "optional": false,
+            "default_features": false,
+            "target": "cfg(target_vendor = \"apple\")",
+            "kind": "build"
+          },
+          {
+            "name": "objc2-ui-kit",
+            "req": "^0.3.2",
+            "features": [
+              "std",
+              "objc2-core-foundation",
+              "UIResponder",
+              "UIScrollView",
+              "UIView",
+              "UIWindow",
+              "UIApplication",
+              "UIEvent",
+              "UIColor",
+              "UIInterface"
+            ],
+            "optional": false,
+            "default_features": false,
+            "target": "cfg(target_os = \"ios\")",
+            "kind": "normal"
+          },
+          {
+            "name": "objc2-web-kit",
+            "req": "^0.3.2",
+            "features": [
+              "std",
+              "objc2-core-foundation",
+              "objc2-app-kit",
+              "block2",
+              "WKWebView",
+              "WKWebViewConfiguration",
+              "WKWebsiteDataStore",
+              "WKDownload",
+              "WKDownloadDelegate",
+              "WKNavigation",
+              "WKNavigationDelegate",
+              "WKUserContentController",
+              "WKURLSchemeHandler",
+              "WKPreferences",
+              "WKURLSchemeTask",
+              "WKScriptMessageHandler",
+              "WKUIDelegate",
+              "WKOpenPanelParameters",
+              "WKFrameInfo",
+              "WKSecurityOrigin",
+              "WKScriptMessage",
+              "WKNavigationAction",
+              "WKWebpagePreferences",
+              "WKNavigationResponse",
+              "WKUserScript",
+              "WKHTTPCookieStore",
+              "WKWindowFeatures"
+            ],
+            "optional": false,
+            "default_features": false,
+            "target": "cfg(target_vendor = \"apple\")",
+            "kind": "normal"
+          },
+          {
+            "name": "once_cell",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "percent-encoding",
+            "req": "^2.3",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"openbsd\", target_os = \"netbsd\"))",
+            "kind": "normal"
+          },
+          {
+            "name": "percent-encoding",
+            "req": "^2.3",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "pollster",
+            "req": "^1.0.0",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "raw-window-handle",
+            "req": "^0.6",
+            "features": [
+              "std"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "sha2",
+            "req": "^0.10",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(target_os = \"android\")",
+            "kind": "normal"
+          },
+          {
+            "name": "sha2",
+            "req": "^0.10",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "soup3",
+            "req": "^0.5",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": "cfg(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"openbsd\", target_os = \"netbsd\"))",
+            "kind": "normal"
+          },
+          {
+            "name": "tao",
+            "req": "^0.37",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "tao-macros",
+            "req": "^0.1.4",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(target_os = \"android\")",
+            "kind": "normal"
+          },
+          {
+            "name": "thiserror",
+            "req": "^2.0",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "tracing",
+            "req": "^0.1",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "url",
+            "req": "^2.5",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(target_vendor = \"apple\")",
+            "kind": "normal"
+          },
+          {
+            "name": "webkit2gtk",
+            "req": "=2.0.2",
+            "features": [
+              "v2_38"
+            ],
+            "optional": true,
+            "default_features": true,
+            "target": "cfg(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"openbsd\", target_os = \"netbsd\"))",
+            "kind": "normal"
+          },
+          {
+            "name": "webkit2gtk-sys",
+            "req": "=2.0.2",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": "cfg(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"openbsd\", target_os = \"netbsd\"))",
+            "kind": "normal"
+          },
+          {
+            "name": "webview2-com",
+            "req": "^0.39",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(target_os = \"windows\")",
+            "kind": "normal"
+          },
+          {
+            "name": "wgpu",
+            "req": "^23",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "windows",
+            "req": "^0.62",
+            "features": [
+              "Win32_Foundation",
+              "Win32_Graphics_Gdi",
+              "Win32_System_Com",
+              "Win32_System_Com_StructuredStorage",
+              "Win32_System_LibraryLoader",
+              "Win32_System_Ole",
+              "Win32_System_SystemInformation",
+              "Win32_System_SystemServices",
+              "Win32_UI_Shell",
+              "Win32_UI_WindowsAndMessaging",
+              "Win32_Globalization",
+              "Win32_UI_HiDpi",
+              "Win32_UI_Input",
+              "Win32_UI_Input_KeyboardAndMouse"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(target_os = \"windows\")",
+            "kind": "normal"
+          },
+          {
+            "name": "windows-core",
+            "req": "^0.62",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(target_os = \"windows\")",
+            "kind": "normal"
+          },
+          {
+            "name": "windows-version",
+            "req": "^0.1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(target_os = \"windows\")",
+            "kind": "normal"
+          },
+          {
+            "name": "winit",
+            "req": "^0.30",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "x11-dl",
+            "req": "^2.21",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": "cfg(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"openbsd\", target_os = \"netbsd\"))",
+            "kind": "normal"
+          },
+          {
+            "name": "x11-dl",
+            "req": "^2.21",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"openbsd\", target_os = \"netbsd\"))",
+            "kind": "dev"
+          }
+        ],
+        "links": null,
+        "file": "wry-0.57.0.crate",
+        "bytes": 214064,
+        "inspection": {
+          "entries": 84,
+          "expanded_bytes": 873413,
+          "notices": {
+            "wry-0.57.0/LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+            "wry-0.57.0/LICENSE-MIT": "ef88893533af22ffbb68ceef0724ba1389518df26165a34f3c99ad30b884df4f",
+            "wry-0.57.0/LICENSE.spdx": "26235c41e314fb0da35b33b2bb5bcbc4dd523839f8eeca52efcd43586f441fb5"
+          },
+          "build_rs": [
+            "wry-0.57.0/build.rs"
+          ],
+          "license": "Apache-2.0 OR MIT",
+          "proc_macro": false,
+          "lifecycle": {},
+          "native_headers": []
+        },
+        "status": "official digest matched"
+      },
+      {
+        "name": "webview2-com",
+        "version": "0.39.1",
+        "url": "https://static.crates.io/crates/webview2-com/webview2-com-0.39.1.crate",
+        "origin": "static.crates.io",
+        "algorithm": "sha256",
+        "digest": "3f89fca7a704cee10dcb3654c1dbb8941d1783132f1917358af75bec37a7d7e6",
+        "metadata_url": "https://index.crates.io/we/bv/webview2-com",
+        "rust_version": "1.82",
+        "dependencies": [
+          {
+            "name": "regex",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "serde",
+            "req": "^1.0",
+            "features": [
+              "derive"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "serde_json",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "webview2-com-macros",
+            "req": "^0.8.1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "webview2-com-sys",
+            "req": "^0.39.1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "windows",
+            "req": "^0.62",
+            "features": [
+              "Win32_Foundation",
+              "Win32_Globalization",
+              "Win32_System_Com",
+              "Win32_System_Ole",
+              "Win32_System_Variant",
+              "Win32_System_WinRT",
+              "Win32_UI_WindowsAndMessaging"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "windows",
+            "req": "^0.62",
+            "features": [
+              "Win32_Foundation",
+              "Win32_Globalization",
+              "Win32_System_Com",
+              "Win32_System_Ole",
+              "Win32_System_Variant",
+              "Win32_System_WinRT",
+              "Win32_UI_WindowsAndMessaging",
+              "Win32_Graphics_Gdi",
+              "Win32_System_LibraryLoader",
+              "Win32_System_Threading",
+              "Win32_UI_HiDpi",
+              "Win32_UI_Input_KeyboardAndMouse"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "windows-core",
+            "req": "^0.62",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          }
+        ],
+        "links": null,
+        "file": "webview2-com-0.39.1.crate",
+        "bytes": 19283,
+        "inspection": {
+          "entries": 11,
+          "expanded_bytes": 103174,
+          "notices": {},
+          "build_rs": [],
+          "license": "MIT",
+          "proc_macro": false,
+          "lifecycle": {},
+          "native_headers": []
+        },
+        "status": "official digest matched"
+      },
+      {
+        "name": "webview2-com-sys",
+        "version": "0.39.1",
+        "url": "https://static.crates.io/crates/webview2-com-sys/webview2-com-sys-0.39.1.crate",
+        "origin": "static.crates.io",
+        "algorithm": "sha256",
+        "digest": "b3a07132775117d6065853d9d1178157b8c90e228de47129d6bce2c7edebedfb",
+        "metadata_url": "https://index.crates.io/we/bv/webview2-com-sys",
+        "rust_version": "1.82",
+        "dependencies": [
+          {
+            "name": "thiserror",
+            "req": "^2",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "build"
+          },
+          {
+            "name": "windows",
+            "req": "^0.62",
+            "features": [
+              "Win32_Foundation",
+              "Win32_Globalization",
+              "Win32_System_Com",
+              "Win32_System_Ole",
+              "Win32_System_Variant",
+              "Win32_System_WinRT",
+              "Win32_UI_WindowsAndMessaging"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "windows-core",
+            "req": "^0.62",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          }
+        ],
+        "links": null,
+        "file": "webview2-com-sys-0.39.1.crate",
+        "bytes": 5768930,
+        "inspection": {
+          "entries": 19,
+          "expanded_bytes": 33622990,
+          "notices": {},
+          "build_rs": [
+            "webview2-com-sys-0.39.1/build.rs"
+          ],
+          "license": "MIT",
+          "proc_macro": false,
+          "lifecycle": {},
+          "native_headers": [
+            {
+              "name": "webview2-com-sys-0.39.1/arm64/WebView2Loader.dll",
+              "machine": "0xaa64",
+              "embedded_certificate_bytes": 10344,
+              "imports": [
+                "KERNEL32.dll"
+              ],
+              "delay_imports": [
+                "ADVAPI32.dll",
+                "ole32.dll"
+              ]
+            },
+            {
+              "name": "webview2-com-sys-0.39.1/x64/WebView2Loader.dll",
+              "machine": "0x8664",
+              "embedded_certificate_bytes": 10352,
+              "imports": [
+                "KERNEL32.dll"
+              ],
+              "delay_imports": [
+                "ADVAPI32.dll",
+                "ole32.dll"
+              ]
+            },
+            {
+              "name": "webview2-com-sys-0.39.1/x86/WebView2Loader.dll",
+              "machine": "0x14c",
+              "embedded_certificate_bytes": 10344,
+              "imports": [
+                "KERNEL32.dll"
+              ],
+              "delay_imports": [
+                "ADVAPI32.dll",
+                "ole32.dll"
+              ]
+            }
+          ]
+        },
+        "status": "official digest matched"
+      },
+      {
+        "name": "windows-sys",
+        "version": "0.61.2",
+        "url": "https://static.crates.io/crates/windows-sys/windows-sys-0.61.2.crate",
+        "origin": "static.crates.io",
+        "algorithm": "sha256",
+        "digest": "ae137229bcbd6cdf0f7b80a31df61766145077ddf49416a728b02cb3921ff3fc",
+        "metadata_url": "https://index.crates.io/wi/nd/windows-sys",
+        "rust_version": "1.71",
+        "dependencies": [
+          {
+            "name": "windows-link",
+            "req": "^0.2.1",
+            "features": [],
+            "optional": false,
+            "default_features": false,
+            "target": null,
+            "kind": "normal"
+          }
+        ],
+        "links": null,
+        "file": "windows-sys-0.61.2.crate",
+        "bytes": 2517186,
+        "inspection": {
+          "entries": 257,
+          "expanded_bytes": 18183406,
+          "notices": {
+            "windows-sys-0.61.2/license-apache-2.0": "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b",
+            "windows-sys-0.61.2/license-mit": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+          },
+          "build_rs": [],
+          "license": "MIT OR Apache-2.0",
+          "proc_macro": false,
+          "lifecycle": {},
+          "native_headers": []
+        },
+        "status": "official digest matched"
+      },
+      {
+        "name": "cc",
+        "version": "1.2.51",
+        "url": "https://static.crates.io/crates/cc/cc-1.2.51.crate",
+        "origin": "static.crates.io",
+        "algorithm": "sha256",
+        "digest": "7a0aeaff4ff1a90589618835a598e545176939b97874f7abc7851caa0618f203",
+        "metadata_url": "https://index.crates.io/2/cc",
+        "rust_version": "1.63",
+        "dependencies": [
+          {
+            "name": "find-msvc-tools",
+            "req": "^0.1.6",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "jobserver",
+            "req": "^0.1.30",
+            "features": [],
+            "optional": true,
+            "default_features": false,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "libc",
+            "req": "^0.2.62",
+            "features": [],
+            "optional": true,
+            "default_features": false,
+            "target": "cfg(unix)",
+            "kind": "normal"
+          },
+          {
+            "name": "shlex",
+            "req": "^1.3.0",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "tempfile",
+            "req": "^3",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          }
+        ],
+        "links": null,
+        "file": "cc-1.2.51.crate",
+        "bytes": 93352,
+        "inspection": {
+          "entries": 27,
+          "expanded_bytes": 381681,
+          "notices": {
+            "cc-1.2.51/LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+            "cc-1.2.51/LICENSE-MIT": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+          },
+          "build_rs": [],
+          "license": "MIT OR Apache-2.0",
+          "proc_macro": false,
+          "lifecycle": {},
+          "native_headers": []
+        },
+        "status": "official digest matched"
+      },
+      {
+        "name": "tao",
+        "version": "0.37.0",
+        "url": "https://static.crates.io/crates/tao/tao-0.37.0.crate",
+        "origin": "static.crates.io",
+        "algorithm": "sha256",
+        "digest": "5d12c8607b01516c5d4a37e471a9cfb40b4a25cebce8fecbc6a559e125e51b6b",
+        "metadata_url": "https://index.crates.io/3/t/tao",
+        "rust_version": "1.85",
+        "dependencies": [
+          {
+            "name": "bitflags",
+            "req": "^2",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "block2",
+            "req": "^0.6",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(any(target_os = \"ios\", target_os = \"macos\"))",
+            "kind": "normal"
+          },
+          {
+            "name": "core-foundation",
+            "req": "^0.10",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(target_os = \"macos\")",
+            "kind": "normal"
+          },
+          {
+            "name": "core-graphics",
+            "req": "^0.25",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(target_os = \"macos\")",
+            "kind": "normal"
+          },
+          {
+            "name": "crossbeam-channel",
+            "req": "^0.5",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "dbus",
+            "req": "^0.9",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": "cfg(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"openbsd\", target_os = \"netbsd\"))",
+            "kind": "normal"
+          },
+          {
+            "name": "dispatch2",
+            "req": "^0.3",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(target_os = \"macos\")",
+            "kind": "normal"
+          },
+          {
+            "name": "dlopen2",
+            "req": "^0.8.0",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"openbsd\", target_os = \"netbsd\"))",
+            "kind": "normal"
+          },
+          {
+            "name": "dpi",
+            "req": "^0.1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "env_logger",
+            "req": "^0.11",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "gdkwayland-sys",
+            "req": "^0.18.0",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"openbsd\", target_os = \"netbsd\"))",
+            "kind": "normal"
+          },
+          {
+            "name": "gdkx11-sys",
+            "req": "^0.18",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": "cfg(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"openbsd\", target_os = \"netbsd\"))",
+            "kind": "normal"
+          },
+          {
+            "name": "gtk",
+            "req": "^0.18",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"openbsd\", target_os = \"netbsd\"))",
+            "kind": "normal"
+          },
+          {
+            "name": "image",
+            "req": "^0.25",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          },
+          {
+            "name": "jni",
+            "req": "^0.21",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(target_os = \"android\")",
+            "kind": "normal"
+          },
+          {
+            "name": "libc",
+            "req": "^0.2",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "log",
+            "req": "^0.4",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "ndk",
+            "req": "^0.9",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(target_os = \"android\")",
+            "kind": "normal"
+          },
+          {
+            "name": "ndk-context",
+            "req": "^0.1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(target_os = \"android\")",
+            "kind": "normal"
+          },
+          {
+            "name": "ndk-sys",
+            "req": "^0.6",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(target_os = \"android\")",
+            "kind": "normal"
+          },
+          {
+            "name": "objc2",
+            "req": "^0.6",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(any(target_os = \"ios\", target_os = \"macos\"))",
+            "kind": "normal"
+          },
+          {
+            "name": "objc2-app-kit",
+            "req": "^0.3",
+            "features": [
+              "std",
+              "objc2-core-foundation",
+              "NSApplication",
+              "NSButton",
+              "NSColor",
+              "NSControl",
+              "NSEvent",
+              "NSGraphics",
+              "NSImage",
+              "NSOpenGLView",
+              "NSPasteboard",
+              "NSResponder",
+              "NSRunningApplication",
+              "NSScreen",
+              "NSView",
+              "NSWindow",
+              "NSUserActivity"
+            ],
+            "optional": false,
+            "default_features": false,
+            "target": "cfg(target_os = \"macos\")",
+            "kind": "normal"
+          },
+          {
+            "name": "objc2-foundation",
+            "req": "^0.3",
+            "features": [
+              "NSProcessInfo"
+            ],
+            "optional": false,
+            "default_features": false,
+            "target": "cfg(target_os = \"ios\")",
+            "kind": "normal"
+          },
+          {
+            "name": "objc2-foundation",
+            "req": "^0.3",
+            "features": [
+              "std",
+              "NSArray",
+              "NSAttributedString",
+              "NSAutoreleasePool",
+              "NSDate",
+              "NSDictionary",
+              "NSEnumerator",
+              "NSGeometry",
+              "NSObjCRuntime",
+              "NSRange",
+              "NSString",
+              "NSThread",
+              "NSURL"
+            ],
+            "optional": false,
+            "default_features": false,
+            "target": "cfg(target_os = \"macos\")",
+            "kind": "normal"
+          },
+          {
+            "name": "objc2-ui-kit",
+            "req": "^0.3",
+            "features": [
+              "UIResponder",
+              "UIScene",
+              "UISceneOptions",
+              "UIOpenURLContext",
+              "UISceneWindowingControlStyle",
+              "UIWindowScene"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(target_os = \"ios\")",
+            "kind": "normal"
+          },
+          {
+            "name": "once_cell",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "parking_lot",
+            "req": "^0.12",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"openbsd\", target_os = \"netbsd\"))",
+            "kind": "normal"
+          },
+          {
+            "name": "parking_lot",
+            "req": "^0.12",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(target_os = \"windows\")",
+            "kind": "normal"
+          },
+          {
+            "name": "percent-encoding",
+            "req": "^2.3",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(target_os = \"android\")",
+            "kind": "normal"
+          },
+          {
+            "name": "rwh_04",
+            "req": "^0.4",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal",
+            "package": "raw-window-handle"
+          },
+          {
+            "name": "rwh_05",
+            "req": "^0.5",
+            "features": [
+              "std"
+            ],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal",
+            "package": "raw-window-handle"
+          },
+          {
+            "name": "rwh_06",
+            "req": "^0.6",
+            "features": [
+              "std"
+            ],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal",
+            "package": "raw-window-handle"
+          },
+          {
+            "name": "serde",
+            "req": "^1",
+            "features": [
+              "serde_derive"
+            ],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "softbuffer",
+            "req": "^0.4",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(target_os = \"windows\")",
+            "kind": "dev"
+          },
+          {
+            "name": "tao-macros",
+            "req": "^0.1.4",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(target_os = \"android\")",
+            "kind": "normal"
+          },
+          {
+            "name": "unicode-segmentation",
+            "req": "^1.11",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(target_os = \"windows\")",
+            "kind": "normal"
+          },
+          {
+            "name": "url",
+            "req": "^2",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "windows",
+            "req": "^0.62",
+            "features": [
+              "Win32_Devices_HumanInterfaceDevice",
+              "Win32_Foundation",
+              "Win32_Globalization",
+              "Win32_Graphics_Dwm",
+              "Win32_Graphics_Gdi",
+              "Win32_System_Com",
+              "Win32_System_Com_StructuredStorage",
+              "Win32_System_DataExchange",
+              "Win32_System_Diagnostics_Debug",
+              "Win32_System_LibraryLoader",
+              "Win32_System_Memory",
+              "Win32_System_Ole",
+              "Win32_System_Registry",
+              "Win32_System_SystemServices",
+              "Win32_System_Threading",
+              "Win32_System_WindowsProgramming",
+              "Win32_System_SystemInformation",
+              "Win32_UI_Accessibility",
+              "Win32_UI_Controls",
+              "Win32_UI_HiDpi",
+              "Win32_UI_Input_Ime",
+              "Win32_UI_Input_KeyboardAndMouse",
+              "Win32_UI_Input_Pointer",
+              "Win32_UI_Input_Touch",
+              "Win32_UI_Shell",
+              "Win32_UI_TextServices",
+              "Win32_UI_WindowsAndMessaging"
+            ],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(target_os = \"windows\")",
+            "kind": "normal"
+          },
+          {
+            "name": "windows-core",
+            "req": "^0.62",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(target_os = \"windows\")",
+            "kind": "normal"
+          },
+          {
+            "name": "windows-version",
+            "req": "^0.1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(target_os = \"windows\")",
+            "kind": "normal"
+          },
+          {
+            "name": "x11-dl",
+            "req": "^2.21",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": "cfg(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"openbsd\", target_os = \"netbsd\"))",
+            "kind": "normal"
+          }
+        ],
+        "links": null,
+        "file": "tao-0.37.0.crate",
+        "bytes": 315105,
+        "inspection": {
+          "entries": 118,
+          "expanded_bytes": 1324498,
+          "notices": {
+            "tao-0.37.0/LICENSE": "6dc0e068dcf3a5bc8e054205b85b7720e1d49265bbc64bf515d2cf79197df69a",
+            "tao-0.37.0/LICENSE.spdx": "02b6448337b757772d90e5f31caaa0f9e6afaad2221c01771d0a3deaa4d4196c"
+          },
+          "build_rs": [],
+          "license": "Apache-2.0",
+          "proc_macro": false,
+          "lifecycle": {},
+          "native_headers": []
+        },
+        "status": "official digest matched"
+      },
+      {
+        "name": "embed-resource",
+        "version": "3.0.9",
+        "url": "https://static.crates.io/crates/embed-resource/embed-resource-3.0.9.crate",
+        "origin": "static.crates.io",
+        "algorithm": "sha256",
+        "digest": "c31a88c8d26de40ed18fe748c547845aa39de1db3afd958f8cb91579f3644bcb",
+        "metadata_url": "https://index.crates.io/em/be/embed-resource",
+        "rust_version": "1.76",
+        "dependencies": [
+          {
+            "name": "cc",
+            "req": "^1.2",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(all(target_os = \"windows\", target_env = \"msvc\"))",
+            "kind": "normal"
+          },
+          {
+            "name": "cc",
+            "req": "^1.2",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(not(target_os = \"windows\"))",
+            "kind": "normal"
+          },
+          {
+            "name": "memchr",
+            "req": "^2.7",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(not(target_os = \"windows\"))",
+            "kind": "normal"
+          },
+          {
+            "name": "rustc_version",
+            "req": "^0.4",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "toml",
+            "req": "^1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "vswhom",
+            "req": "^0.1",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(all(target_os = \"windows\", target_env = \"msvc\"))",
+            "kind": "normal"
+          },
+          {
+            "name": "winreg",
+            "req": "^0.55",
+            "features": [],
+            "optional": false,
+            "default_features": false,
+            "target": "cfg(all(target_os = \"windows\", target_env = \"msvc\"))",
+            "kind": "normal"
+          }
+        ],
+        "links": null,
+        "file": "embed-resource-3.0.9.crate",
+        "bytes": 20676,
+        "inspection": {
+          "entries": 20,
+          "expanded_bytes": 75671,
+          "notices": {
+            "embed-resource-3.0.9/LICENSE": "1abdbbd4e3f95e56c79d4a8af190254c23ddb14db34aadadfafef9c3af041113"
+          },
+          "build_rs": [],
+          "license": "MIT",
+          "proc_macro": false,
+          "lifecycle": {},
+          "native_headers": []
+        },
+        "status": "official digest matched"
+      }
+    ],
+    "errors": {},
+    "upstream_entries": 1029,
+    "upstream_git_only": [
+      {
+        "name": "schemars_derive",
+        "source": "git+https://github.com/tauri-apps/schemars.git?branch=feat%2Fpreserve-description-newlines#d949e78be5a9a317eb16a8f2c3d966a62236ef7d"
+      }
+    ]
+  }
+}

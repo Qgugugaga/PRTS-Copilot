@@ -1,5 +1,11 @@
 # I1-A 启动、只读审计与技术审批报告
 
+## 2026-11-28 A 批增补
+
+负责人批准 DEP-I1-001 A（限定）。48 个原包已通过官方完整性核验。Rust 发行清单验签，Python 的 pure 与 binary 候选锁闭合，EDB ZIP 通过官方摘要校验，npm 12 项元数据签名通过。I1-A 仍待闭合前端版本与 npm/Cargo 项目级依赖，以及后续实装与实际工具链验证。B 批待审批，I1-B–G 均 NOT_STARTED。 [执行报告](DEP-I1-001-A.md) · [机器证据](DEP-I1-001-A-evidence.json) · [兼容性矩阵](TOOLCHAIN_A.md) · [B 批准备稿](DEP-I1-001-B.md)
+
+## 启动审计归档
+
 2026-11-28（Asia/Shanghai）。I0 由负责人正式签收，归档提交 `6af7942` 和本地 `inc-00-accepted` 在 I1-A 开始前验证。I1 **IN_PROGRESS**，I2–I7 NOT_STARTED。
 
 |检查|当前状态|证据|

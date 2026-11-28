@@ -51,3 +51,13 @@ Flatbuffers官方补充：[v25.12.19/LICENSE](https://github.com/google/flatbuff
 ## I1-A 候选第三方审查
 
 [调研](reports/I1/oss_survey.md) 和 [DEP-I1-001](reports/I1/DEP-I1-001.md) 记录候选版本、许可证及原生随包义务。I1 没有引入新组件。Psycopg LGPL 条件与 EDB/Win32 运行时分别审核，先锁包/签名/闭包后审批。已批准 I0 许可归档。
+
+2026-11-28，A 批取得官方候选原包，仅静态检查。原文保留在未修改原包中。`D:\PRTS-Copilot\.cache\i1\DEP-I1-001\metadata` 中逐包索引记录实际许可和 NOTICE 的路径及摘要，原包位置、完整性和缓存计量另见机器证据。 [执行报告](reports/I1/DEP-I1-001-A.md) · [机器证据](reports/I1/DEP-I1-001-A-evidence.json)
+
+|审计候选|许可及后续核验|本地证据|
+|---|---|---|
+|Rust/Cargo/std 1.95.0|Rust/Cargo 双许可 MIT OR Apache-2.0，组件自身和随包版权等按实际归档保留，原生运行时条目在 B 的目标选择后复核。|`native-audit.json`、Rust 签名清单|
+|Tauri 2.12.7、Windows / WebView2 bindings|Tauri 主库 MIT OR Apache-2.0，传递各 crate 以包内实际许可为准。12 个候选已索引，未覆盖项目全闭包。|`cargo-registry-audit.json`、`cargo-registry-verified.json`|
+|React、ReactDOM、类型包、TS、Tauri CLI 和 API|React MIT、TypeScript Apache-2.0，分别留包内版权及 NOTICE。原生 CLI 的 npm registry 签名与原包 SRI 已核，最终运行和发行前需继续验证依赖许可。Vite/Rolldown、模板图标、字体及图片仍待对象级核验，未纳入工程。|`npm-registry-audit.json`、`npm-signature-results.json`|
+|Python Core 两个候选|项目许可证、随包许可、wheel 内原生 ABI/依赖按 `METADATA` 和包内正文记录。Psycopg 3.3.4 LGPL-3.0-only，binary 内有 libpq、OpenSSL 及对应版权。保留原始材料，I1 本机采用和未来分发分别送审，分发前审查对应源码、替换/重新链接及许可通知等义务。|`pypi-audit-pe.json`、`i1-core-pure.txt`、`i1-core-binary.txt`|
+|EDB PostgreSQL 17.12-2 ZIP|PostgreSQL License。OpenSSL、ICU、其他原生库、VC 运行时等各自随包声明。登记 267 处许可类条目，包括暂不计划部署的 pgAdmin 和嵌入环境。目标部署集与逐组件义务、Authenticode 状态待 B 前置核对。|`native-audit.json`、EDB 原始 ZIP|

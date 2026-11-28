@@ -78,3 +78,9 @@ Windows OCR整卡2/5、同图名称带校准5/5说明裁剪值得研究，不证
 ## ADR-I1-001 工程与数据库预审（暂定）
 
 保留产品设计的 Tauri/Rust + React/TS、独立 FastAPI/Pydantic 及 PostgreSQL 主库。拟用官方模板、Rust 宿主的最小命令面、Windows 自有 Job 及本机回环令牌。测试用 SQLite 候选来自 CPython 标准库，PG 测试 ZIP 待审批后隔离运行对照。空闲/并发/故障指标在实际测量前均未知。主库或正式部署改变须另行裁决。
+
+2026-11-28 补证。EDB 17.12-2 通过官方 ZIP SHA256，PE 信任链和实际动态链接待验证。保留 PostgreSQL 主库候选。纯 Python Psycopg 配合同一 EDB libpq 与 binary wheel 的双库方案均已锁版本，建议为 B 先审纯 Python 方案，降低同一 Core 环境并存两套 libpq 的可能。LGPL 采用权限仍待裁决，SQLite 作为独立对照。 [数据库计划](../../reports/I1/DATABASE.md)
+
+## ADR-I1-002 Vite 候选调整与离线构建门禁
+
+2026-11-28，版本调整提案待裁决。官方公告覆盖原批准的 8.0.12，暂停该候选的原包获取与安装准备。建议审查 8.3.7，该版本包含上述公告修补。批准后用现有 npm 的元数据解析路径核对完整目标闭包，并查 Windows x64 optional、Rolldown 与 lifecycle。Cargo 根据自有桌面入口及 features 形成独立目标锁，再完成 vendor 和可运行脚本、宏的逐项审核。保留上游锁与本轮失败证据供复核。实际离线构建在 B 批授权后验证。 [A 批报告](../../reports/I1/DEP-I1-001-A.md)

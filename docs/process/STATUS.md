@@ -1,7 +1,7 @@
 # 项目状态
 
 更新日期 2026-11-28（Asia/Shanghai）。V0.6，正式文档 1.1，执行规范 1.2。I0 **ACCEPTED**，I1 **IN_PROGRESS**，I2–I7 **NOT_STARTED**。
-负责人确认 0013 并正式签收 CR-I0-004 修订后的 I0。结项 `6af7942`、标签 `inc-00-accepted`。I1-A 审计和开源证据已提交，DEP-I1-001 A 批待批。 [I0 结项](../../reports/I0/CLOSEOUT.md) · [I1-A](../../reports/I1/I1-A.md)
+负责人确认 0013 并正式签收 CR-I0-004 修订后的 I0。结项 `6af7942`、标签 `inc-00-accepted`。DEP-I1-001 A 批限定批准，已执行可独立的静态审计。I1-A 离线安装门禁仍 Blocked，B 批待审批，I1-B–G 均 NOT_STARTED。 [I0 结项](../../reports/I0/CLOSEOUT.md) · [A 批执行报告](../../reports/I1/DEP-I1-001-A.md)
 
 ## 恢复入口与授权
 
@@ -83,4 +83,8 @@ I0 READY_FOR_REVIEW。负责人确认 0012 与缺陷验证通过并冻结 24b962
 
 ## I1-A 当前恢复点
 
-恢复时读 I1/PLAN.md、I1/DESIGN.md、I1/TEST_PLAN.md、reports/I1/I1-A.md 与 DEP-I1-001。Node/npm、Python 和 WebView2 可复用，Rust/Cargo、PostgreSQL 及项目依赖需后续审批。保留 PostgreSQL 主库，SQLite 可用于隔离对照。正式 EXE、Core、迁移和 T01/T02 均未执行。
+恢复时读 I1/PLAN.md、I1/DESIGN.md、I1/TEST_PLAN.md、reports/I1/I1-A.md 和 A 批执行报告。启动审计提交 `3aeee3c`，本轮证据定位至提交 `docs(i1): record dependency batch A audit` 及 `DEP-I1-001-A-evidence.json`。
+
+- 已核验 Rust 1.95.0 工具链 3 包、Python 22 wheel、EDB ZIP、npm 10 包和 12 crate，共 48 个原包。Python 两个静态锁已闭合。Rust/MSVC 实际链接和原生模块加载未执行。
+- 等待负责人裁决 Vite 8.0.12 → 8.3.7。重新核前端安全、兼容性并锁 Windows x64 optional/native。Cargo 仍需项目级 features/target 锁、vendor 与脚本及宏许可清单。B 仅准备稿，不能用于安装。
+- PostgreSQL 保持主库候选，SQLite 隔离对照。Psycopg LGPL 采用待批，EDB ZIP 已验官方摘要，PE Authenticode 信任链待核。正式 EXE、Core、迁移、资源预算实测和 T01/T02 尚未执行。 [锁与哈希](../../reports/I1/DEP-I1-001-A-evidence.json) · [B 批准备稿](../../reports/I1/DEP-I1-001-B.md)
