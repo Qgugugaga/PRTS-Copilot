@@ -1,10 +1,10 @@
 # 软件详细设计说明书
 
-**PRTS-SDD | 文档 1.0 | 需求基线 V0.6 | 2026-11-26**
+**PRTS-SDD | 文档 1.1 | 需求基线 V0.6 · CR-I0-004 | 2026-11-28**
 
 # 1. 实时感知与采集
 ## 1.1 采集接口与选择
-CaptureBackend.start(instance, config) → Frame；Frame 包含 epoch、frame_id、monotonic timestamp、源、尺寸、有效内容矩形、图像引用。WGC/D3D11 连续采集优先，ADB 静态截图回退；scrcpy 只做读屏预研，未通过门禁不发布。窗口尺寸、DPI、黑边、主题、场景锚点需校准；切换源或实例必须增加 epoch 并清空旧识别任务。
+CaptureBackend.start(instance, config) → Frame；Frame 包含 epoch、frame_id、monotonic timestamp、源、尺寸、有效内容矩形、图像引用。WGC/D3D11 连续采集优先，ADB 静态截图回退；scrcpy 只做读屏评估，由 I5 实机验收。窗口尺寸、DPI、黑边、主题、场景锚点需校准；切换源或实例必须增加 epoch 并清空旧识别任务。
 首次启动用标注样本比较模板匹配、特征匹配、轻量分类、OCR、CPU/GPU 后端；再对实际模拟器测试帧率、黑屏、延迟和负载。选择满足准确率/覆盖率及游戏性能约束的最快组合；保留手动切换及重测。若无标注集或游戏未启动，只能使用保守默认，显示待校准。
 ## 1.2 区域和识别职责
 |区域|策略|
@@ -72,3 +72,7 @@ AI Gateway 配置 provider/base_url/model/timeout/budget，密钥使用凭据存
 ## I0 评审记录索引（非规范性）
 
 帧及经济状态绑定、窄场景验证和已知缺陷以 I0 候选与报告为证据。 V0.6 原要求与阶段门禁按现有正文执行。[I0 最终评审](process/I0/GATE_DRAFT.md)
+
+## 文档 1.1 裁决记录
+
+最小身份、未知拒绝、状态版本、人工来源、过时撤销及真实文字反馈保留 I0。完整数字和纠错、大图库、全场景和正式性能归 I5。
