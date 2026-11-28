@@ -58,3 +58,7 @@ Python 优先验证算法；仅经性能剖析证明必要时引入 Rust/PyO3。
 ## 3.4 仓库和扩展边界
 apps/desktop；services/{perception,core,intelligence}；engine/{rules,economy,pact,composition,equipment,strategy,fast_path,fallback}；protocols/；database/；data_pipeline/；resources/；configs/；tests/；benchmarks/；docs/；deployment/。不建立 Web、APK、战斗模拟、站位和声音模块。
 详细算法见 PRTS-SDD；阶段验收见 PRTS-STR；变更、版本标签与交付见 PRTS-SDP。
+
+## I0 评审记录索引（非规范性）
+
+WGC、快路径和多分辨率候选在 I0 单独登记。最后独立录像仍有定位阻塞。 V0.6 原要求与阶段门禁按现有正文执行。[I0 最终评审](process/I0/GATE_DRAFT.md)
