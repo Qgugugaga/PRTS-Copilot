@@ -1,0 +1,48 @@
+{
+  "signed_on": "2026-11-28",
+  "freeze_commit": "24b9621",
+  "accepted_evidence_commit": "99a5d00",
+  "tag": "inc-00-accepted",
+  "files": [
+    {
+      "path": "reports/I0/freeze-0012.sha256",
+      "sha256": "ff1f2537dab3cf354778fd26f487a122a850b74f0235bd315bceda0834bd44fb"
+    },
+    {
+      "path": "reports/I0/test_report_0012.md",
+      "sha256": "83ec73db8b003fd6431c87867355ea2f9beae01a4fd6e483a15b74915b9cbb16"
+    },
+    {
+      "path": "reports/I0/test_report_0013.md",
+      "sha256": "7a8110c34a08ada20fa59d8870fede187a48f428008201cda439233cc251fcc7"
+    },
+    {
+      "path": "reports/I0/identity-selection-0013.json",
+      "sha256": "1da677ebbb5790af281afec56523b449bb8752d427f92979a6645342b1baaf32"
+    },
+    {
+      "path": "reports/I0/identity-score-0013.json",
+      "sha256": "d19d5ebb5fcf1a11e3888ff218a51a3f7f08e232d15d601fbf07005753e694fa"
+    },
+    {
+      "path": "reports/I0/identity-historic-0013.json",
+      "sha256": "92831064c633f085d8e57ce5388f575e8d63916604c21ba58e5d06f7ee1d21e0"
+    },
+    {
+      "path": "reports/I0/tests-0013.log",
+      "sha256": "7f73d523ef43cd264a0f55d910059439026de4acd35531b2500cd00b23bd9d80"
+    },
+    {
+      "path": "reports/I0/test_matrix_final.md",
+      "sha256": "ad32255dba397551d2c0e7371398c8598ba1b3afa76f2d2f11e81f5d44129d52"
+    },
+    {
+      "path": "docs/process/I0/CR-I0-004_TRACE.md",
+      "sha256": "52f7d0e788cb475f4d8fa6cea764dedefcf680e06c0fca95f5b24eaf2e1f5219"
+    },
+    {
+      "path": "reports/I0/CLOSEOUT.md",
+      "sha256": "5248cecb6291d6e17c636e8fd4dd0a19cd78ca6dc6acdd18b27933e38d82179f"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 # 项目状态
 
-更新日期 2026-11-28（Asia/Shanghai）。V0.6，正式文档 1.1，执行规范 1.2。当前增量 **I0 ONLY / READY_FOR_REVIEW**。
-报告 0012 获专项归档确认。最新报告为 [0013](../../reports/I0/test_report_0013.md)，以文末「0013 正式签收申请」为当前状态。I1–I7：NOT_STARTED。无 I0 签收记录。
+更新日期 2026-11-28（Asia/Shanghai）。V0.6，正式文档 1.1，执行规范 1.2。I0 **ACCEPTED**。
+负责人确认 0013 并正式签收 CR-I0-004 修订后的 I0。结项见 [签收与归档](../../reports/I0/CLOSEOUT.md)；I1 另获准在结项后启动。此归档提交时 I1–I7 为 NOT_STARTED。
 
 ## 恢复入口与授权
 

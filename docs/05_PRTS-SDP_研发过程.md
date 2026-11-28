@@ -87,3 +87,7 @@ I0 停止主动扩大试验，等待独立 [CR-I0-004](process/I0/CR-I0-004.md) 
 ## 文档 1.1 生效记录
 
 CR-I0-004 六项批准，按 [追踪矩阵](process/I0/CR-I0-004_TRACE.md) 执行。I0 签收和下一增量仍为独立决定。
+
+## I0 已签收状态（2026-11-28）
+
+I0 ACCEPTED，正式本地标签 inc-00-accepted。I1 由同一决定独立授权在归档后准入。[结项](../reports/I0/CLOSEOUT.md)。
