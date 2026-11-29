@@ -43,3 +43,9 @@ B2 使用五个固定根包解析已审 wheel 的实际闭包，项目级离线�
 固定 Windows x64、Rust 1.95、MSVC 14.16、SDK 17763、Tauri 2.12.7 和锁定 Vite 资源。开发 EXE 嵌入静态页面，保留一个工作台窗口；禁用打包，从当前审计的 Cargo 缓存离线构建。使用默认文件与网络沙箱，不将 Cargo 离线视作入口隔离。原包、展开源码、两套 features、原生资产和实际构建可达范围经过复核后才运行构建。构建输出、链接临时文件及诊断共用 4 GiB 限额。
 
 ADR-I1-005 现已获批。PostgreSQL 以项目私有进程、仅回环、SCRAM、独立应用和管理身份运行。Alembic 迁移及备份恢复要求见 T02。SQLite 保持为独立轻量及缓存用途。PostgreSQL 不可用时，Core 保留鉴权诊断并显式降级。
+
+### PostgreSQL 初始应用 Schema
+
+应用表置于 `prts`。受控管理连接执行 Alembic，绑定预先提供的 engine UUID，记录应用版本和迁移版本。相同 engine 的再次迁移幂等。未知版本、缺失身份和其他 engine 进入拒写保护。日常接口仅需应用角色读取状态与修改指定设置列，每次修改必须匹配读到的 revision。备份恢复须在独立目标校验版本、engine UUID 和内容后再由专门恢复步骤处理。
+
+正式 Core 使用当前 Windows 用户的 DPAPI 加密项目凭据，初次初始化所需的明文口令文件只进入用户专属 ACL 的临时目录，并在 initdb 返回后移除。完整图由宿主管理，PostgreSQL 以 Core 的子进程运行。由 Core 先停写，结束有界数据库请求，再对确认为自己启动的实例发出 PostgreSQL 正常 `fast` 关闭。异常 Job 回收按数据库崩溃恢复记录。 [DPAPI](https://learn.microsoft.com/en-us/windows/win32/api/dpapi/nf-dpapi-cryptprotectdata) · [pg_ctl 17](https://www.postgresql.org/docs/17/app-pg-ctl.html)

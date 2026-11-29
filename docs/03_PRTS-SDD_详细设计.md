@@ -2,6 +2,8 @@
 
 **PRTS-SDD | 文档 1.1 | 需求基线 V0.6 · CR-I0-004 | 2026-11-28**
 
+I1 的版本化回环认证和状态接口见 [API 契约](process/I1/API_CONTRACT.md)。
+
 # 1. 实时感知与采集
 ## 1.1 采集接口与选择
 CaptureBackend.start(instance, config) → Frame；Frame 包含 epoch、frame_id、monotonic timestamp、源、尺寸、有效内容矩形、图像引用。WGC/D3D11 连续采集优先，ADB 静态截图回退；scrcpy 只做读屏评估，由 I5 实机验收。窗口尺寸、DPI、黑边、主题、场景锚点需校准；切换源或实例必须增加 epoch 并清空旧识别任务。

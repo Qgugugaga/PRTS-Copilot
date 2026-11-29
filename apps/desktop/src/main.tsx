@@ -18,7 +18,7 @@ function currentPage(): Page {
 function Runtime({ core }: { core: CoreState }) {
   const services = [
     ['Core 服务', coreLabels[core], 'Windows 桌面宿主通过受鉴权回环检查健康状态'],
-    ['数据库', '待确认', '数据库状态等待基础持久化接入'],
+    ['PostgreSQL', core === 'READY' ? '就绪' : '未就绪', '项目本机配置与应用元数据'],
     ['识别服务', '未开放', '将在实时识别增量启用'],
   ];
   return <div className="state-list">{services.map(([name, status, detail]) =>
@@ -73,7 +73,7 @@ function App() {
         {page === 'home' && <>
           <section className="callout" aria-labelledby="offline-heading">
             <div className="offline-icon" aria-hidden="true">◌</div>
-            <div><h2 id="offline-heading">Core {coreLabels[core]}</h2><p>数据库状态等待基础持久化接入。</p></div>
+            <div><h2 id="offline-heading">Core {coreLabels[core]}</h2><p>{core === 'READY' ? '本机 PostgreSQL 已就绪。' : '本机持久化暂不可用。'}</p></div>
             <button className="button" onClick={() => select('logs')}>查看诊断 →</button>
           </section>
           <div className="row-head"><h2>本机服务</h2><button className="link-button" onClick={() => select('runtime')}>运行状态 →</button></div>

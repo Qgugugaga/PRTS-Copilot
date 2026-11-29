@@ -16,7 +16,7 @@ use tauri::utils::config::parse::parse_json_value;
 
 const STARTUP: Duration = Duration::from_secs(10);
 const HEALTH: Duration = Duration::from_secs(2);
-const SHUTDOWN: Duration = Duration::from_secs(7);
+const SHUTDOWN: Duration = Duration::from_secs(25);
 const MAX_HANDSHAKE: u64 = 256;
 const MAX_RESPONSE: usize = 64 * 1024;
 
@@ -114,6 +114,7 @@ impl Core {
             .current_dir(project.join("services/core"))
             .args(["-I", "-B", "-u"])
             .arg(script)
+            .arg("--postgres")
             .env_clear()
             .envs(std::env::vars_os().filter(|(key, _)| key.eq_ignore_ascii_case("SystemRoot")))
             .env("TEMP", &temp)

@@ -1,9 +1,11 @@
 # 项目状态
 
 更新日期 2026-11-30（Asia/Shanghai）。V0.6，正式文档 1.1，执行规范 1.2。I0 **ACCEPTED**，I1 **IN_PROGRESS**，I2–I7 **NOT_STARTED**。
-I0 结项 `6af7942`、标签 `inc-00-accepted`。I1 的固定 Windows 桌面 EXE 已离线构建，实测 WebView2 五页和版本，在正式宿主上观察到鉴权 Core 降级。分块限制与轮换有独立通过证据，I0 的 42 项离线回归实际通过。下一步为 PostgreSQL 正式持久化、配置/日志/资源保护、完整 T01/T02、10 次启停和 30 分钟稳定性。 [I0 结项](../../reports/I0/CLOSEOUT.md) · [当前测试报告](../../reports/I1/test_report_0001.md)
+I0 结项 `6af7942`、标签 `inc-00-accepted`。I1 的固定 Windows 桌面 EXE 已离线构建，实测 WebView2 五页、版本及鉴权 Core，正式 PostgreSQL 已启动就绪。I0 的 42 项离线回归实际通过。下一步为正常停库、完整配置/日志/资源保护、正式 T01/T02、10 次启停和 30 分钟稳定性。 [I0 结项](../../reports/I0/CLOSEOUT.md) · [当前测试报告](../../reports/I1/test_report_0002.md)
 
 ## 恢复入口与授权
+
+I1 最新进度见 [报告 0002](../../reports/I1/test_report_0002.md)。真实桌面 Core 和 PostgreSQL READY，独立验证通过迁移、事务、权限及备份恢复。停止桌面操作时未完成正常停库验证或完整 T01/T02。GitHub 公开仓库使用独立脱敏提交历史。 [公开研发仓库](https://github.com/Qgugugaga/PRTS-Copilot)
 
 每次恢复先读根 AGENTS.md、五份 V0.6 正式文档、I0 执行提示词、本文件、I0/PLAN.md、报告 0013、I0/GATE_DRAFT.md、I0/CR-I0-004_TRACE.md、oss_survey.md，再检查 Git 与代码。全项目流程见 I0/WORKFLOW.md。
 用户本日更新两份指令并要求“更新任务并继续…分别按照对应的流程去找开源项目，不要重复造轮子”。根与prototypes下两组指令副本哈希分别一致，原样保留。
