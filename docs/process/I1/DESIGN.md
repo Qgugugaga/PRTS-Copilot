@@ -49,3 +49,9 @@ ADR-I1-005 现已获批。PostgreSQL 以项目私有进程、仅回环、SCRAM�
 应用表置于 `prts`。受控管理连接执行 Alembic，绑定预先提供的 engine UUID，记录应用版本和迁移版本。相同 engine 的再次迁移幂等。未知版本、缺失身份和其他 engine 进入拒写保护。日常接口仅需应用角色读取状态与修改指定设置列，每次修改必须匹配读到的 revision。备份恢复须在独立目标校验版本、engine UUID 和内容后再由专门恢复步骤处理。
 
 正式 Core 使用当前 Windows 用户的 DPAPI 加密项目凭据，初次初始化所需的明文口令文件只进入用户专属 ACL 的临时目录，并在 initdb 返回后移除。完整图由宿主管理，PostgreSQL 以 Core 的子进程运行。由 Core 先停写，结束有界数据库请求，再对确认为自己启动的实例发出 PostgreSQL 正常 `fast` 关闭。异常 Job 回收按数据库崩溃恢复记录。 [DPAPI](https://learn.microsoft.com/en-us/windows/win32/api/dpapi/nf-dpapi-cryptprotectdata) · [pg_ctl 17](https://www.postgresql.org/docs/17/app-pg-ctl.html)
+
+## 最终集成补强
+
+主窗口关闭事件先进入 STOPPING，并在后台等待 Core 的退出确认，保持界面消息循环可用。控制管道关闭时 Core 立即停止接收写入，跟踪已提交到线程池的数据库操作，等待有界排空。Core 的退出确认必须晚于数据库关闭，宿主区分正常退出与超时/异常 Job 清理。诊断返回固定结构、有限事件和请求关联 ID。
+
+桌面设置桥仅允许读取与保存 `compact` 及匹配的 revision。凭据留在宿主和 Core。前端将连接失败、冲突和已保存分别显示。凭据 DPAPI 文件和初始化明文使用项目私有 ACL，失败时保持原文件和数据库。

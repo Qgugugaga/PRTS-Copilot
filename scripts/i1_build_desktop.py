@@ -100,5 +100,5 @@ def main(run):
 
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('run', type=int, choices=range(1, 10))
+    cli.add_argument('run', type=int, choices=range(1, 100), metavar='RUN_NUMBER')
     main(cli.parse_args().run)

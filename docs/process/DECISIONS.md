@@ -106,3 +106,5 @@ Windows OCR整卡2/5、同图名称带校准5/5说明裁剪值得研究，不证
 ## ADR-I1-006 固定桌面开发构建
 
 2026-11-29，沿用 B1 的本机动态 VC 运行时策略，固定 MSVC 与 SDK 的绝对路径，显式禁用 Tauri 的默认静态 VC 切换。调试 profile 保留断言，禁用调试符号和增量缓存以符合批准的 4 GiB。构建采用 Cargo 直接执行已审的 Tauri 自有入口和本地资源宏，保持锁定离线、不打包。后续正式发行另行决策。 [执行范围](../../reports/I1/B3-execution-review.md)
+
+2026-11-30 补强生命周期采用现有 Tauri 关闭事件、控制管道与 Windows Job。新增确认消息区分正常退出和未确认关闭。Windows DPAPI 与当前用户 DACL 沿用 Windows 公共 API，避免增加凭据组件。 [I1 设计](I1/DESIGN.md)

@@ -72,6 +72,8 @@ Flatbuffers官方补充：[v25.12.19/LICENSE](https://github.com/google/flatbuff
 
 ## I1 正式桌面构建补证
 
+REVIEW-I1-0002 的关闭、设置、诊断与凭据修复使用原有运行时和 Windows 随系统提供的能力。锁定依赖未变。 [I1 报告](reports/I1/test_report_0003.md)
+
 - `plist 1.3.1` 原包 SHA256 `bd39bc6cdc9355ad1dc5eeedefee696bb35c34caf21768741e81826c0bbd7225`，包内 `LICENCE` SHA256 `5b0ae40d1a35f7ae6591a28e44771240e6a88cb03a66c9189a45b9681639b466`。MIT，Copyright (c) 2015 Edward Barnard，对应 `71c7ce212d8d8ef2060dd3665eb984e82b977648`。保留逐字节原件。许可文件扫描补上英国拼法及大小写变体。 [原包正文](reports/I1/licenses/plist-1.3.1-LICENCE.txt) · [逐包复核](reports/I1/B3-desktop-inputs.json)
 - 复扫 233 个 Windows 包。另两个无包内许可文件的既有个案 `alloc-stdlib`、`selectors` 确认为原包缺失，沿用固定 BSD-3-Clause 与 MPL-2.0 补证。三个 WebView2 Rust 包的正文由包内 VCS 固定提交追溯，均为 MIT、Bill Avery 2021。Microsoft 原生 Loader 含独立版权及 SDK 许可。 [执行与许可说明](reports/I1/B3-execution-review.md)
 - `serde_with → chrono 0.4.20`、`line-wrap → safemem 0.3.3` 是已批准保留的本机传递依赖维护风险。前者随库的日期类型支持，后者随 plist 的行包装实现。I7 复审维护状态及上游修复，备选为 jiff/time，以及上游更换 line-wrap 或用标准库切片操作替代。发现实际安全公告提前专项处理。 [chrono](https://rustsec.org/advisories/RUSTSEC-2026-0543.html) · [safemem](https://rustsec.org/advisories/RUSTSEC-2023-0081.html)

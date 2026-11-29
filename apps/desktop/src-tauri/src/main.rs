@@ -3,10 +3,12 @@
 mod core;
 mod windows_process;
 
-use std::path::PathBuf;
-use tauri::{Manager, RunEvent, State, WebviewUrl, WebviewWindowBuilder, webview::NewWindowResponse};
+use std::{path::PathBuf, sync::{Arc, atomic::{AtomicBool, Ordering}}};
+use tauri::{Manager, State, WebviewUrl, WebviewWindowBuilder, WindowEvent, webview::NewWindowResponse};
 
-use crate::core::Supervisor;
+use crate::core::{Call, Supervisor};
+
+struct Closing(AtomicBool);
 
 #[tauri::command]
 fn app_version() -> &'static str {
@@ -14,8 +16,28 @@ fn app_version() -> &'static str {
 }
 
 #[tauri::command]
-fn core_status(core: State<'_, Supervisor>) -> &'static str {
+fn core_status(core: State<'_, Arc<Supervisor>>) -> &'static str {
     core.state()
+}
+
+async fn call(core: Arc<Supervisor>, command: Call) -> Result<String, &'static str> {
+    tauri::async_runtime::spawn_blocking(move || core.call(command))
+        .await.map_err(|_| "SERVICE_UNAVAILABLE")?
+}
+
+#[tauri::command]
+async fn read_settings(core: State<'_, Arc<Supervisor>>) -> Result<String, &'static str> {
+    call(core.inner().clone(), Call::ReadSettings).await
+}
+
+#[tauri::command]
+async fn save_settings(core: State<'_, Arc<Supervisor>>, compact: bool, revision: u64) -> Result<String, &'static str> {
+    call(core.inner().clone(), Call::SaveSettings { compact, revision }).await
+}
+
+#[tauri::command]
+async fn read_diagnostics(core: State<'_, Arc<Supervisor>>) -> Result<String, &'static str> {
+    call(core.inner().clone(), Call::Diagnostics).await
 }
 
 fn main() {
@@ -23,7 +45,22 @@ fn main() {
         return;
     };
     tauri::Builder::default()
-        .invoke_handler(tauri::generate_handler![app_version, core_status])
+        .manage(Closing(AtomicBool::new(false)))
+        .invoke_handler(tauri::generate_handler![app_version, core_status, read_settings, save_settings, read_diagnostics])
+        .on_window_event(|window, event| {
+            if let WindowEvent::CloseRequested { api, .. } = event {
+                api.prevent_close();
+                if window.state::<Closing>().0.swap(true, Ordering::AcqRel) {
+                    return;
+                }
+                let app = window.app_handle().clone();
+                let core = window.state::<Arc<Supervisor>>().inner().clone();
+                tauri::async_runtime::spawn_blocking(move || {
+                    let clean = core.close();
+                    app.exit(if clean { 0 } else { 3 });
+                });
+            }
+        })
         .setup(|app| {
             let project = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
                 .ancestors().nth(3).expect("expected a project build path").to_path_buf();
@@ -40,14 +77,9 @@ fn main() {
                 })
                 .on_new_window(|_, _| NewWindowResponse::Deny)
                 .build()?;
-            app.manage(Supervisor::start(project)?);
+            app.manage(Arc::new(Supervisor::start(project)?));
             Ok(())
         })
-        .build(tauri::generate_context!())
-        .expect("could not start PRTS Copilot")
-        .run(|app, event| {
-            if let RunEvent::Exit = event {
-                app.state::<Supervisor>().close();
-            }
-        });
+        .run(tauri::generate_context!())
+        .expect("could not start PRTS Copilot");
 }

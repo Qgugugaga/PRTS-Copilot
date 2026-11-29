@@ -13,6 +13,10 @@ __pycache__/
 *.py[cod]
 .env
 .env.*
+*.dpapi
+*.dump
+*.backup
+pgpass.conf
 build/
 dist/
 node_modules/

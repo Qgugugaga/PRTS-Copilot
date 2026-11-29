@@ -1,6 +1,5 @@
 """Own the fixed local PostgreSQL deployment and its application connections."""
 from contextlib import closing
-import csv
 import ctypes as c
 import ctypes.util
 from ctypes import wintypes as w
@@ -20,7 +19,7 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.pool import NullPool
 
 from storage import migrate, read_settings, update_settings
-from windows_secret import protect, unprotect
+from windows_secret import current_user_sid, owner_only, protect, unprotect
 
 GIB = 1024**3
 DATABASE = 'prts_i1'
@@ -77,16 +76,25 @@ def load_driver(bin_dir):
     return psycopg
 
 
-def credentials(path, cluster):
+def credentials(path, cluster, sid=None):
     if not path.exists():
         if cluster.exists():
             raise RuntimeError('Refusing to regenerate credentials for an existing PostgreSQL directory')
         payload = {'engine': str(uuid.uuid4()), 'admin': secrets.token_hex(24), 'app': secrets.token_hex(24)}
         with NamedTemporaryFile(dir=path.parent, prefix='pg-encrypted-', delete=False) as temporary:
-            temporary.write(protect(json.dumps(payload).encode('ascii')))
-            temporary.flush()
-            os.fsync(temporary.fileno())
-        os.replace(temporary.name, path)
+            pending = Path(temporary.name)
+        try:
+            if sid is not None:
+                owner_only(pending, sid)
+            with pending.open('wb') as secured:
+                secured.write(protect(json.dumps(payload).encode('ascii')))
+                secured.flush()
+                os.fsync(secured.fileno())
+            os.replace(pending, path)
+        finally:
+            pending.unlink(missing_ok=True)
+    if sid is not None:
+        owner_only(path, sid)
     with path.open('rb') as stream:
         result = json.loads(unprotect(stream.read(64 * 1024 + 1)))
     if set(result) != {'engine', 'admin', 'app'} or any(
@@ -96,14 +104,20 @@ def credentials(path, cluster):
 
 
 class Postgres:
-    def __init__(self, root):
-        self.directory = root / 'data/i1/postgresql'
+    def __init__(self, root, runtime=None):
+        self.directory = (runtime or root / 'data/i1') / 'postgresql'
         self.directory.mkdir(parents=True, exist_ok=True)
+        if self.directory.resolve() != self.directory:
+            raise RuntimeError('PostgreSQL data path redirects outside its approved location')
+        self.owner_sid = current_user_sid()
+        owner_only(self.directory, self.owner_sid, directory=True)
+        if any(self.directory.glob('init-*')):
+            raise RuntimeError('Previous initialization scratch data requires inspection')
         self.cluster = self.directory / 'cluster'
         self.bin = exact_tools(root)
         self.driver = load_driver(self.bin)
         self.engine_id, self.admin_secret, self.app_secret = credentials(
-            self.directory / 'credentials.dpapi', self.cluster)
+            self.directory / 'credentials.dpapi', self.cluster, self.owner_sid)
         self.process = None
         self.app_engine = None
         self.port = None
@@ -122,7 +136,6 @@ class Postgres:
             return
         if available_memory() < 3 * GIB // 2:
             raise RuntimeError('Insufficient physical memory to initialize the local PostgreSQL instance')
-        system = Path(os.environ['SystemRoot']) / 'System32'
         incoming = self.directory / 'initializing'
         if incoming.exists():
             raise RuntimeError('An interrupted initialization requires inspection')
@@ -130,14 +143,7 @@ class Postgres:
         scratch.mkdir()
         password = scratch / 'pw'
         try:
-            identity = subprocess.check_output([str(system / 'whoami.exe'), '/user', '/fo', 'csv', '/nh'],
-                                               text=True, timeout=5, creationflags=subprocess.CREATE_NO_WINDOW)
-            sid = next((row[-1] for row in csv.reader(identity.splitlines()) if row), '')
-            if re.fullmatch(r'S-1(?:-\d+)+', sid) is None:
-                raise RuntimeError('Could not verify the local project user')
-            subprocess.run([str(system / 'icacls.exe'), str(scratch), '/inheritance:r',
-                            '/grant:r', f'*{sid}:(OI)(CI)F'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                           timeout=5, check=True, creationflags=subprocess.CREATE_NO_WINDOW)
+            owner_only(scratch, self.owner_sid, directory=True)
             password.write_text(self.admin_secret + '\n', encoding='ascii')
             self.command('initdb', '-D', incoming, '--username=' + ADMIN, '--auth=scram-sha-256',
                          '--encoding=UTF8', '--locale=C', f'--pwfile={password}', timeout=20)

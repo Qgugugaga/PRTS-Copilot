@@ -1,9 +1,14 @@
 # 项目状态
 
-更新日期 2026-11-30（Asia/Shanghai）。V0.6，正式文档 1.1，执行规范 1.2。I0 **ACCEPTED**，I1 **IN_PROGRESS**，I2–I7 **NOT_STARTED**。
-I0 结项 `6af7942`、标签 `inc-00-accepted`。I1 的固定 Windows 桌面 EXE 已离线构建，实测 WebView2 五页、版本及鉴权 Core，正式 PostgreSQL 已启动就绪。I0 的 42 项离线回归实际通过。下一步为正常停库、完整配置/日志/资源保护、正式 T01/T02、10 次启停和 30 分钟稳定性。 [I0 结项](../../reports/I0/CLOSEOUT.md) · [当前测试报告](../../reports/I1/test_report_0002.md)
+更新日期 2026-11-30（Asia/Shanghai）。V0.6，正式文档 1.1，执行规范 1.2。I0 **ACCEPTED**，I1 **BLOCKED**，I2–I7 **NOT_STARTED**。
 
-## 恢复入口与授权
+## 当前恢复入口
+
+- **REVIEW-I1-0002** 已执行至容量门禁。ChatGPT 指令提交 `68c9a70242b0c1ac42133aded24710c599274c1f`，审查基线 `9d55e51d541f4e208ecb4fc9e577c8425daf16ca`。本地构建源码 `48a7587f670c5e5ef0b29536881b46b90aa83c6a`。发布提交由公开 main 的提交说明记录本地哈希。 [当前指令](../../prompts/NEXT_STEP.md) · [交接流程](GITHUB_HANDOFF.md)
+- 已证实旧实机正常关闭与端口释放。新版离线构建通过，I1 专项 6 项和独立 Core 20 项通过，I0 离线 42/42 通过。 [报告 0003](../../reports/I1/test_report_0003.md) · [正式矩阵](I1/GATE_REVIEW.md)
+- B4 实验预算仅剩 25.65 MiB。待批准增至 640 MiB。解阻后以单独空白隔离实例补候选的真实设置、生命周期、安全和恢复，执行 10 次启停及 30 分钟稳定性。 [结项草案](I1/CLOSEOUT_DRAFT.md)
+
+## 历史恢复点与授权
 
 I1 最新进度见 [报告 0002](../../reports/I1/test_report_0002.md)。真实桌面 Core 和 PostgreSQL READY，独立验证通过迁移、事务、权限及备份恢复。停止桌面操作时未完成正常停库验证或完整 T01/T02。GitHub 公开仓库使用独立脱敏提交历史。 [公开研发仓库](https://github.com/Qgugugaga/PRTS-Copilot)
 

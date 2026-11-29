@@ -12,12 +12,13 @@ import sys
 CORE = Path(__file__).resolve().parents[1] / 'services/core/prts_core.py'
 
 
-def request(port, path, token=None, headers=None, *, chunks=None):
+def request(port, path, token=None, headers=None, *, chunks=None, method='GET', body=None):
     headers = dict(headers or {})
     if token:
         headers['Authorization'] = f'Bearer {token}'
     with closing(http.client.HTTPConnection('127.0.0.1', port, timeout=3)) as conn:
-        conn.request('GET', path, headers=headers, body=chunks, encode_chunked=chunks is not None)
+        conn.request(method, path, headers=headers, body=chunks if chunks is not None else body,
+                     encode_chunked=chunks is not None)
         response = conn.getresponse()
         return response.status, json.loads(response.read())
 
@@ -51,6 +52,18 @@ def session(previous=None):
                 assert request(port, '/api/v1/health', token, chunks=exact)[0] == 200
                 oversized, payload = request(port, '/api/v1/health', token, chunks=[*exact, b'z'])
                 assert oversized == 413 and payload['code'] == 'request_too_large'
+                assert request(port, '/api/v1/settings', token, method='GET')[0] == 503
+                diagnostics, state = request(port, '/api/v1/diagnostics', token)
+                assert diagnostics == 200 and not state['database_ready'] and state['events'] == []
+                bad_type, content = request(port, '/api/v1/settings', token, {'Content-Type': 'text/plain'},
+                                            method='PATCH', body=b'{}')
+                assert bad_type == 415 and content['code'] == 'unsupported_media_type'
+                json_type = {'Content-Type': 'application/json'}
+                for body in (b'{', b'{"compact":1,"revision":0}', b'{"compact":true,"revision":0,"extra":1}'):
+                    invalid, details = request(port, '/api/v1/settings', token, json_type, method='PATCH', body=body)
+                    assert invalid == 422 and details['code'] == 'invalid_request' and len(details['request_id']) == 24
+                denied, details = request(port, '/api/v1/unknown', token)
+                assert denied == 404 and details['code'] == 'route_rejected'
         finally:
             child.stdin.close()
             try:
@@ -68,4 +81,4 @@ def session(previous=None):
 if __name__ == '__main__':
     last, first = session()
     _, second = session(last)
-    print(json.dumps({'sessions': [first, second], 'checks': 13}, indent=2))
+    print(json.dumps({'sessions': [first, second], 'checks': 20}, indent=2))
