@@ -1,0 +1,64 @@
+:root {
+  font: 14px system-ui, "Microsoft YaHei UI", sans-serif;
+  color: #e2ebf8;
+  background: #10151e;
+  color-scheme: dark;
+  --line: #293547;
+  --muted: #a2b1c8;
+  --accent: #8ddbe1;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+button { cursor: pointer; font: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.workspace { display: grid; grid-template-columns: 238px 1fr; min-height: 100vh; }
+.sidebar { background: #141c28; border-right: 1px solid var(--line); display: flex; flex-direction: column; padding: 26px 18px; gap: 30px; }
+.brand { display: flex; gap: 12px; align-items: center; padding: 0 6px; font-size: 17px; font-weight: 680; }
+.brand-mark { border-radius: 10px; width: 38px; height: 38px; background: #9ce4e5; color: #122b33; display: grid; place-items: center; font-size: 23px; font-weight: 800; }
+.brand small { display: block; color: var(--muted); font-size: 11px; margin-top: 3px; font-weight: 400; }
+nav { display: grid; gap: 5px; }
+nav button { display: flex; align-items: center; gap: 10px; text-align: left; background: none; color: #bccce1; border: 1px solid transparent; border-radius: 8px; padding: 10px 12px; }
+nav button:hover, nav button[aria-current] { background: #223545; color: #cef6f5; border-color: #385466; }
+nav button span { width: 19px; text-align: center; color: #92c2d1; }
+.later { margin: 3px 6px; color: #b0bed0; }
+.later h2 { font-size: 11px; font-weight: 550; color: #a1aec2; margin: 0 0 9px; }
+.later > span { display: flex; justify-content: space-between; padding: 8px 5px; }
+.later small, .sidebar-footer { color: #a0afc1; }
+.sidebar-footer { margin-top: auto; font-size: 12px; }
+.body { min-width: 0; }
+.topbar { min-height: 68px; padding: 0 34px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); background: #131a25; color: #b8c7db; }
+.divider { padding: 0 6px; }
+main { max-width: 1130px; margin: auto; padding: 37px 34px 48px; }
+.page-title h1 { font-size: 30px; margin: 0 0 9px; letter-spacing: .02em; }
+.page-title p, .callout p, .panel p { color: var(--muted); margin: 0; line-height: 1.65; }
+.page-title { margin-bottom: 25px; }
+.status { background: #252937; color: #ebd3aa; border: 1px solid #42415a; border-radius: 18px; padding: 5px 10px; white-space: nowrap; font-size: 12px; }
+.status::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #d2aa64; margin-right: 6px; }
+.callout { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; padding: 21px; background: #182936; border: 1px solid #365265; border-radius: 12px; }
+.offline-icon { display: grid; place-items: center; width: 39px; height: 39px; color: var(--accent); background: #203947; border-radius: 9px; font-size: 27px; }
+.callout h2, .row-head h2, .panel h2 { font-size: 17px; margin: 0 0 4px; }
+.button { margin-left: auto; padding: 8px 12px; border-radius: 7px; border: 1px solid #496779; background: #263b4e; color: #ddf4fc; }
+.button:hover, .quick-links button:hover { background: #2f4657; }
+.row-head { display: flex; justify-content: space-between; align-items: center; margin: 28px 0 9px; }
+.link-button { background: none; border: 0; color: var(--accent); }
+.state-list, .panel { background: #17212d; border: 1px solid var(--line); border-radius: 12px; }
+.state-row { padding: 15px 18px; display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+.state-row + .state-row { border-top: 1px solid var(--line); }
+.state-row small, .quick-links small, .setting small { display: block; color: var(--muted); margin-top: 5px; }
+.quick-links { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.quick-links button { background: #17212d; color: inherit; border: 1px solid var(--line); border-radius: 10px; text-align: left; padding: 13px 17px; }
+.panel { padding: 20px; }
+.setting { display: flex; justify-content: space-between; padding-top: 12px; }
+.setting input { width: 18px; accent-color: #8ddbe1; }
+.panel dl { display: grid; grid-template-columns: minmax(145px, 1fr) 2fr; gap: 11px; margin: 20px 0 0; }
+.panel dd { margin: 0; color: var(--muted); }
+.compact .state-row { padding-block: 8px; }
+@media (max-width: 720px) {
+  .workspace { grid-template-columns: 145px 1fr; }
+  .sidebar { padding: 17px 9px; gap: 20px; }
+  .brand { font-size: 13px; }
+  .brand-mark { width: 28px; height: 28px; }
+  .topbar, main { padding-inline: 15px; }
+  .callout .button { margin-left: 0; }
+  .quick-links { grid-template-columns: 1fr; }
+}

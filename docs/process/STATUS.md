@@ -1,7 +1,7 @@
 # 项目状态
 
 更新日期 2026-11-29（Asia/Shanghai）。V0.6，正式文档 1.1，执行规范 1.2。I0 **ACCEPTED**，I1 **IN_PROGRESS**，I2–I7 **NOT_STARTED**。
-负责人确认 0013 并正式签收 CR-I0-004 修订后的 I0。结项 `6af7942`、标签 `inc-00-accepted`。I1-A 执行分批裁决，B1 最小 Rust/MSVC 链路 Pass，B2 静态闭包与 SQLite 基线通过，Core 安装 Blocked。桌面 B3 和 PostgreSQL B4 各自待审批，I1-B–G 正式切片仍 NOT_STARTED。 [I0 结项](../../reports/I0/CLOSEOUT.md) · [分批索引](../../reports/I1/DEP-I1-001-B.md)
+I0 结项 `6af7942`、标签 `inc-00-accepted`。I1 分批审批下 B2 已实际通过，I1-B 工作台前端以及 I1-C/D 独立回环 Core 已取得专项实测。B3-CARGO-S01 已解阻，完整 Tauri 执行待审批。B4 PostgreSQL/Psycopg 与 SQLite 本机对照通过，正式集成及 T01/T02 未运行。 [I0 结项](../../reports/I0/CLOSEOUT.md) · [分批索引](../../reports/I1/DEP-I1-001-B.md)
 
 ## 恢复入口与授权
 
@@ -83,9 +83,10 @@ I0 READY_FOR_REVIEW。负责人确认 0012 与缺陷验证通过并冻结 24b962
 
 ## I1-A 当前恢复点
 
-恢复时读 I1/PLAN.md、I1/DESIGN.md、I1/TEST_PLAN.md 和子批次报告。A 批结点为 `04837c7`，分批引导基线 `f3fd555`，目标审计以 `docs(i1): record desktop archive blocker and offline cache` 与报告 JSON 定位。A 原包上限 1 GiB，静态计量上限 128 MiB。
+恢复时读 I1/PLAN.md、I1/DESIGN.md、I1/TEST_PLAN.md 和子批次报告。A 批 `04837c7`、分批引导 `f3fd555`、原始路径阻塞 `b038566`。本轮专项以 `feat(i1): verify local core, workbench and database` 与报告 JSON 定位。A 原包上限 1 GiB，静态计量上限 128 MiB。
 
-- B1 Rust/Cargo 1.95.0 项目级部署，现有 MSVC 14.16/SDK 17763 两个 AMD64 无依赖探针已实跑。核 B3 的 Cargo 目标、供应链及许可证后再申请正式构建。 [B1](../../reports/I1/DEP-I1-001-B1.md)
-- Vite 8.3.7 与 Rolldown/Windows 绑定 1.2.18。npm Windows 27 包已验签及建离线缓存。Cargo 候选锁 417 个校验值和官方长度均已复核，155 个目标原包通过。`static_vcruntime 3.0.0` 的大小写冲突触发 Windows 归档路径门禁，原包隔离，完整目标与 vendor Blocked。B3 仍待审批。 [B3](../../reports/I1/DEP-I1-001-B3.md)
-- B2 的 19 wheel 旧锁受四个包的安全公告影响，等待批准更新 FastAPI、Starlette、AnyIO、idna 及 Mako。SQLite 合成库恢复 999 条。FastAPI、Alembic、`pip check`、正式 T01/T02 Not Run。 [B2](../../reports/I1/DEP-I1-001-B2.md)
-- B4 有 EDB ZIP 白名单 1,178 文件 / 85,048,956 B，签名、LGPL 采用及隔离部署待批。维持 PostgreSQL 主库候选，SQLite 为轻量候选。 [B4](../../reports/I1/DEP-I1-001-B4.md)
+- B1 Rust/Cargo 1.95/MSVC14.16 最小通过。B3 Windows 实际目标 233 项，S01 保持官方原包和锁。`plist 1.3.1` 固定版权正文、两项停止维护处置及 51 个构建/宏入口的执行批准仍待闭环。 [B3 构建审批准备](../../reports/I1/DEP-I1-001-B3-TAURI.md)
+- B2 五项修补后 19 个 wheel 实际锁、安装、`pip check`、原生加载、9 次 HTTP 与 SQLite/Alembic/恢复通过。Core 自有进程启停、凭据轮换与 11 个请求通过。 [B2](../../reports/I1/DEP-I1-001-B2.md)
+- B3-NPM 27 包禁脚本离线安装、TypeScript、Vite 和五页浏览器验证通过。前端明确 Core 未连接。 [B3](../../reports/I1/DEP-I1-001-B3.md)
+- B4 的 44 项 Authenticode 与嵌入双证链通过，项目私有 Psycopg pure 与 PostgreSQL 三档对照通过，两端客户端异常退出回滚与恢复匹配。保留原数据库设计。 [ADR](../../reports/I1/DB-ADR.md)
+- 下一步先关闭 B3 的精确许可及执行审批，之后验证现有 MSVC/WebView2 的真实 EXE，并集成 Core 生命周期、存储和配置。正式产品 T01/T02 Not Run。

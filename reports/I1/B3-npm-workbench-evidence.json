@@ -1,0 +1,331 @@
+{
+  "preflight": {
+    "manifest_sha256": "a95344d9be3ea3c5661ef61266403a1c7090728c0fcc0396c2e63e266c46f290",
+    "lock_sha256": "933461855fb6e1efa75dfcec564f2ad6fbaafc56c7931da665971cca0536182f",
+    "target_archives_verified": 27
+  },
+  "commands": {
+    "npm-ci": {
+      "argv": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+        "ci",
+        "--offline",
+        "--ignore-scripts",
+        "--cache",
+        "D:\\PRTS-Copilot\\.cache\\i1\\DEP-I1-001\\b3-npm-offline-cache-retry"
+      ],
+      "cwd": "D:\\PRTS-Copilot\\apps\\desktop",
+      "available_min_bytes": 5974892544,
+      "exit": 0,
+      "peak_job_commit_bytes": 213446656,
+      "elapsed_ms": 2723.8
+    },
+    "tsc": {
+      "argv": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "D:\\PRTS-Copilot\\apps\\desktop\\node_modules\\typescript\\bin\\tsc",
+        "--noEmit"
+      ],
+      "cwd": "D:\\PRTS-Copilot\\apps\\desktop",
+      "available_min_bytes": 5930168320,
+      "exit": 0,
+      "peak_job_commit_bytes": 241827840,
+      "elapsed_ms": 584.44
+    },
+    "vite-build": {
+      "argv": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "D:\\PRTS-Copilot\\apps\\desktop\\node_modules\\vite\\bin\\vite.js",
+        "build"
+      ],
+      "cwd": "D:\\PRTS-Copilot\\apps\\desktop",
+      "available_min_bytes": 5941108736,
+      "exit": 0,
+      "peak_job_commit_bytes": 268546048,
+      "elapsed_ms": 581.87
+    },
+    "tsc-workbench": {
+      "argv": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "D:\\PRTS-Copilot\\apps\\desktop\\node_modules\\typescript\\bin\\tsc",
+        "--noEmit"
+      ],
+      "cwd": "D:\\PRTS-Copilot\\apps\\desktop",
+      "available_min_bytes": 6061051904,
+      "exit": 2,
+      "peak_job_commit_bytes": 252162048,
+      "elapsed_ms": 599.48
+    },
+    "tsc-workbench-retest": {
+      "argv": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "D:\\PRTS-Copilot\\apps\\desktop\\node_modules\\typescript\\bin\\tsc",
+        "--noEmit"
+      ],
+      "cwd": "D:\\PRTS-Copilot\\apps\\desktop",
+      "available_min_bytes": 5969932288,
+      "exit": 0,
+      "peak_job_commit_bytes": 253001728,
+      "elapsed_ms": 584.27
+    },
+    "vite-workbench-retest": {
+      "argv": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "D:\\PRTS-Copilot\\apps\\desktop\\node_modules\\vite\\bin\\vite.js",
+        "build"
+      ],
+      "cwd": "D:\\PRTS-Copilot\\apps\\desktop",
+      "available_min_bytes": 6085107712,
+      "exit": 0,
+      "peak_job_commit_bytes": 269209600,
+      "elapsed_ms": 342.04
+    },
+    "tsc-preview-build": {
+      "argv": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "D:\\PRTS-Copilot\\apps\\desktop\\node_modules\\typescript\\bin\\tsc",
+        "--noEmit"
+      ],
+      "cwd": "D:\\PRTS-Copilot\\apps\\desktop",
+      "available_min_bytes": 6037577728,
+      "exit": 0,
+      "peak_job_commit_bytes": 253054976,
+      "elapsed_ms": 559.8
+    },
+    "vite-preview-build": {
+      "argv": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "D:\\PRTS-Copilot\\apps\\desktop\\node_modules\\vite\\bin\\vite.js",
+        "build"
+      ],
+      "cwd": "D:\\PRTS-Copilot\\apps\\desktop",
+      "available_min_bytes": 6088028160,
+      "exit": 0,
+      "peak_job_commit_bytes": 271339520,
+      "elapsed_ms": 332.35
+    },
+    "preview-home": {
+      "argv": [
+        "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+        "--headless",
+        "--disable-gpu",
+        "--disable-background-networking",
+        "--disable-default-apps",
+        "--disable-component-update",
+        "--disable-extensions",
+        "--disable-sync",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--disable-background-mode",
+        "--proxy-server=http://127.0.0.1:1",
+        "--user-data-dir=D:\\PRTS-Copilot\\.cache\\i1\\b3-frontend\\preview\\browser-profile",
+        "--window-size=1280,850",
+        "--virtual-time-budget=1000",
+        "--dump-dom",
+        "http://127.0.0.1:50067/#home"
+      ],
+      "cwd": "D:\\PRTS-Copilot\\.cache\\i1\\b3-frontend\\preview",
+      "available_min_bytes": 6027206656,
+      "exit": 0,
+      "peak_job_commit_bytes": 228466688,
+      "elapsed_ms": 805.6
+    },
+    "preview-retest-home": {
+      "argv": [
+        "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+        "--headless",
+        "--disable-gpu",
+        "--disable-background-networking",
+        "--disable-default-apps",
+        "--disable-component-update",
+        "--disable-extensions",
+        "--disable-sync",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--disable-background-mode",
+        "--proxy-server=http://127.0.0.1:1",
+        "--user-data-dir=D:\\PRTS-Copilot\\.cache\\i1\\b3-frontend\\preview-retest\\browser-profile",
+        "--window-size=1280,850",
+        "--virtual-time-budget=5000",
+        "--enable-logging=stderr",
+        "--log-level=1",
+        "--dump-dom",
+        "http://127.0.0.1:50063/#home"
+      ],
+      "cwd": "D:\\PRTS-Copilot\\.cache\\i1\\b3-frontend\\preview-retest",
+      "available_min_bytes": 5637632000,
+      "exit": 0,
+      "peak_job_commit_bytes": 231075840,
+      "elapsed_ms": 740.7
+    },
+    "preview-mime-home": {
+      "argv": [
+        "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+        "--headless",
+        "--disable-gpu",
+        "--disable-background-networking",
+        "--disable-default-apps",
+        "--disable-component-update",
+        "--disable-extensions",
+        "--disable-sync",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--disable-background-mode",
+        "--proxy-server=http://127.0.0.1:1",
+        "--user-data-dir=D:\\PRTS-Copilot\\.cache\\i1\\b3-frontend\\preview-mime\\browser-profile",
+        "--window-size=1280,850",
+        "--virtual-time-budget=5000",
+        "--enable-logging=stderr",
+        "--log-level=1",
+        "--dump-dom",
+        "http://127.0.0.1:62591/#home"
+      ],
+      "cwd": "D:\\PRTS-Copilot\\.cache\\i1\\b3-frontend\\preview-mime",
+      "available_min_bytes": 5675728896,
+      "exit": 0,
+      "peak_job_commit_bytes": 240013312,
+      "elapsed_ms": 762.2
+    },
+    "preview-mime-runtime": {
+      "argv": [
+        "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+        "--headless",
+        "--disable-gpu",
+        "--disable-background-networking",
+        "--disable-default-apps",
+        "--disable-component-update",
+        "--disable-extensions",
+        "--disable-sync",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--disable-background-mode",
+        "--proxy-server=http://127.0.0.1:1",
+        "--user-data-dir=D:\\PRTS-Copilot\\.cache\\i1\\b3-frontend\\preview-mime\\browser-profile",
+        "--window-size=1280,850",
+        "--virtual-time-budget=5000",
+        "--enable-logging=stderr",
+        "--log-level=1",
+        "--dump-dom",
+        "http://127.0.0.1:62591/#runtime"
+      ],
+      "cwd": "D:\\PRTS-Copilot\\.cache\\i1\\b3-frontend\\preview-mime",
+      "available_min_bytes": 5727793152,
+      "exit": 0,
+      "peak_job_commit_bytes": 169144320,
+      "elapsed_ms": 689.97
+    },
+    "preview-mime-settings": {
+      "argv": [
+        "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+        "--headless",
+        "--disable-gpu",
+        "--disable-background-networking",
+        "--disable-default-apps",
+        "--disable-component-update",
+        "--disable-extensions",
+        "--disable-sync",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--disable-background-mode",
+        "--proxy-server=http://127.0.0.1:1",
+        "--user-data-dir=D:\\PRTS-Copilot\\.cache\\i1\\b3-frontend\\preview-mime\\browser-profile",
+        "--window-size=1280,850",
+        "--virtual-time-budget=5000",
+        "--enable-logging=stderr",
+        "--log-level=1",
+        "--dump-dom",
+        "http://127.0.0.1:62591/#settings"
+      ],
+      "cwd": "D:\\PRTS-Copilot\\.cache\\i1\\b3-frontend\\preview-mime",
+      "available_min_bytes": 5732888576,
+      "exit": 0,
+      "peak_job_commit_bytes": 171388928,
+      "elapsed_ms": 696.28
+    },
+    "preview-mime-logs": {
+      "argv": [
+        "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+        "--headless",
+        "--disable-gpu",
+        "--disable-background-networking",
+        "--disable-default-apps",
+        "--disable-component-update",
+        "--disable-extensions",
+        "--disable-sync",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--disable-background-mode",
+        "--proxy-server=http://127.0.0.1:1",
+        "--user-data-dir=D:\\PRTS-Copilot\\.cache\\i1\\b3-frontend\\preview-mime\\browser-profile",
+        "--window-size=1280,850",
+        "--virtual-time-budget=5000",
+        "--enable-logging=stderr",
+        "--log-level=1",
+        "--dump-dom",
+        "http://127.0.0.1:62591/#logs"
+      ],
+      "cwd": "D:\\PRTS-Copilot\\.cache\\i1\\b3-frontend\\preview-mime",
+      "available_min_bytes": 5716979712,
+      "exit": 0,
+      "peak_job_commit_bytes": 176087040,
+      "elapsed_ms": 727.19
+    },
+    "preview-mime-about": {
+      "argv": [
+        "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+        "--headless",
+        "--disable-gpu",
+        "--disable-background-networking",
+        "--disable-default-apps",
+        "--disable-component-update",
+        "--disable-extensions",
+        "--disable-sync",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--disable-background-mode",
+        "--proxy-server=http://127.0.0.1:1",
+        "--user-data-dir=D:\\PRTS-Copilot\\.cache\\i1\\b3-frontend\\preview-mime\\browser-profile",
+        "--window-size=1280,850",
+        "--virtual-time-budget=5000",
+        "--enable-logging=stderr",
+        "--log-level=1",
+        "--dump-dom",
+        "http://127.0.0.1:62591/#about"
+      ],
+      "cwd": "D:\\PRTS-Copilot\\.cache\\i1\\b3-frontend\\preview-mime",
+      "available_min_bytes": 5707538432,
+      "exit": 0,
+      "peak_job_commit_bytes": 172634112,
+      "elapsed_ms": 705.7
+    },
+    "preview-mime-screenshot": {
+      "argv": [
+        "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+        "--headless",
+        "--disable-gpu",
+        "--disable-background-networking",
+        "--disable-default-apps",
+        "--disable-component-update",
+        "--disable-extensions",
+        "--disable-sync",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--disable-background-mode",
+        "--proxy-server=http://127.0.0.1:1",
+        "--user-data-dir=D:\\PRTS-Copilot\\.cache\\i1\\b3-frontend\\preview-mime\\browser-profile",
+        "--window-size=1280,850",
+        "--virtual-time-budget=5000",
+        "--enable-logging=stderr",
+        "--log-level=1",
+        "--screenshot=D:\\PRTS-Copilot\\.cache\\i1\\b3-frontend\\preview-mime\\workbench.png",
+        "http://127.0.0.1:62591/"
+      ],
+      "cwd": "D:\\PRTS-Copilot\\.cache\\i1\\b3-frontend\\preview-mime",
+      "available_min_bytes": 5708034048,
+      "exit": 0,
+      "peak_job_commit_bytes": 183717888,
+      "elapsed_ms": 775.44
+    }
+  }
+}

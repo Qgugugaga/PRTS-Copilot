@@ -69,3 +69,5 @@ Flatbuffers官方补充：[v25.12.19/LICENSE](https://github.com/google/flatbuff
 - B2 19 wheel 均在原包中有实际许可或版权文件，审计汇总载明逐文本 SHA256。旧锁安全阻塞，I1 仅实际运行现有内置 SQLite。 [B2 许可与安全记录](reports/I1/B2-core-review.json)
 - B4 白名单保留 server 许可和命令行工具第三方许可，包含 PostgreSQL、ICU、OpenSSL 及静态记录依赖。Psycopg LGPL 本机采用和发行分别审批，EDB PE 签名链待验证。 [逐文件清单](reports/I1/B4-postgres-whitelist.json) · [B4 申请](reports/I1/DEP-I1-001-B4.md)
 - Cargo 目标部分原包逐项保留实际声明和许可文本摘要。`static_vcruntime 3.0.0` 声明 MIT OR Apache-2.0 OR Zlib，Windows 归档路径冲突使其隔离，采用待裁决。 [Cargo 目标证据](reports/I1/B3-cargo-target-partial.json)
+
+2026-11-29 专项更新：B2 修补后 wheel 及 B3-NPM 已在 D 盘隔离使用，实际包内许可文件及哈希见审计。`static_vcruntime` 专项限定两个同内容 README，原包包含的 MIT、Apache-2.0、Zlib 正文和全部其他指纹保留。`alloc-stdlib` 补上固定的 BSD 3-Clause 正文，`selectors` 文件头及官方 MPL 2.0 URL 已归档，`plist 1.3.1` 固定版权正文仍待查。B4 依批准实际部署 EDB 白名单、保留 PostgreSQL 和原生库第三方声明，Psycopg LGPL 许可限隔离非分发实验。未来发布许可义务仍需 I7 审查。 [B2 wheel](reports/I1/B2-fix-wheel-evidence.json) · [Cargo](reports/I1/B3-final-cargo-dossier-v2.json) · [B4](reports/I1/DEP-I1-001-B4.md)

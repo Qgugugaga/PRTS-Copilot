@@ -1,0 +1,162 @@
+{
+  "commands": {
+    "venv": {
+      "argv": [
+        "D:\\Program Files\\Python3.14.0\\python.exe",
+        "-I",
+        "-B",
+        "-m",
+        "venv",
+        "D:\\PRTS-Copilot\\.venv-i1-core"
+      ],
+      "cwd": "D:\\PRTS-Copilot",
+      "available_min_bytes": 5923078144,
+      "exit": 0,
+      "peak_job_commit_bytes": 102133760,
+      "elapsed_ms": 11804.63
+    },
+    "pip-install": {
+      "argv": [
+        "D:\\PRTS-Copilot\\.venv-i1-core\\Scripts\\python.exe",
+        "-I",
+        "-B",
+        "-m",
+        "pip",
+        "--isolated",
+        "install",
+        "--disable-pip-version-check",
+        "--no-index",
+        "--find-links",
+        "D:\\PRTS-Copilot\\.cache\\i1\\DEP-I1-001\\originals",
+        "--require-hashes",
+        "--only-binary=:all:",
+        "--require-virtualenv",
+        "--no-cache-dir",
+        "--no-compile",
+        "-r",
+        "D:\\PRTS-Copilot\\reports\\I1\\B2-execution-lock.txt"
+      ],
+      "cwd": "D:\\PRTS-Copilot",
+      "available_min_bytes": 6097858560,
+      "exit": 0,
+      "peak_job_commit_bytes": 50606080,
+      "elapsed_ms": 5928.09
+    },
+    "pip-check": {
+      "argv": [
+        "D:\\PRTS-Copilot\\.venv-i1-core\\Scripts\\python.exe",
+        "-I",
+        "-B",
+        "-m",
+        "pip",
+        "--isolated",
+        "check"
+      ],
+      "cwd": "D:\\PRTS-Copilot",
+      "available_min_bytes": 6112612352,
+      "exit": 0,
+      "peak_job_commit_bytes": 35160064,
+      "elapsed_ms": 538.63
+    },
+    "core-compat": {
+      "argv": [
+        "D:\\PRTS-Copilot\\.venv-i1-core\\Scripts\\python.exe",
+        "-I",
+        "-B",
+        "D:\\PRTS-Copilot\\scripts\\i1_core_compat.py",
+        "D:\\PRTS-Copilot\\.cache\\i1\\b2-install\\compat-data",
+        "D:\\PRTS-Copilot\\reports\\I1\\B2-execution-lock.txt"
+      ],
+      "cwd": "D:\\PRTS-Copilot",
+      "available_min_bytes": 6065049600,
+      "exit": 1,
+      "peak_job_commit_bytes": 65449984,
+      "elapsed_ms": 3871.02
+    },
+    "core-compat-retest": {
+      "argv": [
+        "D:\\PRTS-Copilot\\.venv-i1-core\\Scripts\\python.exe",
+        "-I",
+        "-B",
+        "D:\\PRTS-Copilot\\scripts\\i1_core_compat.py",
+        "D:\\PRTS-Copilot\\.cache\\i1\\b2-install\\compat-data-v2",
+        "D:\\PRTS-Copilot\\reports\\I1\\B2-execution-lock.txt"
+      ],
+      "cwd": "D:\\PRTS-Copilot",
+      "available_min_bytes": 5969903616,
+      "exit": 0,
+      "peak_job_commit_bytes": 74579968,
+      "elapsed_ms": 4237.11
+    }
+  },
+  "compat": {
+    "versions": {
+      "alembic": "1.18.4",
+      "annotated-doc": "0.0.4",
+      "annotated-types": "0.7.0",
+      "anyio": "4.14.2",
+      "click": "8.3.1",
+      "colorama": "0.4.6",
+      "fastapi": "0.140.0",
+      "greenlet": "3.3.1",
+      "h11": "0.16.0",
+      "idna": "3.15",
+      "mako": "1.3.12",
+      "markupsafe": "3.0.3",
+      "pydantic": "2.12.5",
+      "pydantic-core": "2.41.5",
+      "sqlalchemy": "2.0.47",
+      "starlette": "1.3.1",
+      "typing-extensions": "4.15.0",
+      "typing-inspection": "0.4.2",
+      "uvicorn": "0.41.0"
+    },
+    "native": [
+      "D:\\PRTS-Copilot\\.venv-i1-core\\Lib\\site-packages\\greenlet\\_greenlet.cp314-win_amd64.pyd",
+      "D:\\PRTS-Copilot\\.venv-i1-core\\Lib\\site-packages\\markupsafe\\_speedups.cp314-win_amd64.pyd",
+      "D:\\PRTS-Copilot\\.venv-i1-core\\Lib\\site-packages\\pydantic_core\\_pydantic_core.cp314-win_amd64.pyd"
+    ],
+    "storage": {
+      "sqlite": "3.50.4",
+      "files": {
+        "live.sqlite3": 8192,
+        "backup.sqlite3": 8192,
+        "restored.sqlite3": 8192
+      },
+      "transaction_rollback": true,
+      "alembic_add_column": true,
+      "restored_row": [
+        1,
+        42,
+        "migrated"
+      ]
+    },
+    "loopback": {
+      "listen": "127.0.0.1",
+      "port": 58339,
+      "port_released": true,
+      "checks": 9,
+      "lifespan": [
+        "startup",
+        "shutdown"
+      ]
+    }
+  },
+  "process": {
+    "sessions": [
+      {
+        "port": 50070,
+        "shutdown_exit": 0,
+        "port_released": true,
+        "rotation_checked": false
+      },
+      {
+        "port": 64707,
+        "shutdown_exit": 0,
+        "port_released": true,
+        "rotation_checked": true
+      }
+    ],
+    "checks": 11
+  }
+}

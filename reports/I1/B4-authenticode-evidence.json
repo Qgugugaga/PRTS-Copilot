@@ -1,0 +1,2663 @@
+{
+  "input": {
+    "zip_sha256": "520c8c6f19abb3b31fa83ec5e486e2f769eedd7593d94e60a7cda8a5bfb4df91",
+    "whitelist_verified": 1178,
+    "licenses": [
+      {
+        "path": "server_license.txt",
+        "bytes": 1388,
+        "sha256": "a9e738e2ed17a6aaf889f6bade7b636a034c0a939c55d45a27def3b9baaee7be"
+      },
+      {
+        "path": "commandlinetools_3rd_party_licenses.txt",
+        "bytes": 49561,
+        "sha256": "628362a4ac3f236363320df04436169b6f62eb8a2c9d45798b71b70a8c7fd9c4"
+      }
+    ],
+    "pe_files": [
+      {
+        "path": "bin/icudt67.dll",
+        "bytes": 28409464,
+        "sha256": "a9274498140806663af6b743116abada11a65efea027c5043d9294fab5e7aedd"
+      },
+      {
+        "path": "bin/icuin67.dll",
+        "bytes": 2684536,
+        "sha256": "9bd22f87de02314490a28c74e63e47767786e4b22fd5e7fd7e658e98ee0121db"
+      },
+      {
+        "path": "bin/icuuc67.dll",
+        "bytes": 1917048,
+        "sha256": "9892c9c372c44b9f994865e292b04047ccc221c1e49fa4ff922012e836218c4e"
+      },
+      {
+        "path": "bin/initdb.exe",
+        "bytes": 255608,
+        "sha256": "6c5369824822421979d23ed492fb65ea6d1ae4f2e2cc3f49c39498116a91c885"
+      },
+      {
+        "path": "bin/libcrypto-3-x64.dll",
+        "bytes": 5496952,
+        "sha256": "9ff20a5f954b2ec05993e19b1d3cb5acb273b9fdb52db8eb0db18713073517be"
+      },
+      {
+        "path": "bin/libiconv-2.dll",
+        "bytes": 1430176,
+        "sha256": "367cd288a643757e52a705bb88e520247eab16d88dddf11ea7f343b2185335ad"
+      },
+      {
+        "path": "bin/libintl-9.dll",
+        "bytes": 457336,
+        "sha256": "35d04d45e86d4d5ab96cb605b9f49b0561142f754ba7ac11ad47a78d7894afa1"
+      },
+      {
+        "path": "bin/liblz4.dll",
+        "bytes": 150648,
+        "sha256": "a48fd0c0649e6426de2760c7ff7916351b684cdbafd4596f4fd3330b794714c7"
+      },
+      {
+        "path": "bin/libpq.dll",
+        "bytes": 361592,
+        "sha256": "8ae4ed4d87be6edb8c7945519fd44a7ad88ecc84610d030ec85aa73f8df91bd4"
+      },
+      {
+        "path": "bin/libssl-3-x64.dll",
+        "bytes": 1303160,
+        "sha256": "eae311aa8634c1fb474ab78e744bee5d8431a275b5c268b17dd480bda1596e4a"
+      },
+      {
+        "path": "bin/libxml2.dll",
+        "bytes": 1224312,
+        "sha256": "ebd1fb60bc38960ee725906040328733499fa92c3c00056dba786b0ff176bf8f"
+      },
+      {
+        "path": "bin/libzstd.dll",
+        "bytes": 737400,
+        "sha256": "2bf8103ea9e154845388b9d924be16bd96ccc06485760c4edaf5f3449147857b"
+      },
+      {
+        "path": "bin/pg_ctl.exe",
+        "bytes": 142456,
+        "sha256": "4aedf7241b0708aa2d05c3c4d7d55ab18d9e9812a9d35ee20cadee2eb768ce2f"
+      },
+      {
+        "path": "bin/pg_dump.exe",
+        "bytes": 626808,
+        "sha256": "04e5647b2e6cc8443a8f69ef9f5e2123fc92b9e1ad15f82c4288431a13645ebe"
+      },
+      {
+        "path": "bin/pg_isready.exe",
+        "bytes": 103032,
+        "sha256": "0bf82ad25c1cab210509c5c629d1969212bd6a605d167c35a8e290689532151e"
+      },
+      {
+        "path": "bin/pg_restore.exe",
+        "bytes": 383608,
+        "sha256": "3c08851988fc254d00682044728a4607360f4783f5d99b778677196055327a7c"
+      },
+      {
+        "path": "bin/postgres.exe",
+        "bytes": 9996920,
+        "sha256": "009400781dbc21e147edaaffc0798d1815aa7dcc5ed58e3992bd7e5dc0893a1e"
+      },
+      {
+        "path": "bin/zlib1.dll",
+        "bytes": 103544,
+        "sha256": "b390482014e088cee412b7f2b6763d309ce6c69e2b21dce7ff29c45924fc98a9"
+      },
+      {
+        "path": "lib/cyrillic_and_mic.dll",
+        "bytes": 30840,
+        "sha256": "26bf33c76a8e2f8180a44bc187f992d2c09e4a6e7bc5395b4dd7f6774b225b7d"
+      },
+      {
+        "path": "lib/dict_snowball.dll",
+        "bytes": 659064,
+        "sha256": "5e2388375f2b6c0a4d86101dbf0898abd3368d690e888f70df87200a2869581b"
+      },
+      {
+        "path": "lib/euc2004_sjis2004.dll",
+        "bytes": 27256,
+        "sha256": "497a8be1c9942dfedab3d75da1af113f68ad9b4cc5319ca0f0f9a5825cf11db3"
+      },
+      {
+        "path": "lib/euc_cn_and_mic.dll",
+        "bytes": 26232,
+        "sha256": "d514caffe1ce83d426a7ca13993375a7b29dc90d6426055dae3f5bed58b7de62"
+      },
+      {
+        "path": "lib/euc_jp_and_sjis.dll",
+        "bytes": 33400,
+        "sha256": "db7f12496f79d6f0ce35b988cc0b6114fe32e3624d317c034404783373fcac55"
+      },
+      {
+        "path": "lib/euc_kr_and_mic.dll",
+        "bytes": 26232,
+        "sha256": "829fdbbd12147704f706f48242333aa4837a7cc25eb2aeb8fea595e1cc41a2da"
+      },
+      {
+        "path": "lib/euc_tw_and_big5.dll",
+        "bytes": 32888,
+        "sha256": "5b716d46022e28eb2684080604339ecaa12c6f7773f4caf54337a7fcd65c6c63"
+      },
+      {
+        "path": "lib/latin2_and_win1250.dll",
+        "bytes": 26744,
+        "sha256": "2ab616b7e5c62aff7dd6946e84330046802b8e5fc1c7af0646a41dd0050c2fd2"
+      },
+      {
+        "path": "lib/latin_and_mic.dll",
+        "bytes": 26232,
+        "sha256": "03599335a00542fa1453f5f24f95365468314f59f142d8d7a30fdafb89ce9af4"
+      },
+      {
+        "path": "lib/plpgsql.dll",
+        "bytes": 206456,
+        "sha256": "753d62537123b11b54628ac16643dca48954479373147db4016a463509eee269"
+      },
+      {
+        "path": "lib/utf8_and_big5.dll",
+        "bytes": 139384,
+        "sha256": "861d6771b7160db443f79b85f59265627bf597bf510af2877d1bf57b1b220980"
+      },
+      {
+        "path": "lib/utf8_and_cyrillic.dll",
+        "bytes": 30840,
+        "sha256": "1f423ee9431487f082841338cc931eac50f319c0637d52a7aa81d5d20e87d6c6"
+      },
+      {
+        "path": "lib/utf8_and_euc2004.dll",
+        "bytes": 229496,
+        "sha256": "e0c46bc64efea0e3f89369c35c8dfc0aa1e795249b017f65b89422eada3091a0"
+      },
+      {
+        "path": "lib/utf8_and_euc_cn.dll",
+        "bytes": 99960,
+        "sha256": "fcae233ed26f16ee5e707e3acf2480dd2ef2fbdcc6407880dd1556c1149150e6"
+      },
+      {
+        "path": "lib/utf8_and_euc_jp.dll",
+        "bytes": 175736,
+        "sha256": "aa596377b6da8520f1a1b7a17e8c4579bd5b775c0b7aafdd242bfa77449b6ddd"
+      },
+      {
+        "path": "lib/utf8_and_euc_kr.dll",
+        "bytes": 127608,
+        "sha256": "7bbb8b382e60f08a8f8977f852f769fcdc545f6827ad4430987e01ced8a15899"
+      },
+      {
+        "path": "lib/utf8_and_euc_tw.dll",
+        "bytes": 224376,
+        "sha256": "41e917053728b09d04259ebf0b5ed9dfeccf98d49d63472ede8655c2e1a1a818"
+      },
+      {
+        "path": "lib/utf8_and_gb18030.dll",
+        "bytes": 285816,
+        "sha256": "dcaed09ff521cbb25183f817b2a2bc19e59297642b4030a8160ee3de9af8432d"
+      },
+      {
+        "path": "lib/utf8_and_gbk.dll",
+        "bytes": 171128,
+        "sha256": "32380234a2902d19a20d670da2d464e333297c8c5ff7d601ca41665110785095"
+      },
+      {
+        "path": "lib/utf8_and_iso8859.dll",
+        "bytes": 47224,
+        "sha256": "d75e28a277d9148c95463a7c5b7b2bbb620bf790bbee27d24f0dfdd93479ffae"
+      },
+      {
+        "path": "lib/utf8_and_iso8859_1.dll",
+        "bytes": 25720,
+        "sha256": "d1fa6e25c995dc5bcc25c32fe02c5a936dd008f274cf71ae886525e257c1a417"
+      },
+      {
+        "path": "lib/utf8_and_johab.dll",
+        "bytes": 186488,
+        "sha256": "af21fdc218bf057fdb66134f85a08389efd2451d9fc161c627559c41c40ae56e"
+      },
+      {
+        "path": "lib/utf8_and_sjis.dll",
+        "bytes": 106104,
+        "sha256": "76f4c05ee7caed4ddde3ad8a453bc8ce0daddbc6d2c218f5836b7030a28cdf7f"
+      },
+      {
+        "path": "lib/utf8_and_sjis2004.dll",
+        "bytes": 151160,
+        "sha256": "28594cb7d685b152d744aa431d07ecd3932eb4eafce712fbc4ed9ffb178e61ef"
+      },
+      {
+        "path": "lib/utf8_and_uhc.dll",
+        "bytes": 192120,
+        "sha256": "562b8fc1c5b4af37f07e97fe21f04206d24c796c16052155d32c528bfaa32413"
+      },
+      {
+        "path": "lib/utf8_and_win.dll",
+        "bytes": 50296,
+        "sha256": "dcf993a1d78f8aed46daa0be63378daf0562bd6aaf790a67b90af6b36f83349c"
+      }
+    ]
+  },
+  "initial_chain_partial": 44,
+  "embedded_results": [
+    {
+      "path": "bin/icudt67.dll",
+      "sha256": "a9274498140806663af6b743116abada11a65efea027c5043d9294fab5e7aedd",
+      "status": "Valid",
+      "signed": true,
+      "message": "Signature verified.",
+      "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+      "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70",
+      "timestampSubject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+      "timestampThumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439",
+      "timestampCertificateNotBefore": "2026-08-05T08:00:00+08:00",
+      "timestampCertificateNotAfter": "2037-11-05T07:59:59+08:00",
+      "signerChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+            "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "7B0F360B775F76C94A12CA48445AA2D2A875701C"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "DDFB16CD4931C973A2037D3FC83A4D7D775D05E4"
+          }
+        ],
+        "statuses": []
+      },
+      "timestampChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "07894D00FC194A17DB273AEB5CF8FACEF14423A4"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "A99D5B79E9F1CDA59CDAB6373169D5353F5874C6"
+          },
+          {
+            "subject": "CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43"
+          }
+        ],
+        "statuses": []
+      },
+      "independentRevocationCheck": "Not Run",
+      "exactSigningTime": "2026-11-19T08:49:11.0000000+00:00"
+    },
+    {
+      "path": "bin/icuin67.dll",
+      "sha256": "9bd22f87de02314490a28c74e63e47767786e4b22fd5e7fd7e658e98ee0121db",
+      "status": "Valid",
+      "signed": true,
+      "message": "Signature verified.",
+      "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+      "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70",
+      "timestampSubject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+      "timestampThumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439",
+      "timestampCertificateNotBefore": "2026-08-05T08:00:00+08:00",
+      "timestampCertificateNotAfter": "2037-11-05T07:59:59+08:00",
+      "signerChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+            "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "7B0F360B775F76C94A12CA48445AA2D2A875701C"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "DDFB16CD4931C973A2037D3FC83A4D7D775D05E4"
+          }
+        ],
+        "statuses": []
+      },
+      "timestampChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "07894D00FC194A17DB273AEB5CF8FACEF14423A4"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "A99D5B79E9F1CDA59CDAB6373169D5353F5874C6"
+          },
+          {
+            "subject": "CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43"
+          }
+        ],
+        "statuses": []
+      },
+      "independentRevocationCheck": "Not Run",
+      "exactSigningTime": "2026-11-19T08:49:12.0000000+00:00"
+    },
+    {
+      "path": "bin/icuuc67.dll",
+      "sha256": "9892c9c372c44b9f994865e292b04047ccc221c1e49fa4ff922012e836218c4e",
+      "status": "Valid",
+      "signed": true,
+      "message": "Signature verified.",
+      "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+      "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70",
+      "timestampSubject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+      "timestampThumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439",
+      "timestampCertificateNotBefore": "2026-08-05T08:00:00+08:00",
+      "timestampCertificateNotAfter": "2037-11-05T07:59:59+08:00",
+      "signerChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+            "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "7B0F360B775F76C94A12CA48445AA2D2A875701C"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "DDFB16CD4931C973A2037D3FC83A4D7D775D05E4"
+          }
+        ],
+        "statuses": []
+      },
+      "timestampChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "07894D00FC194A17DB273AEB5CF8FACEF14423A4"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "A99D5B79E9F1CDA59CDAB6373169D5353F5874C6"
+          },
+          {
+            "subject": "CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43"
+          }
+        ],
+        "statuses": []
+      },
+      "independentRevocationCheck": "Not Run",
+      "exactSigningTime": "2026-11-19T08:49:12.0000000+00:00"
+    },
+    {
+      "path": "bin/initdb.exe",
+      "sha256": "6c5369824822421979d23ed492fb65ea6d1ae4f2e2cc3f49c39498116a91c885",
+      "status": "Valid",
+      "signed": true,
+      "message": "Signature verified.",
+      "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+      "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70",
+      "timestampSubject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+      "timestampThumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439",
+      "timestampCertificateNotBefore": "2026-08-05T08:00:00+08:00",
+      "timestampCertificateNotAfter": "2037-11-05T07:59:59+08:00",
+      "signerChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+            "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "7B0F360B775F76C94A12CA48445AA2D2A875701C"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "DDFB16CD4931C973A2037D3FC83A4D7D775D05E4"
+          }
+        ],
+        "statuses": []
+      },
+      "timestampChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "07894D00FC194A17DB273AEB5CF8FACEF14423A4"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "A99D5B79E9F1CDA59CDAB6373169D5353F5874C6"
+          },
+          {
+            "subject": "CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43"
+          }
+        ],
+        "statuses": []
+      },
+      "independentRevocationCheck": "Not Run",
+      "exactSigningTime": "2026-11-19T08:49:13.0000000+00:00"
+    },
+    {
+      "path": "bin/libcrypto-3-x64.dll",
+      "sha256": "9ff20a5f954b2ec05993e19b1d3cb5acb273b9fdb52db8eb0db18713073517be",
+      "status": "Valid",
+      "signed": true,
+      "message": "Signature verified.",
+      "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+      "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70",
+      "timestampSubject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+      "timestampThumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439",
+      "timestampCertificateNotBefore": "2026-08-05T08:00:00+08:00",
+      "timestampCertificateNotAfter": "2037-11-05T07:59:59+08:00",
+      "signerChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+            "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "7B0F360B775F76C94A12CA48445AA2D2A875701C"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "DDFB16CD4931C973A2037D3FC83A4D7D775D05E4"
+          }
+        ],
+        "statuses": []
+      },
+      "timestampChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "07894D00FC194A17DB273AEB5CF8FACEF14423A4"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "A99D5B79E9F1CDA59CDAB6373169D5353F5874C6"
+          },
+          {
+            "subject": "CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43"
+          }
+        ],
+        "statuses": []
+      },
+      "independentRevocationCheck": "Not Run",
+      "exactSigningTime": "2026-11-19T08:49:13.0000000+00:00"
+    },
+    {
+      "path": "bin/libiconv-2.dll",
+      "sha256": "367cd288a643757e52a705bb88e520247eab16d88dddf11ea7f343b2185335ad",
+      "status": "Valid",
+      "signed": true,
+      "message": "Signature verified.",
+      "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+      "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70",
+      "timestampSubject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+      "timestampThumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439",
+      "timestampCertificateNotBefore": "2026-08-05T08:00:00+08:00",
+      "timestampCertificateNotAfter": "2037-11-05T07:59:59+08:00",
+      "signerChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+            "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "7B0F360B775F76C94A12CA48445AA2D2A875701C"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "DDFB16CD4931C973A2037D3FC83A4D7D775D05E4"
+          }
+        ],
+        "statuses": []
+      },
+      "timestampChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "07894D00FC194A17DB273AEB5CF8FACEF14423A4"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "A99D5B79E9F1CDA59CDAB6373169D5353F5874C6"
+          },
+          {
+            "subject": "CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43"
+          }
+        ],
+        "statuses": []
+      },
+      "independentRevocationCheck": "Not Run",
+      "exactSigningTime": "2026-11-19T08:49:14.0000000+00:00"
+    },
+    {
+      "path": "bin/libintl-9.dll",
+      "sha256": "35d04d45e86d4d5ab96cb605b9f49b0561142f754ba7ac11ad47a78d7894afa1",
+      "status": "Valid",
+      "signed": true,
+      "message": "Signature verified.",
+      "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+      "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70",
+      "timestampSubject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+      "timestampThumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439",
+      "timestampCertificateNotBefore": "2026-08-05T08:00:00+08:00",
+      "timestampCertificateNotAfter": "2037-11-05T07:59:59+08:00",
+      "signerChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+            "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "7B0F360B775F76C94A12CA48445AA2D2A875701C"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "DDFB16CD4931C973A2037D3FC83A4D7D775D05E4"
+          }
+        ],
+        "statuses": []
+      },
+      "timestampChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "07894D00FC194A17DB273AEB5CF8FACEF14423A4"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "A99D5B79E9F1CDA59CDAB6373169D5353F5874C6"
+          },
+          {
+            "subject": "CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43"
+          }
+        ],
+        "statuses": []
+      },
+      "independentRevocationCheck": "Not Run",
+      "exactSigningTime": "2026-11-19T08:49:14.0000000+00:00"
+    },
+    {
+      "path": "bin/liblz4.dll",
+      "sha256": "a48fd0c0649e6426de2760c7ff7916351b684cdbafd4596f4fd3330b794714c7",
+      "status": "Valid",
+      "signed": true,
+      "message": "Signature verified.",
+      "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+      "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70",
+      "timestampSubject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+      "timestampThumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439",
+      "timestampCertificateNotBefore": "2026-08-05T08:00:00+08:00",
+      "timestampCertificateNotAfter": "2037-11-05T07:59:59+08:00",
+      "signerChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+            "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "7B0F360B775F76C94A12CA48445AA2D2A875701C"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "DDFB16CD4931C973A2037D3FC83A4D7D775D05E4"
+          }
+        ],
+        "statuses": []
+      },
+      "timestampChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "07894D00FC194A17DB273AEB5CF8FACEF14423A4"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "A99D5B79E9F1CDA59CDAB6373169D5353F5874C6"
+          },
+          {
+            "subject": "CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43"
+          }
+        ],
+        "statuses": []
+      },
+      "independentRevocationCheck": "Not Run",
+      "exactSigningTime": "2026-11-19T08:49:14.0000000+00:00"
+    },
+    {
+      "path": "bin/libpq.dll",
+      "sha256": "8ae4ed4d87be6edb8c7945519fd44a7ad88ecc84610d030ec85aa73f8df91bd4",
+      "status": "Valid",
+      "signed": true,
+      "message": "Signature verified.",
+      "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+      "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70",
+      "timestampSubject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+      "timestampThumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439",
+      "timestampCertificateNotBefore": "2026-08-05T08:00:00+08:00",
+      "timestampCertificateNotAfter": "2037-11-05T07:59:59+08:00",
+      "signerChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+            "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "7B0F360B775F76C94A12CA48445AA2D2A875701C"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "DDFB16CD4931C973A2037D3FC83A4D7D775D05E4"
+          }
+        ],
+        "statuses": []
+      },
+      "timestampChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "07894D00FC194A17DB273AEB5CF8FACEF14423A4"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "A99D5B79E9F1CDA59CDAB6373169D5353F5874C6"
+          },
+          {
+            "subject": "CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43"
+          }
+        ],
+        "statuses": []
+      },
+      "independentRevocationCheck": "Not Run",
+      "exactSigningTime": "2026-11-19T08:49:15.0000000+00:00"
+    },
+    {
+      "path": "bin/libssl-3-x64.dll",
+      "sha256": "eae311aa8634c1fb474ab78e744bee5d8431a275b5c268b17dd480bda1596e4a",
+      "status": "Valid",
+      "signed": true,
+      "message": "Signature verified.",
+      "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+      "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70",
+      "timestampSubject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+      "timestampThumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439",
+      "timestampCertificateNotBefore": "2026-08-05T08:00:00+08:00",
+      "timestampCertificateNotAfter": "2037-11-05T07:59:59+08:00",
+      "signerChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+            "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "7B0F360B775F76C94A12CA48445AA2D2A875701C"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "DDFB16CD4931C973A2037D3FC83A4D7D775D05E4"
+          }
+        ],
+        "statuses": []
+      },
+      "timestampChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "07894D00FC194A17DB273AEB5CF8FACEF14423A4"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "A99D5B79E9F1CDA59CDAB6373169D5353F5874C6"
+          },
+          {
+            "subject": "CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43"
+          }
+        ],
+        "statuses": []
+      },
+      "independentRevocationCheck": "Not Run",
+      "exactSigningTime": "2026-11-19T08:49:15.0000000+00:00"
+    },
+    {
+      "path": "bin/libxml2.dll",
+      "sha256": "ebd1fb60bc38960ee725906040328733499fa92c3c00056dba786b0ff176bf8f",
+      "status": "Valid",
+      "signed": true,
+      "message": "Signature verified.",
+      "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+      "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70",
+      "timestampSubject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+      "timestampThumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439",
+      "timestampCertificateNotBefore": "2026-08-05T08:00:00+08:00",
+      "timestampCertificateNotAfter": "2037-11-05T07:59:59+08:00",
+      "signerChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+            "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "7B0F360B775F76C94A12CA48445AA2D2A875701C"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "DDFB16CD4931C973A2037D3FC83A4D7D775D05E4"
+          }
+        ],
+        "statuses": []
+      },
+      "timestampChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "07894D00FC194A17DB273AEB5CF8FACEF14423A4"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "A99D5B79E9F1CDA59CDAB6373169D5353F5874C6"
+          },
+          {
+            "subject": "CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43"
+          }
+        ],
+        "statuses": []
+      },
+      "independentRevocationCheck": "Not Run",
+      "exactSigningTime": "2026-11-19T08:49:15.0000000+00:00"
+    },
+    {
+      "path": "bin/libzstd.dll",
+      "sha256": "2bf8103ea9e154845388b9d924be16bd96ccc06485760c4edaf5f3449147857b",
+      "status": "Valid",
+      "signed": true,
+      "message": "Signature verified.",
+      "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+      "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70",
+      "timestampSubject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+      "timestampThumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439",
+      "timestampCertificateNotBefore": "2026-08-05T08:00:00+08:00",
+      "timestampCertificateNotAfter": "2037-11-05T07:59:59+08:00",
+      "signerChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+            "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "7B0F360B775F76C94A12CA48445AA2D2A875701C"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "DDFB16CD4931C973A2037D3FC83A4D7D775D05E4"
+          }
+        ],
+        "statuses": []
+      },
+      "timestampChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "07894D00FC194A17DB273AEB5CF8FACEF14423A4"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "A99D5B79E9F1CDA59CDAB6373169D5353F5874C6"
+          },
+          {
+            "subject": "CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43"
+          }
+        ],
+        "statuses": []
+      },
+      "independentRevocationCheck": "Not Run",
+      "exactSigningTime": "2026-11-19T08:49:16.0000000+00:00"
+    },
+    {
+      "path": "bin/pg_ctl.exe",
+      "sha256": "4aedf7241b0708aa2d05c3c4d7d55ab18d9e9812a9d35ee20cadee2eb768ce2f",
+      "status": "Valid",
+      "signed": true,
+      "message": "Signature verified.",
+      "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+      "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70",
+      "timestampSubject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+      "timestampThumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439",
+      "timestampCertificateNotBefore": "2026-08-05T08:00:00+08:00",
+      "timestampCertificateNotAfter": "2037-11-05T07:59:59+08:00",
+      "signerChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+            "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "7B0F360B775F76C94A12CA48445AA2D2A875701C"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "DDFB16CD4931C973A2037D3FC83A4D7D775D05E4"
+          }
+        ],
+        "statuses": []
+      },
+      "timestampChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "07894D00FC194A17DB273AEB5CF8FACEF14423A4"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "A99D5B79E9F1CDA59CDAB6373169D5353F5874C6"
+          },
+          {
+            "subject": "CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43"
+          }
+        ],
+        "statuses": []
+      },
+      "independentRevocationCheck": "Not Run",
+      "exactSigningTime": "2026-11-19T08:49:18.0000000+00:00"
+    },
+    {
+      "path": "bin/pg_dump.exe",
+      "sha256": "04e5647b2e6cc8443a8f69ef9f5e2123fc92b9e1ad15f82c4288431a13645ebe",
+      "status": "Valid",
+      "signed": true,
+      "message": "Signature verified.",
+      "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+      "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70",
+      "timestampSubject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+      "timestampThumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439",
+      "timestampCertificateNotBefore": "2026-08-05T08:00:00+08:00",
+      "timestampCertificateNotAfter": "2037-11-05T07:59:59+08:00",
+      "signerChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+            "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "7B0F360B775F76C94A12CA48445AA2D2A875701C"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "DDFB16CD4931C973A2037D3FC83A4D7D775D05E4"
+          }
+        ],
+        "statuses": []
+      },
+      "timestampChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "07894D00FC194A17DB273AEB5CF8FACEF14423A4"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "A99D5B79E9F1CDA59CDAB6373169D5353F5874C6"
+          },
+          {
+            "subject": "CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43"
+          }
+        ],
+        "statuses": []
+      },
+      "independentRevocationCheck": "Not Run",
+      "exactSigningTime": "2026-11-19T08:49:18.0000000+00:00"
+    },
+    {
+      "path": "bin/pg_isready.exe",
+      "sha256": "0bf82ad25c1cab210509c5c629d1969212bd6a605d167c35a8e290689532151e",
+      "status": "Valid",
+      "signed": true,
+      "message": "Signature verified.",
+      "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+      "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70",
+      "timestampSubject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+      "timestampThumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439",
+      "timestampCertificateNotBefore": "2026-08-05T08:00:00+08:00",
+      "timestampCertificateNotAfter": "2037-11-05T07:59:59+08:00",
+      "signerChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+            "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "7B0F360B775F76C94A12CA48445AA2D2A875701C"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "DDFB16CD4931C973A2037D3FC83A4D7D775D05E4"
+          }
+        ],
+        "statuses": []
+      },
+      "timestampChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "07894D00FC194A17DB273AEB5CF8FACEF14423A4"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "A99D5B79E9F1CDA59CDAB6373169D5353F5874C6"
+          },
+          {
+            "subject": "CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43"
+          }
+        ],
+        "statuses": []
+      },
+      "independentRevocationCheck": "Not Run",
+      "exactSigningTime": "2026-11-19T08:49:19.0000000+00:00"
+    },
+    {
+      "path": "bin/pg_restore.exe",
+      "sha256": "3c08851988fc254d00682044728a4607360f4783f5d99b778677196055327a7c",
+      "status": "Valid",
+      "signed": true,
+      "message": "Signature verified.",
+      "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+      "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70",
+      "timestampSubject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+      "timestampThumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439",
+      "timestampCertificateNotBefore": "2026-08-05T08:00:00+08:00",
+      "timestampCertificateNotAfter": "2037-11-05T07:59:59+08:00",
+      "signerChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+            "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "7B0F360B775F76C94A12CA48445AA2D2A875701C"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "DDFB16CD4931C973A2037D3FC83A4D7D775D05E4"
+          }
+        ],
+        "statuses": []
+      },
+      "timestampChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "07894D00FC194A17DB273AEB5CF8FACEF14423A4"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "A99D5B79E9F1CDA59CDAB6373169D5353F5874C6"
+          },
+          {
+            "subject": "CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43"
+          }
+        ],
+        "statuses": []
+      },
+      "independentRevocationCheck": "Not Run",
+      "exactSigningTime": "2026-11-19T08:49:20.0000000+00:00"
+    },
+    {
+      "path": "bin/postgres.exe",
+      "sha256": "009400781dbc21e147edaaffc0798d1815aa7dcc5ed58e3992bd7e5dc0893a1e",
+      "status": "Valid",
+      "signed": true,
+      "message": "Signature verified.",
+      "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+      "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70",
+      "timestampSubject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+      "timestampThumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439",
+      "timestampCertificateNotBefore": "2026-08-05T08:00:00+08:00",
+      "timestampCertificateNotAfter": "2037-11-05T07:59:59+08:00",
+      "signerChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+            "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "7B0F360B775F76C94A12CA48445AA2D2A875701C"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "DDFB16CD4931C973A2037D3FC83A4D7D775D05E4"
+          }
+        ],
+        "statuses": []
+      },
+      "timestampChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "07894D00FC194A17DB273AEB5CF8FACEF14423A4"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "A99D5B79E9F1CDA59CDAB6373169D5353F5874C6"
+          },
+          {
+            "subject": "CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43"
+          }
+        ],
+        "statuses": []
+      },
+      "independentRevocationCheck": "Not Run",
+      "exactSigningTime": "2026-11-19T08:49:22.0000000+00:00"
+    },
+    {
+      "path": "bin/zlib1.dll",
+      "sha256": "b390482014e088cee412b7f2b6763d309ce6c69e2b21dce7ff29c45924fc98a9",
+      "status": "Valid",
+      "signed": true,
+      "message": "Signature verified.",
+      "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+      "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70",
+      "timestampSubject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+      "timestampThumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439",
+      "timestampCertificateNotBefore": "2026-08-05T08:00:00+08:00",
+      "timestampCertificateNotAfter": "2037-11-05T07:59:59+08:00",
+      "signerChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+            "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "7B0F360B775F76C94A12CA48445AA2D2A875701C"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "DDFB16CD4931C973A2037D3FC83A4D7D775D05E4"
+          }
+        ],
+        "statuses": []
+      },
+      "timestampChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "07894D00FC194A17DB273AEB5CF8FACEF14423A4"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "A99D5B79E9F1CDA59CDAB6373169D5353F5874C6"
+          },
+          {
+            "subject": "CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43"
+          }
+        ],
+        "statuses": []
+      },
+      "independentRevocationCheck": "Not Run",
+      "exactSigningTime": "2026-11-19T08:49:26.0000000+00:00"
+    },
+    {
+      "path": "lib/cyrillic_and_mic.dll",
+      "sha256": "26bf33c76a8e2f8180a44bc187f992d2c09e4a6e7bc5395b4dd7f6774b225b7d",
+      "status": "Valid",
+      "signed": true,
+      "message": "Signature verified.",
+      "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+      "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70",
+      "timestampSubject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+      "timestampThumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439",
+      "timestampCertificateNotBefore": "2026-08-05T08:00:00+08:00",
+      "timestampCertificateNotAfter": "2037-11-05T07:59:59+08:00",
+      "signerChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+            "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "7B0F360B775F76C94A12CA48445AA2D2A875701C"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "DDFB16CD4931C973A2037D3FC83A4D7D775D05E4"
+          }
+        ],
+        "statuses": []
+      },
+      "timestampChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "07894D00FC194A17DB273AEB5CF8FACEF14423A4"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "A99D5B79E9F1CDA59CDAB6373169D5353F5874C6"
+          },
+          {
+            "subject": "CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43"
+          }
+        ],
+        "statuses": []
+      },
+      "independentRevocationCheck": "Not Run",
+      "exactSigningTime": "2026-11-19T08:49:35.0000000+00:00"
+    },
+    {
+      "path": "lib/dict_snowball.dll",
+      "sha256": "5e2388375f2b6c0a4d86101dbf0898abd3368d690e888f70df87200a2869581b",
+      "status": "Valid",
+      "signed": true,
+      "message": "Signature verified.",
+      "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+      "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70",
+      "timestampSubject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+      "timestampThumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439",
+      "timestampCertificateNotBefore": "2026-08-05T08:00:00+08:00",
+      "timestampCertificateNotAfter": "2037-11-05T07:59:59+08:00",
+      "signerChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+            "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "7B0F360B775F76C94A12CA48445AA2D2A875701C"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "DDFB16CD4931C973A2037D3FC83A4D7D775D05E4"
+          }
+        ],
+        "statuses": []
+      },
+      "timestampChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "07894D00FC194A17DB273AEB5CF8FACEF14423A4"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "A99D5B79E9F1CDA59CDAB6373169D5353F5874C6"
+          },
+          {
+            "subject": "CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43"
+          }
+        ],
+        "statuses": []
+      },
+      "independentRevocationCheck": "Not Run",
+      "exactSigningTime": "2026-11-19T08:49:36.0000000+00:00"
+    },
+    {
+      "path": "lib/euc2004_sjis2004.dll",
+      "sha256": "497a8be1c9942dfedab3d75da1af113f68ad9b4cc5319ca0f0f9a5825cf11db3",
+      "status": "Valid",
+      "signed": true,
+      "message": "Signature verified.",
+      "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+      "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70",
+      "timestampSubject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+      "timestampThumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439",
+      "timestampCertificateNotBefore": "2026-08-05T08:00:00+08:00",
+      "timestampCertificateNotAfter": "2037-11-05T07:59:59+08:00",
+      "signerChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+            "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "7B0F360B775F76C94A12CA48445AA2D2A875701C"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "DDFB16CD4931C973A2037D3FC83A4D7D775D05E4"
+          }
+        ],
+        "statuses": []
+      },
+      "timestampChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "07894D00FC194A17DB273AEB5CF8FACEF14423A4"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "A99D5B79E9F1CDA59CDAB6373169D5353F5874C6"
+          },
+          {
+            "subject": "CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43"
+          }
+        ],
+        "statuses": []
+      },
+      "independentRevocationCheck": "Not Run",
+      "exactSigningTime": "2026-11-19T08:49:37.0000000+00:00"
+    },
+    {
+      "path": "lib/euc_cn_and_mic.dll",
+      "sha256": "d514caffe1ce83d426a7ca13993375a7b29dc90d6426055dae3f5bed58b7de62",
+      "status": "Valid",
+      "signed": true,
+      "message": "Signature verified.",
+      "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+      "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70",
+      "timestampSubject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+      "timestampThumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439",
+      "timestampCertificateNotBefore": "2026-08-05T08:00:00+08:00",
+      "timestampCertificateNotAfter": "2037-11-05T07:59:59+08:00",
+      "signerChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+            "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "7B0F360B775F76C94A12CA48445AA2D2A875701C"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "DDFB16CD4931C973A2037D3FC83A4D7D775D05E4"
+          }
+        ],
+        "statuses": []
+      },
+      "timestampChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "07894D00FC194A17DB273AEB5CF8FACEF14423A4"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "A99D5B79E9F1CDA59CDAB6373169D5353F5874C6"
+          },
+          {
+            "subject": "CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43"
+          }
+        ],
+        "statuses": []
+      },
+      "independentRevocationCheck": "Not Run",
+      "exactSigningTime": "2026-11-19T08:49:37.0000000+00:00"
+    },
+    {
+      "path": "lib/euc_jp_and_sjis.dll",
+      "sha256": "db7f12496f79d6f0ce35b988cc0b6114fe32e3624d317c034404783373fcac55",
+      "status": "Valid",
+      "signed": true,
+      "message": "Signature verified.",
+      "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+      "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70",
+      "timestampSubject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+      "timestampThumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439",
+      "timestampCertificateNotBefore": "2026-08-05T08:00:00+08:00",
+      "timestampCertificateNotAfter": "2037-11-05T07:59:59+08:00",
+      "signerChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+            "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "7B0F360B775F76C94A12CA48445AA2D2A875701C"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "DDFB16CD4931C973A2037D3FC83A4D7D775D05E4"
+          }
+        ],
+        "statuses": []
+      },
+      "timestampChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "07894D00FC194A17DB273AEB5CF8FACEF14423A4"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "A99D5B79E9F1CDA59CDAB6373169D5353F5874C6"
+          },
+          {
+            "subject": "CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43"
+          }
+        ],
+        "statuses": []
+      },
+      "independentRevocationCheck": "Not Run",
+      "exactSigningTime": "2026-11-19T08:49:37.0000000+00:00"
+    },
+    {
+      "path": "lib/euc_kr_and_mic.dll",
+      "sha256": "829fdbbd12147704f706f48242333aa4837a7cc25eb2aeb8fea595e1cc41a2da",
+      "status": "Valid",
+      "signed": true,
+      "message": "Signature verified.",
+      "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+      "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70",
+      "timestampSubject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+      "timestampThumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439",
+      "timestampCertificateNotBefore": "2026-08-05T08:00:00+08:00",
+      "timestampCertificateNotAfter": "2037-11-05T07:59:59+08:00",
+      "signerChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+            "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "7B0F360B775F76C94A12CA48445AA2D2A875701C"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "DDFB16CD4931C973A2037D3FC83A4D7D775D05E4"
+          }
+        ],
+        "statuses": []
+      },
+      "timestampChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "07894D00FC194A17DB273AEB5CF8FACEF14423A4"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "A99D5B79E9F1CDA59CDAB6373169D5353F5874C6"
+          },
+          {
+            "subject": "CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43"
+          }
+        ],
+        "statuses": []
+      },
+      "independentRevocationCheck": "Not Run",
+      "exactSigningTime": "2026-11-19T08:49:38.0000000+00:00"
+    },
+    {
+      "path": "lib/euc_tw_and_big5.dll",
+      "sha256": "5b716d46022e28eb2684080604339ecaa12c6f7773f4caf54337a7fcd65c6c63",
+      "status": "Valid",
+      "signed": true,
+      "message": "Signature verified.",
+      "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+      "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70",
+      "timestampSubject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+      "timestampThumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439",
+      "timestampCertificateNotBefore": "2026-08-05T08:00:00+08:00",
+      "timestampCertificateNotAfter": "2037-11-05T07:59:59+08:00",
+      "signerChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+            "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "7B0F360B775F76C94A12CA48445AA2D2A875701C"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "DDFB16CD4931C973A2037D3FC83A4D7D775D05E4"
+          }
+        ],
+        "statuses": []
+      },
+      "timestampChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "07894D00FC194A17DB273AEB5CF8FACEF14423A4"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "A99D5B79E9F1CDA59CDAB6373169D5353F5874C6"
+          },
+          {
+            "subject": "CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43"
+          }
+        ],
+        "statuses": []
+      },
+      "independentRevocationCheck": "Not Run",
+      "exactSigningTime": "2026-11-19T08:49:38.0000000+00:00"
+    },
+    {
+      "path": "lib/latin2_and_win1250.dll",
+      "sha256": "2ab616b7e5c62aff7dd6946e84330046802b8e5fc1c7af0646a41dd0050c2fd2",
+      "status": "Valid",
+      "signed": true,
+      "message": "Signature verified.",
+      "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+      "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70",
+      "timestampSubject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+      "timestampThumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439",
+      "timestampCertificateNotBefore": "2026-08-05T08:00:00+08:00",
+      "timestampCertificateNotAfter": "2037-11-05T07:59:59+08:00",
+      "signerChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+            "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "7B0F360B775F76C94A12CA48445AA2D2A875701C"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "DDFB16CD4931C973A2037D3FC83A4D7D775D05E4"
+          }
+        ],
+        "statuses": []
+      },
+      "timestampChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "07894D00FC194A17DB273AEB5CF8FACEF14423A4"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "A99D5B79E9F1CDA59CDAB6373169D5353F5874C6"
+          },
+          {
+            "subject": "CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43"
+          }
+        ],
+        "statuses": []
+      },
+      "independentRevocationCheck": "Not Run",
+      "exactSigningTime": "2026-11-19T08:49:40.0000000+00:00"
+    },
+    {
+      "path": "lib/latin_and_mic.dll",
+      "sha256": "03599335a00542fa1453f5f24f95365468314f59f142d8d7a30fdafb89ce9af4",
+      "status": "Valid",
+      "signed": true,
+      "message": "Signature verified.",
+      "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+      "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70",
+      "timestampSubject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+      "timestampThumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439",
+      "timestampCertificateNotBefore": "2026-08-05T08:00:00+08:00",
+      "timestampCertificateNotAfter": "2037-11-05T07:59:59+08:00",
+      "signerChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+            "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "7B0F360B775F76C94A12CA48445AA2D2A875701C"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "DDFB16CD4931C973A2037D3FC83A4D7D775D05E4"
+          }
+        ],
+        "statuses": []
+      },
+      "timestampChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "07894D00FC194A17DB273AEB5CF8FACEF14423A4"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "A99D5B79E9F1CDA59CDAB6373169D5353F5874C6"
+          },
+          {
+            "subject": "CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43"
+          }
+        ],
+        "statuses": []
+      },
+      "independentRevocationCheck": "Not Run",
+      "exactSigningTime": "2026-11-19T08:49:41.0000000+00:00"
+    },
+    {
+      "path": "lib/plpgsql.dll",
+      "sha256": "753d62537123b11b54628ac16643dca48954479373147db4016a463509eee269",
+      "status": "Valid",
+      "signed": true,
+      "message": "Signature verified.",
+      "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+      "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70",
+      "timestampSubject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+      "timestampThumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439",
+      "timestampCertificateNotBefore": "2026-08-05T08:00:00+08:00",
+      "timestampCertificateNotAfter": "2037-11-05T07:59:59+08:00",
+      "signerChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+            "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "7B0F360B775F76C94A12CA48445AA2D2A875701C"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "DDFB16CD4931C973A2037D3FC83A4D7D775D05E4"
+          }
+        ],
+        "statuses": []
+      },
+      "timestampChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "07894D00FC194A17DB273AEB5CF8FACEF14423A4"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "A99D5B79E9F1CDA59CDAB6373169D5353F5874C6"
+          },
+          {
+            "subject": "CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43"
+          }
+        ],
+        "statuses": []
+      },
+      "independentRevocationCheck": "Not Run",
+      "exactSigningTime": "2026-11-19T08:49:47.0000000+00:00"
+    },
+    {
+      "path": "lib/utf8_and_big5.dll",
+      "sha256": "861d6771b7160db443f79b85f59265627bf597bf510af2877d1bf57b1b220980",
+      "status": "Valid",
+      "signed": true,
+      "message": "Signature verified.",
+      "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+      "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70",
+      "timestampSubject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+      "timestampThumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439",
+      "timestampCertificateNotBefore": "2026-08-05T08:00:00+08:00",
+      "timestampCertificateNotAfter": "2037-11-05T07:59:59+08:00",
+      "signerChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+            "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "7B0F360B775F76C94A12CA48445AA2D2A875701C"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "DDFB16CD4931C973A2037D3FC83A4D7D775D05E4"
+          }
+        ],
+        "statuses": []
+      },
+      "timestampChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "07894D00FC194A17DB273AEB5CF8FACEF14423A4"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "A99D5B79E9F1CDA59CDAB6373169D5353F5874C6"
+          },
+          {
+            "subject": "CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43"
+          }
+        ],
+        "statuses": []
+      },
+      "independentRevocationCheck": "Not Run",
+      "exactSigningTime": "2026-11-19T08:49:51.0000000+00:00"
+    },
+    {
+      "path": "lib/utf8_and_cyrillic.dll",
+      "sha256": "1f423ee9431487f082841338cc931eac50f319c0637d52a7aa81d5d20e87d6c6",
+      "status": "Valid",
+      "signed": true,
+      "message": "Signature verified.",
+      "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+      "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70",
+      "timestampSubject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+      "timestampThumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439",
+      "timestampCertificateNotBefore": "2026-08-05T08:00:00+08:00",
+      "timestampCertificateNotAfter": "2037-11-05T07:59:59+08:00",
+      "signerChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+            "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "7B0F360B775F76C94A12CA48445AA2D2A875701C"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "DDFB16CD4931C973A2037D3FC83A4D7D775D05E4"
+          }
+        ],
+        "statuses": []
+      },
+      "timestampChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "07894D00FC194A17DB273AEB5CF8FACEF14423A4"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "A99D5B79E9F1CDA59CDAB6373169D5353F5874C6"
+          },
+          {
+            "subject": "CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43"
+          }
+        ],
+        "statuses": []
+      },
+      "independentRevocationCheck": "Not Run",
+      "exactSigningTime": "2026-11-19T08:49:51.0000000+00:00"
+    },
+    {
+      "path": "lib/utf8_and_euc2004.dll",
+      "sha256": "e0c46bc64efea0e3f89369c35c8dfc0aa1e795249b017f65b89422eada3091a0",
+      "status": "Valid",
+      "signed": true,
+      "message": "Signature verified.",
+      "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+      "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70",
+      "timestampSubject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+      "timestampThumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439",
+      "timestampCertificateNotBefore": "2026-08-05T08:00:00+08:00",
+      "timestampCertificateNotAfter": "2037-11-05T07:59:59+08:00",
+      "signerChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+            "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "7B0F360B775F76C94A12CA48445AA2D2A875701C"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "DDFB16CD4931C973A2037D3FC83A4D7D775D05E4"
+          }
+        ],
+        "statuses": []
+      },
+      "timestampChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "07894D00FC194A17DB273AEB5CF8FACEF14423A4"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "A99D5B79E9F1CDA59CDAB6373169D5353F5874C6"
+          },
+          {
+            "subject": "CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43"
+          }
+        ],
+        "statuses": []
+      },
+      "independentRevocationCheck": "Not Run",
+      "exactSigningTime": "2026-11-19T08:49:52.0000000+00:00"
+    },
+    {
+      "path": "lib/utf8_and_euc_cn.dll",
+      "sha256": "fcae233ed26f16ee5e707e3acf2480dd2ef2fbdcc6407880dd1556c1149150e6",
+      "status": "Valid",
+      "signed": true,
+      "message": "Signature verified.",
+      "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+      "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70",
+      "timestampSubject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+      "timestampThumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439",
+      "timestampCertificateNotBefore": "2026-08-05T08:00:00+08:00",
+      "timestampCertificateNotAfter": "2037-11-05T07:59:59+08:00",
+      "signerChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+            "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "7B0F360B775F76C94A12CA48445AA2D2A875701C"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "DDFB16CD4931C973A2037D3FC83A4D7D775D05E4"
+          }
+        ],
+        "statuses": []
+      },
+      "timestampChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "07894D00FC194A17DB273AEB5CF8FACEF14423A4"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "A99D5B79E9F1CDA59CDAB6373169D5353F5874C6"
+          },
+          {
+            "subject": "CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43"
+          }
+        ],
+        "statuses": []
+      },
+      "independentRevocationCheck": "Not Run",
+      "exactSigningTime": "2026-11-19T08:49:52.0000000+00:00"
+    },
+    {
+      "path": "lib/utf8_and_euc_jp.dll",
+      "sha256": "aa596377b6da8520f1a1b7a17e8c4579bd5b775c0b7aafdd242bfa77449b6ddd",
+      "status": "Valid",
+      "signed": true,
+      "message": "Signature verified.",
+      "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+      "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70",
+      "timestampSubject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+      "timestampThumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439",
+      "timestampCertificateNotBefore": "2026-08-05T08:00:00+08:00",
+      "timestampCertificateNotAfter": "2037-11-05T07:59:59+08:00",
+      "signerChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+            "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "7B0F360B775F76C94A12CA48445AA2D2A875701C"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "DDFB16CD4931C973A2037D3FC83A4D7D775D05E4"
+          }
+        ],
+        "statuses": []
+      },
+      "timestampChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "07894D00FC194A17DB273AEB5CF8FACEF14423A4"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "A99D5B79E9F1CDA59CDAB6373169D5353F5874C6"
+          },
+          {
+            "subject": "CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43"
+          }
+        ],
+        "statuses": []
+      },
+      "independentRevocationCheck": "Not Run",
+      "exactSigningTime": "2026-11-19T08:49:52.0000000+00:00"
+    },
+    {
+      "path": "lib/utf8_and_euc_kr.dll",
+      "sha256": "7bbb8b382e60f08a8f8977f852f769fcdc545f6827ad4430987e01ced8a15899",
+      "status": "Valid",
+      "signed": true,
+      "message": "Signature verified.",
+      "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+      "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70",
+      "timestampSubject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+      "timestampThumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439",
+      "timestampCertificateNotBefore": "2026-08-05T08:00:00+08:00",
+      "timestampCertificateNotAfter": "2037-11-05T07:59:59+08:00",
+      "signerChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+            "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "7B0F360B775F76C94A12CA48445AA2D2A875701C"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "DDFB16CD4931C973A2037D3FC83A4D7D775D05E4"
+          }
+        ],
+        "statuses": []
+      },
+      "timestampChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "07894D00FC194A17DB273AEB5CF8FACEF14423A4"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "A99D5B79E9F1CDA59CDAB6373169D5353F5874C6"
+          },
+          {
+            "subject": "CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43"
+          }
+        ],
+        "statuses": []
+      },
+      "independentRevocationCheck": "Not Run",
+      "exactSigningTime": "2026-11-19T08:49:52.0000000+00:00"
+    },
+    {
+      "path": "lib/utf8_and_euc_tw.dll",
+      "sha256": "41e917053728b09d04259ebf0b5ed9dfeccf98d49d63472ede8655c2e1a1a818",
+      "status": "Valid",
+      "signed": true,
+      "message": "Signature verified.",
+      "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+      "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70",
+      "timestampSubject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+      "timestampThumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439",
+      "timestampCertificateNotBefore": "2026-08-05T08:00:00+08:00",
+      "timestampCertificateNotAfter": "2037-11-05T07:59:59+08:00",
+      "signerChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+            "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "7B0F360B775F76C94A12CA48445AA2D2A875701C"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "DDFB16CD4931C973A2037D3FC83A4D7D775D05E4"
+          }
+        ],
+        "statuses": []
+      },
+      "timestampChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "07894D00FC194A17DB273AEB5CF8FACEF14423A4"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "A99D5B79E9F1CDA59CDAB6373169D5353F5874C6"
+          },
+          {
+            "subject": "CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43"
+          }
+        ],
+        "statuses": []
+      },
+      "independentRevocationCheck": "Not Run",
+      "exactSigningTime": "2026-11-19T08:49:53.0000000+00:00"
+    },
+    {
+      "path": "lib/utf8_and_gb18030.dll",
+      "sha256": "dcaed09ff521cbb25183f817b2a2bc19e59297642b4030a8160ee3de9af8432d",
+      "status": "Valid",
+      "signed": true,
+      "message": "Signature verified.",
+      "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+      "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70",
+      "timestampSubject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+      "timestampThumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439",
+      "timestampCertificateNotBefore": "2026-08-05T08:00:00+08:00",
+      "timestampCertificateNotAfter": "2037-11-05T07:59:59+08:00",
+      "signerChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+            "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "7B0F360B775F76C94A12CA48445AA2D2A875701C"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "DDFB16CD4931C973A2037D3FC83A4D7D775D05E4"
+          }
+        ],
+        "statuses": []
+      },
+      "timestampChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "07894D00FC194A17DB273AEB5CF8FACEF14423A4"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "A99D5B79E9F1CDA59CDAB6373169D5353F5874C6"
+          },
+          {
+            "subject": "CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43"
+          }
+        ],
+        "statuses": []
+      },
+      "independentRevocationCheck": "Not Run",
+      "exactSigningTime": "2026-11-19T08:49:53.0000000+00:00"
+    },
+    {
+      "path": "lib/utf8_and_gbk.dll",
+      "sha256": "32380234a2902d19a20d670da2d464e333297c8c5ff7d601ca41665110785095",
+      "status": "Valid",
+      "signed": true,
+      "message": "Signature verified.",
+      "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+      "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70",
+      "timestampSubject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+      "timestampThumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439",
+      "timestampCertificateNotBefore": "2026-08-05T08:00:00+08:00",
+      "timestampCertificateNotAfter": "2037-11-05T07:59:59+08:00",
+      "signerChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+            "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "7B0F360B775F76C94A12CA48445AA2D2A875701C"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "DDFB16CD4931C973A2037D3FC83A4D7D775D05E4"
+          }
+        ],
+        "statuses": []
+      },
+      "timestampChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "07894D00FC194A17DB273AEB5CF8FACEF14423A4"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "A99D5B79E9F1CDA59CDAB6373169D5353F5874C6"
+          },
+          {
+            "subject": "CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43"
+          }
+        ],
+        "statuses": []
+      },
+      "independentRevocationCheck": "Not Run",
+      "exactSigningTime": "2026-11-19T08:49:53.0000000+00:00"
+    },
+    {
+      "path": "lib/utf8_and_iso8859.dll",
+      "sha256": "d75e28a277d9148c95463a7c5b7b2bbb620bf790bbee27d24f0dfdd93479ffae",
+      "status": "Valid",
+      "signed": true,
+      "message": "Signature verified.",
+      "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+      "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70",
+      "timestampSubject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+      "timestampThumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439",
+      "timestampCertificateNotBefore": "2026-08-05T08:00:00+08:00",
+      "timestampCertificateNotAfter": "2037-11-05T07:59:59+08:00",
+      "signerChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+            "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "7B0F360B775F76C94A12CA48445AA2D2A875701C"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "DDFB16CD4931C973A2037D3FC83A4D7D775D05E4"
+          }
+        ],
+        "statuses": []
+      },
+      "timestampChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "07894D00FC194A17DB273AEB5CF8FACEF14423A4"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "A99D5B79E9F1CDA59CDAB6373169D5353F5874C6"
+          },
+          {
+            "subject": "CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43"
+          }
+        ],
+        "statuses": []
+      },
+      "independentRevocationCheck": "Not Run",
+      "exactSigningTime": "2026-11-19T08:49:53.0000000+00:00"
+    },
+    {
+      "path": "lib/utf8_and_iso8859_1.dll",
+      "sha256": "d1fa6e25c995dc5bcc25c32fe02c5a936dd008f274cf71ae886525e257c1a417",
+      "status": "Valid",
+      "signed": true,
+      "message": "Signature verified.",
+      "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+      "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70",
+      "timestampSubject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+      "timestampThumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439",
+      "timestampCertificateNotBefore": "2026-08-05T08:00:00+08:00",
+      "timestampCertificateNotAfter": "2037-11-05T07:59:59+08:00",
+      "signerChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+            "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "7B0F360B775F76C94A12CA48445AA2D2A875701C"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "DDFB16CD4931C973A2037D3FC83A4D7D775D05E4"
+          }
+        ],
+        "statuses": []
+      },
+      "timestampChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "07894D00FC194A17DB273AEB5CF8FACEF14423A4"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "A99D5B79E9F1CDA59CDAB6373169D5353F5874C6"
+          },
+          {
+            "subject": "CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43"
+          }
+        ],
+        "statuses": []
+      },
+      "independentRevocationCheck": "Not Run",
+      "exactSigningTime": "2026-11-19T08:49:54.0000000+00:00"
+    },
+    {
+      "path": "lib/utf8_and_johab.dll",
+      "sha256": "af21fdc218bf057fdb66134f85a08389efd2451d9fc161c627559c41c40ae56e",
+      "status": "Valid",
+      "signed": true,
+      "message": "Signature verified.",
+      "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+      "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70",
+      "timestampSubject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+      "timestampThumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439",
+      "timestampCertificateNotBefore": "2026-08-05T08:00:00+08:00",
+      "timestampCertificateNotAfter": "2037-11-05T07:59:59+08:00",
+      "signerChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+            "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "7B0F360B775F76C94A12CA48445AA2D2A875701C"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "DDFB16CD4931C973A2037D3FC83A4D7D775D05E4"
+          }
+        ],
+        "statuses": []
+      },
+      "timestampChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "07894D00FC194A17DB273AEB5CF8FACEF14423A4"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "A99D5B79E9F1CDA59CDAB6373169D5353F5874C6"
+          },
+          {
+            "subject": "CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43"
+          }
+        ],
+        "statuses": []
+      },
+      "independentRevocationCheck": "Not Run",
+      "exactSigningTime": "2026-11-19T08:49:54.0000000+00:00"
+    },
+    {
+      "path": "lib/utf8_and_sjis.dll",
+      "sha256": "76f4c05ee7caed4ddde3ad8a453bc8ce0daddbc6d2c218f5836b7030a28cdf7f",
+      "status": "Valid",
+      "signed": true,
+      "message": "Signature verified.",
+      "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+      "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70",
+      "timestampSubject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+      "timestampThumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439",
+      "timestampCertificateNotBefore": "2026-08-05T08:00:00+08:00",
+      "timestampCertificateNotAfter": "2037-11-05T07:59:59+08:00",
+      "signerChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+            "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "7B0F360B775F76C94A12CA48445AA2D2A875701C"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "DDFB16CD4931C973A2037D3FC83A4D7D775D05E4"
+          }
+        ],
+        "statuses": []
+      },
+      "timestampChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "07894D00FC194A17DB273AEB5CF8FACEF14423A4"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "A99D5B79E9F1CDA59CDAB6373169D5353F5874C6"
+          },
+          {
+            "subject": "CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43"
+          }
+        ],
+        "statuses": []
+      },
+      "independentRevocationCheck": "Not Run",
+      "exactSigningTime": "2026-11-19T08:49:54.0000000+00:00"
+    },
+    {
+      "path": "lib/utf8_and_sjis2004.dll",
+      "sha256": "28594cb7d685b152d744aa431d07ecd3932eb4eafce712fbc4ed9ffb178e61ef",
+      "status": "Valid",
+      "signed": true,
+      "message": "Signature verified.",
+      "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+      "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70",
+      "timestampSubject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+      "timestampThumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439",
+      "timestampCertificateNotBefore": "2026-08-05T08:00:00+08:00",
+      "timestampCertificateNotAfter": "2037-11-05T07:59:59+08:00",
+      "signerChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+            "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "7B0F360B775F76C94A12CA48445AA2D2A875701C"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "DDFB16CD4931C973A2037D3FC83A4D7D775D05E4"
+          }
+        ],
+        "statuses": []
+      },
+      "timestampChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "07894D00FC194A17DB273AEB5CF8FACEF14423A4"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "A99D5B79E9F1CDA59CDAB6373169D5353F5874C6"
+          },
+          {
+            "subject": "CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43"
+          }
+        ],
+        "statuses": []
+      },
+      "independentRevocationCheck": "Not Run",
+      "exactSigningTime": "2026-11-19T08:49:54.0000000+00:00"
+    },
+    {
+      "path": "lib/utf8_and_uhc.dll",
+      "sha256": "562b8fc1c5b4af37f07e97fe21f04206d24c796c16052155d32c528bfaa32413",
+      "status": "Valid",
+      "signed": true,
+      "message": "Signature verified.",
+      "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+      "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70",
+      "timestampSubject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+      "timestampThumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439",
+      "timestampCertificateNotBefore": "2026-08-05T08:00:00+08:00",
+      "timestampCertificateNotAfter": "2037-11-05T07:59:59+08:00",
+      "signerChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+            "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "7B0F360B775F76C94A12CA48445AA2D2A875701C"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "DDFB16CD4931C973A2037D3FC83A4D7D775D05E4"
+          }
+        ],
+        "statuses": []
+      },
+      "timestampChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "07894D00FC194A17DB273AEB5CF8FACEF14423A4"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "A99D5B79E9F1CDA59CDAB6373169D5353F5874C6"
+          },
+          {
+            "subject": "CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43"
+          }
+        ],
+        "statuses": []
+      },
+      "independentRevocationCheck": "Not Run",
+      "exactSigningTime": "2026-11-19T08:49:55.0000000+00:00"
+    },
+    {
+      "path": "lib/utf8_and_win.dll",
+      "sha256": "dcf993a1d78f8aed46daa0be63378daf0562bd6aaf790a67b90af6b36f83349c",
+      "status": "Valid",
+      "signed": true,
+      "message": "Signature verified.",
+      "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+      "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70",
+      "timestampSubject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+      "timestampThumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439",
+      "timestampCertificateNotBefore": "2026-08-05T08:00:00+08:00",
+      "timestampCertificateNotAfter": "2037-11-05T07:59:59+08:00",
+      "signerChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=EnterpriseDB Corporation, O=EnterpriseDB Corporation, L=Wilmington, S=Delaware, C=US",
+            "thumbprint": "7BEDD1269FCCF7A5D95F18274750B79893C06C70"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "7B0F360B775F76C94A12CA48445AA2D2A875701C"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "DDFB16CD4931C973A2037D3FC83A4D7D775D05E4"
+          }
+        ],
+        "statuses": []
+      },
+      "timestampChain": {
+        "validAtAudit": true,
+        "subjects": [
+          {
+            "subject": "CN=DigiCert SHA256 RSA4096 Timestamp Responder 2026 1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "51D9ABDA034973D84F4266ACA48248E6B369C439"
+          },
+          {
+            "subject": "CN=DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1, O=\"DigiCert, Inc.\", C=US",
+            "thumbprint": "07894D00FC194A17DB273AEB5CF8FACEF14423A4"
+          },
+          {
+            "subject": "CN=DigiCert Trusted Root G4, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "A99D5B79E9F1CDA59CDAB6373169D5353F5874C6"
+          },
+          {
+            "subject": "CN=DigiCert Assured ID Root CA, OU=www.digicert.com, O=DigiCert Inc, C=US",
+            "thumbprint": "0563B8630D62D75ABBC8AB1E4BDFB5A899B24D43"
+          }
+        ],
+        "statuses": []
+      },
+      "independentRevocationCheck": "Not Run",
+      "exactSigningTime": "2026-11-19T08:49:55.0000000+00:00"
+    }
+  ]
+}

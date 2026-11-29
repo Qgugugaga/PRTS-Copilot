@@ -94,3 +94,9 @@ Windows OCR整卡2/5、同图名称带校准5/5说明裁剪值得研究，不证
 ## ADR-I1-004 Windows Cargo 归档路径门禁
 
 2026-11-29，项目候选锁的上游 checksum 与文件长度预检通过。155 个 Windows 目标原包已审。`tauri-build 2.7.6` 引入 `static_vcruntime = "3.0"`，官方 3.0.0 的两个 README 在 Windows 上冲突，原包单独保管。保留原锁与上游归档，等待正式兼容修正版或负责人批准针对该单包的限定处理。完整目标图、vendor 与执行审批保持 Blocked。 [B3](../../reports/I1/DEP-I1-001-B3.md)
+
+负责人批准 S01 后，固定哈希与双 README 的特例可追溯，Cargo 原生展开通过，保持官方 checksum。B3 Windows 目标依赖闭包 233 项可离线解析。后续保留 `plist` 版权正文、上游停止维护和构建/宏执行边界的审核。 [S01](../../reports/I1/B3-CARGO-S01-evidence.json) · [构建申请](../../reports/I1/DEP-I1-001-B3-TAURI.md)
+
+## ADR-I1-005 数据库主库候选
+
+两轮等数据实测后保留 PostgreSQL 主库候选，SQLite 用作轻量候选或兼容缓存。备份恢复、持久化、事务和失败恢复使用合成库验证。正式架构调整仍需批准。 [ADR 全文](../../reports/I1/DB-ADR.md)

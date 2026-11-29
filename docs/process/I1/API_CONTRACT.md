@@ -1,6 +1,6 @@
 # I1 本机接口与故障验证草案
 
-用途是 T01/T02 最小基础框架，当前无运行服务。状态 `STARTING`、`READY`、`DEGRADED`、`STOPPING`、`STOPPED`、`FAILED` 保留。状态由桌面宿主与 Core 协商，宿主管理进程退出、超时和版本选择。进程标识使用自有句柄与每次启动生成的 session ID。
+用途是 T01/T02 最小基础框架。状态 `STARTING`、`READY`、`DEGRADED`、`STOPPING`、`STOPPED`、`FAILED` 保留。状态由桌面宿主与 Core 协商，宿主管理进程退出、超时和版本选择。进程标识使用自有句柄与每次启动生成的 session ID。独立 Core 已按下方认证和回环协议实测，当前无常驻服务。 [实测](../../../reports/I1/B2-install-run.json)
 
 - 固定地址 `127.0.0.1`，Core 在独占持有监听 socket 后才通过专用握手报告端口。宿主用每次随机会话凭据连接，凭据只走受限管道，生命周期受其拥有的 Windows Job 管理。
 - `GET /api/v1/health` 回报状态、协议版、应用版和请求 ID，进程还活着但依赖故障可返回 `DEGRADED`。`GET /api/v1/ready` 在迁移完成、写入可用时返回 200，否则返回 503。两者均认证。

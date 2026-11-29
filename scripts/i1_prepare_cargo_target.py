@@ -5,6 +5,7 @@ import os
 import re
 import subprocess
 import time
+import argparse
 
 from audit_i1_python import CACHE, METADATA, ORIGINALS, RAW_LIMIT, open_official, sha, total
 from audit_i1_registries import inspect
@@ -62,20 +63,37 @@ def usage():
             'static_metadata_bytes': total(METADATA) - total(SOURCES) - total(ARCHIVES)}
 
 
-def main():
+def main(use_s01=False):
     expected = json.loads(PREFLIGHT.read_text(encoding='utf-8'))
     if (sha(PROJECT / 'Cargo.lock') != expected['lock_sha256'] or not expected['all_platform_sizes_fit']
             or available() < 3 * GIB // 2):
         raise ValueError('Lock, known official lengths or available memory cannot admit the target check')
     approved = {(row['name'], row['version']): row for row in expected['entries']}
+    special = None
+    if use_s01:
+        from i1_cargo_s01 import ARCHIVE, EVIDENCE, EXPECTED, PKG, original_files, verify_expansion
+        admission = json.loads((EVIDENCE / 'admission.json').read_text(encoding='utf-8'))
+        if admission['original_sha256'] != EXPECTED or approved[('static_vcruntime', '3.0.0')]['checksum'] != EXPECTED:
+            raise ValueError('S01 evidence or lock mismatch')
+        contents = original_files()
+        verify_expansion(EVIDENCE / 'expanded', contents)
+        special = ARCHIVE.name
     for row in approved.values():
-        if (QUARANTINE / row['file']).exists():
+        if row['file'] != special and (QUARANTINE / row['file']).exists():
             raise RuntimeError(f'Lock requires a quarantined archive: {row["file"]}')
     for directory in (PROJECT, *PROJECT.parents, CARGO_HOME):
         conf = directory if directory == CARGO_HOME else directory / '.cargo'
         if any((conf / name).exists() for name in ('config', 'config.toml')):
             raise RuntimeError(f'Unreviewed Cargo configuration: {conf}')
     ARCHIVES.mkdir(parents=True, exist_ok=True)
+    if special:
+        link = ARCHIVES / special
+        if not link.exists():
+            if raw_bytes() + 7359 > RAW_LIMIT:
+                raise RuntimeError('S01 cache link exceeds raw budget')
+            os.link(ARCHIVE, link)
+        if sha(link) != EXPECTED:
+            raise ValueError('S01 cache mismatch')
     env = child_environment()
     env.update(CARGO_HOME=str(CARGO_HOME), CARGO_REGISTRIES_CRATES_IO_PROTOCOL='sparse', CARGO_NET_OFFLINE='true')
     command = [str(PREFIX / 'bin/cargo.exe'), 'metadata', '--locked', '--offline', '--format-version', '1',
@@ -88,6 +106,10 @@ def main():
                     or current['static_metadata_bytes'] > INDEX_BUDGET - 8 * 1024**2):
                 raise RuntimeError(f'Audit space guard: {current}')
             runner = subprocess.run(command, cwd=PROJECT, env=env, capture_output=True, timeout=30)
+            if special:
+                extracted = SOURCES / SPARSE.name / PKG
+                if extracted.is_dir():
+                    verify_expansion(extracted, contents)
             if not runner.returncode:
                 rows = json.loads(runner.stdout)
                 for item in rows['packages']:
@@ -125,4 +147,6 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('--s01', action='store_true')
+    main(cli.parse_args().s01)

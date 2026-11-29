@@ -9,3 +9,5 @@
 保留 Cargo sparse 网络与离线缺项日志。通过同一官方入口补索引后完成项目候选锁，三项回退做逐项修正。全锁官方长度扫描因自动审批用量限制未执行。离线 Cargo 目标检查因 `adler2 2.0.1` 未入原包库存而退出 101。下一步完成官方包长和空间预检，再核原包、目标归属、脚本及 vendor。 [B3](../../../reports/I1/DEP-I1-001-B3.md)
 
 2026-11-29 续录。全锁 417 项长度预检重试通过。按 Cargo 目标缺项补齐 155 个可审原包，另有一包同内容的 `README.md` / `Readme.md` 检出 Windows 路径冲突，已隔离 `static_vcruntime 3.0.0` 并保留汇总与明细。npm 已用 `cache verify` 验证 27 个离线摘要。B2 五项修补候选重算仍为 19 项，待负责人批准换版。 [目标归档](../../../reports/I1/B3-cargo-target-partial.json)
+
+2026-11-29 专项执行。固定 B2 新锁 19 项并通过现场 Core 运行，两份本机进程受控退出。npm 离线安装、Vite 编译及 Chrome 五页通过。S01 特例用原包验证 Windows 原生解包后全图通过，保留冲突与许可、RustSec 各轮证据。B4 首轮证书链 PartialChain，使用嵌入中间证书与时间戳确认后 44 项双链通过。独立 PostgreSQL/SQLite 验证完成两轮。真实桌面壳构建和 T01/T02 仍未运行。 [专项索引](../../../reports/I1/DEP-I1-001-B.md)

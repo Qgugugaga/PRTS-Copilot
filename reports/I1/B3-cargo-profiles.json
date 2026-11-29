@@ -1,0 +1,66 @@
+{
+  "default_packages": 234,
+  "custom_protocol_packages": 234,
+  "default_only": [],
+  "custom_only": [],
+  "changed_features": {
+    "registry+https://github.com/rust-lang/crates.io-index#tauri@2.12.7": {
+      "default": [
+        "common-controls-v6",
+        "compression",
+        "dbus",
+        "default",
+        "dynamic-acl",
+        "tauri-runtime-wry",
+        "webkit2gtk",
+        "webview2-com",
+        "wry",
+        "x11"
+      ],
+      "custom_protocol": [
+        "common-controls-v6",
+        "compression",
+        "custom-protocol",
+        "dbus",
+        "default",
+        "dynamic-acl",
+        "tauri-runtime-wry",
+        "webkit2gtk",
+        "webview2-com",
+        "wry",
+        "x11"
+      ]
+    },
+    "registry+https://github.com/rust-lang/crates.io-index#tauri-macros@2.7.6": {
+      "default": [
+        "compression"
+      ],
+      "custom_protocol": [
+        "compression",
+        "custom-protocol"
+      ]
+    },
+    "path+file:///D:/PRTS-Copilot/apps/desktop/src-tauri#prts-copilot-desktop@0.1.0": {
+      "default": [],
+      "custom_protocol": [
+        "custom-protocol"
+      ]
+    }
+  },
+  "native_artifact_members": {
+    "webview2-com-sys@0.39.1": {
+      "arm64/WebView2Loader.dll": "a0de1844933a10c898f833771a85f0ab9a0e3c745d4715f63d2d9730f9416025",
+      "arm64/WebView2Loader.dll.lib": "d70271daa44507865ca0696cd1c1ede5e58e694eec74cb2d06e17dbbe205e9a2",
+      "arm64/WebView2LoaderStatic.lib": "4a1ca4b518337c508aa0d778b220c6e59558fce21f4fd0d79a6ea944dd9d5208",
+      "x64/WebView2Loader.dll": "86545b66cdb0603bc26b626fb9ad610cb6e71f28d468f5ea66df23b03dda96d5",
+      "x64/WebView2Loader.dll.lib": "bfc8ccaaa056be95243a5b66a827e5849d2bb39676fca4dcc2053796d8e15c6d",
+      "x64/WebView2LoaderStatic.lib": "89c6b872783b8f6c3cedbff618adb42082d455c615453ae10cfc753f1e8f25d8",
+      "x86/WebView2Loader.dll": "161dc6673084a31f64670ace8e61cb0e1b55af815b6c7c8217a0cdd8503454e2",
+      "x86/WebView2Loader.dll.lib": "a3ec0ee539d58fe72391f2e89cb814f96fab721c6d8d30953d152ea95dffad49",
+      "x86/WebView2LoaderStatic.lib": "0513f7e61304321f2d91e1851475be07e091042aa3640597e660608f72521e6c"
+    },
+    "windows_x86_64_msvc@0.52.6": {
+      "lib/windows.0.52.0.lib": "24d8cbc445955b0d48041948a3c71ce2cddb948c089b25ec7106fadd9f3efde0"
+    }
+  }
+}

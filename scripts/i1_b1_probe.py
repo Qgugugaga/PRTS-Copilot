@@ -25,7 +25,7 @@ class JobLimits(ct.Structure):
                 ('peak_process', ct.c_size_t), ('peak_job', ct.c_size_t)]
 
 
-def execute(args, label, cwd, env, *, timeout=60, guard=None):
+def execute(args, label, cwd, env, *, timeout=60, guard=None, evidence=PROBE):
     require_capacity()
     kernel = ct.WinDLL('kernel32', use_last_error=True)
     kernel.CreateJobObjectW.argtypes, kernel.CreateJobObjectW.restype = (ct.c_void_p, wt.LPCWSTR), wt.HANDLE
@@ -40,7 +40,7 @@ def execute(args, label, cwd, env, *, timeout=60, guard=None):
     limits.basic.flags = 0x2000 | 0x200  # Kill on close and cap aggregate commit.
     limits.job_limit = GIB
     status = {'argv': list(map(str, args)), 'cwd': str(cwd), 'available_min_bytes': available()}
-    log = PROBE / f'{label}.log'
+    log = evidence / f'{label}.log'
     started = time.perf_counter()
     try:
         if not kernel.SetInformationJobObject(job, 9, ct.byref(limits), ct.sizeof(limits)):
@@ -62,7 +62,7 @@ def execute(args, label, cwd, env, *, timeout=60, guard=None):
                     kernel.CloseHandle(job)
                     job = None
                     status['exit'] = child.wait(timeout=5)
-                    raise RuntimeError('B1 resource protection or command deadline reached')
+                    raise RuntimeError('Resource protection or command deadline reached')
                 time.sleep(0.03)
             status['exit'] = child.returncode
         if kernel.QueryInformationJobObject(job, 9, ct.byref(limits), ct.sizeof(limits), None):
@@ -74,7 +74,7 @@ def execute(args, label, cwd, env, *, timeout=60, guard=None):
         if job:
             kernel.CloseHandle(job)
         status['elapsed_ms'] = round(1000 * (time.perf_counter() - started), 2)
-        (PROBE / f'{label}.json').write_text(json.dumps(status, indent=2), encoding='utf-8')
+        (evidence / f'{label}.json').write_text(json.dumps(status, indent=2), encoding='utf-8')
 
 
 def main():

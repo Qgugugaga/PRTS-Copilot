@@ -1,5 +1,9 @@
 # I1-A 启动、只读审计与技术审批报告
 
+## 2026-11-29 专项收尾
+
+B1、B2、B3-NPM、B3-CARGO-S01、B4-SIGN/B4-DB 的限定实证均完成。已归档新 B2 hash lock、Core 独立实测、前端真实渲染、Windows Cargo 实际图及数据库对照。Tauri 真实构建仍待 `plist` 版权材料和执行条件审核。I1 按负责人裁决继续 IN_PROGRESS，T01/T02 正式测试仍 Not Run。 [专项索引](DEP-I1-001-B.md) · [实测矩阵](../../docs/process/I1/TEST_PLAN.md)
+
 ## 2026-11-28 分批执行增补
 
 B1 项目级 Rust 实际运行和原生链接通过。B2 安装因上游公告保持 Blocked，静态 19 wheel 及内置 SQLite 合成测试通过。Vite 8.3.7 与 Windows npm 锁完成，B3 正式安装构建待批。B4 EDB 白名单就绪，整个 PostgreSQL/Psycopg 运行实验待批。T01/T02 尚未执行，I1 IN_PROGRESS。 [B1](DEP-I1-001-B1.md) · [B2](DEP-I1-001-B2.md) · [B3](DEP-I1-001-B3.md) · [B4](DEP-I1-001-B4.md)

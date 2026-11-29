@@ -31,3 +31,22 @@ T01-F01–03 与 I1-G 增加已批准的内存观测。合计桌面宿主、可�
 |I1-A-B2-02|临时回环服务验证健康、请求校验、最小鉴权、退出与端口释放。SQLite 合成记录验证 CRUD、回滚、持久化、Alembic 迁移与恢复。|
 
 引导探针记录单独进程、命令、退出状态与资源。它们仅补齐 I1-A 兼容性证据，T01/T02 仍按正式工作站和 Core 实测。
+
+|本轮专项|验证预期|
+|---|---|
+|I1-A-B2-FIX|实际 19 wheel 锁、隔离安装、pip check、原生扩展、回环 ASGI 生命周期及迁移恢复。|
+|I1-B-NPM|精确离线锁、禁 lifecycle、TypeScript、Vite 静态构建及 127.0.0.1 独立前端预览。|
+|I1-A-B3-S01|固定原包的两份同内容 README 合并，其他路径规则有效；校验源码和锁的差异；第三方编译不执行。|
+|I1-A-B4-SIGN|复核白名单 1,178 个 SHA256；核 44 个 PE 的签名、证书链及时间戳；异常或未签名转专项处置。|
+
+## 2026-11-29 实际专项矩阵
+
+|测试|状态|证据|
+|---|---|---|
+|I1-A-B2-FIX|Pass|19 wheel、pip check、原生插件、9 次回环请求和 SQLite 迁移/恢复。 [B2](../../../reports/I1/DEP-I1-001-B2.md)|
+|I1-B-NPM|Pass|离线安装、实际类型检查与静态构建，真实 Chrome 渲染 5 页。 [B3](../../../reports/I1/DEP-I1-001-B3.md)|
+|I1-A-B3-S01|Pass|等值 README 例外、原包/原锁不变、实际全目标离线解析。 [执行证据](../../../reports/I1/B3-CARGO-S01-evidence.json)|
+|I1-A-B4-SIGN|Pass|1,178 SHA256、44 双链及 RFC3161，独立网络撤销查询 Not Run。 [签名](../../../reports/I1/B4-authenticode-evidence.json)|
+|I1-A-B4-DB|Pass|本机 SCRAM、pure 驱动、三档，客户端异常及 PostgreSQL 无客户连接时的受控停机恢复。 [ADR](../../../reports/I1/DB-ADR.md)|
+|I1-C/D 限定探针|Pass|两次真实 Core 启停，11 个请求及轮换，完整桌面管理未集成。 [运行数据](../../../reports/I1/B2-install-run.json)|
+|T01/T02 正式产品|Not Run|真实 Tauri EXE、完整生命周期、设置、诊断及存储集成待执行。|

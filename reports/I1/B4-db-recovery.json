@@ -1,0 +1,16 @@
+{
+  "recovery": {
+    "quiescent_checkpoint": true,
+    "immediate_exit": 0,
+    "logical_hash_preserved": true
+  },
+  "server_log_excerpt": [
+    "2026-11-29 13:24:48.449 CST [19852] LOG:  received immediate shutdown request",
+    "2026-11-29 13:24:49.713 CST [13084] LOG:  database system was not properly shut down; automatic recovery in progress",
+    "2026-11-29 13:24:49.716 CST [13084] LOG:  redo done at 0/218F4C0 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s"
+  ],
+  "logical_sha256": "45f67cd27c09ca8ae14d208318c32224397522b7a72d3bc3ea86636d6891efdd",
+  "port_released": true,
+  "raw_results_sha256": "af09718709715ede4b773eb35d654539c8b643dc95e5572ef32fb6c631fb5dab",
+  "scope_total_bytes": 377148355
+}
