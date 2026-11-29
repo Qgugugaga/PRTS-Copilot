@@ -25,7 +25,7 @@ class JobLimits(ct.Structure):
                 ('peak_process', ct.c_size_t), ('peak_job', ct.c_size_t)]
 
 
-def execute(args, label, cwd, env, *, timeout=60, guard=None, evidence=PROBE):
+def execute(args, label, cwd, env, *, timeout=60, guard=None, evidence=PROBE, job_commit_limit=GIB):
     require_capacity()
     kernel = ct.WinDLL('kernel32', use_last_error=True)
     kernel.CreateJobObjectW.argtypes, kernel.CreateJobObjectW.restype = (ct.c_void_p, wt.LPCWSTR), wt.HANDLE
@@ -38,7 +38,7 @@ def execute(args, label, cwd, env, *, timeout=60, guard=None, evidence=PROBE):
         raise ct.WinError(ct.get_last_error())
     limits = JobLimits()
     limits.basic.flags = 0x2000 | 0x200  # Kill on close and cap aggregate commit.
-    limits.job_limit = GIB
+    limits.job_limit = job_commit_limit
     status = {'argv': list(map(str, args)), 'cwd': str(cwd), 'available_min_bytes': available()}
     log = evidence / f'{label}.log'
     started = time.perf_counter()

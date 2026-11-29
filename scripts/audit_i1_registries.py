@@ -14,6 +14,7 @@ from urllib.request import Request
 from audit_i1_native import archive_path
 from audit_i1_python import METADATA, ORIGINALS, RAW_LIMIT, open_official, total, write_new
 from i1_pe_static import summarize_pe
+from i1_license_paths import is_notice_path
 
 NPM = 'registry.npmjs.org'
 INDEX = 'index.crates.io'
@@ -136,7 +137,7 @@ def inspect(path, kind):
                 if len(raw) > 1024**2:
                     raise ValueError('Unexpected large package manifest')
                 manifest = json.loads(raw) if kind=='npm' else tomllib.loads(raw.decode())
-            if row.isfile() and leaf.lower().startswith(('license','notice','copying','copyright')) and row.size <= 1024**2:
+            if row.isfile() and is_notice_path(name) and row.size <= 1024**2:
                 with archive.extractfile(row) as stream:
                     notices[name] = hashlib.file_digest(stream, 'sha256').hexdigest()
             if row.isfile() and leaf.endswith(('.node','.dll')) and row.size <= 32*1024**2:

@@ -64,5 +64,6 @@ def main(action):
 
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('action', choices=('install', 'build', 'workbench', 'workbench-retest', 'preview-build'))
+    cli.add_argument('action', choices=('install', 'build', 'workbench', 'workbench-retest', 'preview-build',
+                                       'desktop-shell', 'desktop-core'))
     main(cli.parse_args().action)

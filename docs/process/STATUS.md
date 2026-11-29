@@ -1,7 +1,7 @@
 # 项目状态
 
-更新日期 2026-11-29（Asia/Shanghai）。V0.6，正式文档 1.1，执行规范 1.2。I0 **ACCEPTED**，I1 **IN_PROGRESS**，I2–I7 **NOT_STARTED**。
-I0 结项 `6af7942`、标签 `inc-00-accepted`。I1 分批审批下 B2 已实际通过，I1-B 工作台前端以及 I1-C/D 独立回环 Core 已取得专项实测。B3-CARGO-S01 已解阻，完整 Tauri 执行待审批。B4 PostgreSQL/Psycopg 与 SQLite 本机对照通过，正式集成及 T01/T02 未运行。 [I0 结项](../../reports/I0/CLOSEOUT.md) · [分批索引](../../reports/I1/DEP-I1-001-B.md)
+更新日期 2026-11-30（Asia/Shanghai）。V0.6，正式文档 1.1，执行规范 1.2。I0 **ACCEPTED**，I1 **IN_PROGRESS**，I2–I7 **NOT_STARTED**。
+I0 结项 `6af7942`、标签 `inc-00-accepted`。I1 的固定 Windows 桌面 EXE 已离线构建，实测 WebView2 五页和版本，在正式宿主上观察到鉴权 Core 降级。分块限制与轮换有独立通过证据，I0 的 42 项离线回归实际通过。下一步为 PostgreSQL 正式持久化、配置/日志/资源保护、完整 T01/T02、10 次启停和 30 分钟稳定性。 [I0 结项](../../reports/I0/CLOSEOUT.md) · [当前测试报告](../../reports/I1/test_report_0001.md)
 
 ## 恢复入口与授权
 

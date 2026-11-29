@@ -18,6 +18,7 @@ from pip._vendor.packaging.specifiers import SpecifierSet
 from pip._vendor.packaging.tags import compatible_tags, cpython_tags
 from pip._vendor.packaging.utils import canonicalize_name, parse_wheel_filename
 from i1_pe_static import summarize_pe
+from i1_license_paths import is_notice_path
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / '.cache/i1/DEP-I1-001'
@@ -223,8 +224,7 @@ def inspect_wheel(path, entry):
             if name.lower().endswith(('.dll', '.pyd', '.exe')):
                 with archive.open(member) as native:
                     natives.append({'name': name, **summarize_pe(native, member.file_size)})
-            leaf = PurePosixPath(name).name.lower()
-            if not member.is_dir() and leaf.startswith(('license', 'notice', 'copying', 'copyright')) and member.file_size <= 2**20:
+            if not member.is_dir() and is_notice_path(name) and member.file_size <= 2**20:
                 with archive.open(member) as text:
                     notices[name] = hashlib.file_digest(text, 'sha256').hexdigest()
     return {'file': path.name, 'actual_bytes': path.stat().st_size, 'actual_sha256': sha(path),

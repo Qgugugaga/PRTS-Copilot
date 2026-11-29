@@ -2,6 +2,8 @@
 
 2026-11-29（Asia/Shanghai）。**建议保持 PostgreSQL 为主库候选，SQLite 为轻量候选。** 是否改变产品架构仍由负责人裁决。
 
+同日正式裁决 **APPROVED**。PostgreSQL 是 I1 主库。SQLite 是独立轻量候选及适用的本地缓存。以下保留决策前的原始业务规模、内存对象差异和样本量限制。执行现有 T02-E 正式测试后另记持久化集成证据。
+
 固定 EDB 17.12-2 的 ZIP、白名单 1,178 项及 44 个 PE 完成原始 SHA256 与 Authenticode 验证。初次独立证书链因缺中间证书返回 `PartialChain`。随后读取 PE 内嵌 PKCS#7 证书与 RFC3161 时间戳，按签名时间复建，44 个签名者链和时间戳链均通过。独立联网撤销查询未执行。项目隔离地部署 85,048,956 B，使用 `Psycopg 3.3.4` pure 与固定 `tzdata` 执行连接，实际 libpq 与两项 OpenSSL DLL 均加载自指定 D 盘，哈希匹配。 [签名](B4-authenticode-evidence.json) · [驱动](B4-driver-evidence.json)
 
 前两轮使用相同逻辑表与三档合成数据（100、1,000、10,000）。PostgreSQL 仅监听 `127.0.0.1`，SCRAM 管理与普通角色分离，关闭时释放端口。SQLite 使用 WAL 和 `synchronous=FULL`。PostgreSQL 保持 `fsync`、`synchronous_commit`、`full_page_writes`。两者完成增删改查、索引、批量提交、显式回滚、两个读者与一个写者并行、Schema 迁移、重启或重开、备份及实际恢复。第二轮让独立客户端在一个未提交更新中退出，双方均恢复原逻辑哈希。 [原始测量](B4-db-comparison.json)

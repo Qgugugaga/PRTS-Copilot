@@ -1,0 +1,7 @@
+{
+  "identifier": "workbench",
+  "description": "The bundled workbench can read its version and Core health state.",
+  "local": true,
+  "windows": ["main"],
+  "permissions": ["allow-app-version", "allow-core-status"]
+}

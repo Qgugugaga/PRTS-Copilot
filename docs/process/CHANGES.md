@@ -80,3 +80,7 @@ Vite 8.0.12 官方安全公告触发该对象的安装准备门禁。建议以 8
 2026-11-29 续录。B3 待裁决 `static_vcruntime 3.0.0` 归档路径冲突处理方案。首选官方修正发行包。若需要对当前包采用例外，须限定原包 SHA256、两项相同 README 内容和项目隔离验证范围，保留对其他冲突的既有拒绝检查。以上尚未批准。 [路径证据](../../reports/I1/B3-cargo-target-partial.json)
 
 2026-11-29，负责人通过《PRTS Copilot — B2安全修补、B3分项实施及B4数据库专项审批指令》认可 B1，批准 B2 五项换版和条件离线安装、B3(NPM/S01)限定分项、B4 签名及门禁通过后的本机数据库实验。Psycopg pure 本机 LGPL 使用亦获批准。前端与 Core 的本机工作范围按该指令分别生效。正式 Tauri 第三方构建、正式签收、架构变更及后续产品增量继续待审。 [执行报告](../../reports/I1/DEP-I1-001-B.md)
+
+## DEP-I1-001 B3-TAURI 正式裁决
+
+2026-11-29，负责人通过《PRTS Copilot — I1 正式桌面构建与基础框架集成指令》认可 B2、B3-NPM、B3-CARGO-S01、B4 的专项证据。B3-TAURI 为 **APPROVED_WITH_CONDITIONS**。固定依赖、许可、执行范围和资源准入后允许受沙箱保护的离线 debug 构建，最多一套 4 GiB，无安装包。允许继续 I1-B–G，保留 T01/T02 正式验收及后续增量门禁。接受 chrono、safemem 的两项维护通告对应精确版本，ADR-I1-005 同时生效。 [执行范围](../../reports/I1/B3-execution-review.md)

@@ -12,12 +12,12 @@ import sys
 CORE = Path(__file__).resolve().parents[1] / 'services/core/prts_core.py'
 
 
-def request(port, path, token=None, headers=None):
+def request(port, path, token=None, headers=None, *, chunks=None):
     headers = dict(headers or {})
     if token:
         headers['Authorization'] = f'Bearer {token}'
     with closing(http.client.HTTPConnection('127.0.0.1', port, timeout=3)) as conn:
-        conn.request('GET', path, headers=headers)
+        conn.request('GET', path, headers=headers, body=chunks, encode_chunked=chunks is not None)
         response = conn.getresponse()
         return response.status, json.loads(response.read())
 
@@ -46,6 +46,11 @@ def session(previous=None):
             assert request(port, '/api/v1/health', token, {'Host': 'other.invalid'})[0] == 403
             if previous:
                 assert request(port, '/api/v1/health', previous)[0] == 401
+                # The HTTP client emits Transfer-Encoding: chunked and no Content-Length.
+                exact = [b'x' * 32768, b'y' * 32768]
+                assert request(port, '/api/v1/health', token, chunks=exact)[0] == 200
+                oversized, payload = request(port, '/api/v1/health', token, chunks=[*exact, b'z'])
+                assert oversized == 413 and payload['code'] == 'request_too_large'
         finally:
             child.stdin.close()
             try:
@@ -63,4 +68,4 @@ def session(previous=None):
 if __name__ == '__main__':
     last, first = session()
     _, second = session(last)
-    print(json.dumps({'sessions': [first, second], 'checks': 11}, indent=2))
+    print(json.dumps({'sessions': [first, second], 'checks': 13}, indent=2))

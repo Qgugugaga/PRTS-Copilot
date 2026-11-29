@@ -13,6 +13,7 @@ import zipfile
 
 from audit_i1_python import CACHE, METADATA, ORIGINALS, RAW_LIMIT, open_official, sha, total, write_new
 from i1_pe_static import summarize_pe
+from i1_license_paths import is_notice_path
 
 RUST = 'static.rust-lang.org'
 EDB = 'get.enterprisedb.com'
@@ -88,7 +89,7 @@ def download(records):
 
 
 def selected_notice(name):
-    return PurePosixPath(name).name.lower().startswith(('license', 'notice', 'copying', 'copyright'))
+    return is_notice_path(name)
 
 
 def evidence_for_zip(path):
