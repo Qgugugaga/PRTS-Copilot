@@ -90,3 +90,7 @@ Windows OCR整卡2/5、同图名称带校准5/5说明裁剪值得研究，不证
 ## ADR-I1-003 复核 Python 安全闭包
 
 2026-11-28，发现 FastAPI 0.128.8 所允许的 Starlette 版本与上游修复要求冲突。同期确认 AnyIO、idna 和 Mako 的受影响旧版本。停止该锁安装准备，保持原始静态结果。提议五个具体版本修复并复用其余候选。既有 SQLite 测试用于合成数据、事务、持久化与恢复证据。采用与运行 B4 数据库另审。 [B2](../../reports/I1/DEP-I1-001-B2.md)
+
+## ADR-I1-004 Windows Cargo 归档路径门禁
+
+2026-11-29，项目候选锁的上游 checksum 与文件长度预检通过。155 个 Windows 目标原包已审。`tauri-build 2.7.6` 引入 `static_vcruntime = "3.0"`，官方 3.0.0 的两个 README 在 Windows 上冲突，原包单独保管。保留原锁与上游归档，等待正式兼容修正版或负责人批准针对该单包的限定处理。完整目标图、vendor 与执行审批保持 Blocked。 [B3](../../reports/I1/DEP-I1-001-B3.md)

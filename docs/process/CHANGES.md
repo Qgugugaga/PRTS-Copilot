@@ -76,3 +76,5 @@ Vite 8.0.12 官方安全公告触发该对象的安装准备门禁。建议以 8
 - **B2 APPROVED_WITH_CONDITIONS**。限定 256 MiB、既有 CPython 3.14.0、非 PostgreSQL 驱动隔离基础栈、SQLite 合成库和临时回环兼容性探针。发现旧锁存在四个受影响包，候选替换范围单独待裁决。 [B2](../../reports/I1/DEP-I1-001-B2.md)
 - **B3 PENDING_USER_APPROVAL**。完整桌面依赖安装、第三方编译和正式 Tauri 构建待批。 [B3](../../reports/I1/DEP-I1-001-B3.md)
 - **B4 PENDING_USER_APPROVAL**。PostgreSQL 签名审计与部署、运行、Psycopg pure 本机采用独立审批。设计保持 PostgreSQL 主库候选、SQLite 轻量候选。 [B4](../../reports/I1/DEP-I1-001-B4.md)
+
+2026-11-29 续录。B3 待裁决 `static_vcruntime 3.0.0` 归档路径冲突处理方案。首选官方修正发行包。若需要对当前包采用例外，须限定原包 SHA256、两项相同 README 内容和项目隔离验证范围，保留对其他冲突的既有拒绝检查。以上尚未批准。 [路径证据](../../reports/I1/B3-cargo-target-partial.json)

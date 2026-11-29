@@ -6,7 +6,7 @@ import subprocess
 import sys
 import time
 
-from audit_i1_python import (DIRECT, METADATA, ORIGINALS, PYTHON, Requirement, ROOT, SpecifierSet, TAGS,
+from audit_i1_python import (DEPS, DIRECT, METADATA, ORIGINALS, PYTHON, Requirement, ROOT, SpecifierSet, TAGS,
                              active_graph, inspect_wheel, parse_wheel_filename, sha)
 from i1_bootstrap_rust import GIB, available
 
@@ -101,12 +101,34 @@ def sqlite_baseline(directory):
     print(json.dumps(report, indent=2))
 
 
+def review_fix_candidate():
+    original = json.loads((METADATA / 'pypi-lock.json').read_text(encoding='utf-8'))
+    updates = json.loads((METADATA / 'b2-fix-candidate-metadata.json').read_text(encoding='utf-8'))
+    fixed = {'fastapi': '0.140.0', 'starlette': '1.3.1', 'anyio': '4.14.2', 'idna': '3.15', 'mako': '1.3.12'}
+    selected = {row['name']: row for row in updates if fixed.get(row['name']) == row['version']}
+    if selected.keys() != fixed.keys():
+        raise ValueError('Missing official metadata for the proposed remediation')
+    packages = original['selected']
+    for name, row in selected.items():
+        if row.get('vulnerabilities') or not SpecifierSet(row['requires_python']).contains(PYTHON):
+            raise ValueError(f'Proposed version lacks clean metadata: {name}')
+        packages[name] = row
+    versions = DIRECT | DEPS | fixed
+    roots = [Requirement(f'{name}=={versions[name]}') for name in DIRECT if name != 'psycopg']
+    graph = active_graph(packages, roots, versions)
+    print(json.dumps({'status': 'metadata only; proposed versions require approval',
+                      'count': len(graph), 'versions': {name: versions[name] for name in graph},
+                      'graph': graph}, indent=2))
+
+
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('step', choices=('audit', 'sqlite'))
+    p.add_argument('step', choices=('audit', 'sqlite', 'review-fix-candidate'))
     args = p.parse_args()
     WORK.mkdir(parents=True, exist_ok=True)
     if args.step == 'audit':
         audit()
-    else:
+    elif args.step == 'sqlite':
         sqlite_baseline(WORK / 'sqlite')
+    else:
+        review_fix_candidate()

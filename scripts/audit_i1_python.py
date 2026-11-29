@@ -101,8 +101,9 @@ def query(name, version):
     }
 
 
-def active_graph(candidates, roots):
-    versions = DIRECT | DEPS
+def active_graph(candidates, roots, versions=None):
+    if versions is None:
+        versions = DIRECT | DEPS
     stack = list(roots)
     graph = {}
     while stack:
