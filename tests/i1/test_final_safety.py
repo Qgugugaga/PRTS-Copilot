@@ -7,6 +7,7 @@ import sys
 import tempfile
 from threading import Event
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'services/core'))
@@ -43,6 +44,22 @@ def credential_dacl(path):
 
 
 class ProtectedCredentialsTest(unittest.TestCase):
+    def test_existing_acl_can_be_tightened_without_changing_bytes(self):
+        with tempfile.TemporaryDirectory(dir=ROOT / '.cache/i1') as test:
+            directory = Path(test)
+            old = directory / 'credentials.dpapi'
+            old.write_bytes(b'legacy synthetic opaque bytes')
+            before = old.read_bytes()
+            self.assertFalse(credential_dacl(old).startswith('D:P'))
+            sid = current_user_sid()
+            owner_only(directory, sid, directory=True)
+            owner_only(old, sid)
+            self.assertEqual(old.read_bytes(), before)
+            acl = credential_dacl(old)
+            self.assertTrue(acl.startswith('D:P'))
+            self.assertEqual(acl.count('('), 1)
+            self.assertIn(f'(A;;FA;;;{sid})', acl)
+
     def test_roundtrip_and_corruption_preserves_existing_database(self):
         with tempfile.TemporaryDirectory(dir=ROOT / '.cache/i1') as test:
             directory = Path(test)
@@ -115,8 +132,84 @@ class ShutdownOrderingTest(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(storage.clean_close)
         self.assertEqual(calls, ['write_finished', 'database_closed'])
 
+    async def test_simulated_available_memory_delays_start_and_recovery(self):
+        gib = 1024**3
+        memory = 5 * gib // 4
+        starts = []
+
+        class ResourceFixture:
+            def __init__(self, _root, _runtime):
+                pass
+
+            def start(self, _version):
+                starts.append('database_started')
+
+            def read(self):
+                return None
+
+            def close(self):
+                pass
+
+        storage = prts_core.ManagedStorage(ROOT)
+
+        async def until_ready(expected, timeout):
+            deadline = asyncio.get_running_loop().time() + timeout
+            while storage.ready != expected and asyncio.get_running_loop().time() < deadline:
+                await asyncio.sleep(.03)
+            self.assertEqual(storage.ready, expected)
+
+        with patch('postgres_runtime.Postgres', ResourceFixture), patch(
+                'postgres_runtime.available_memory', side_effect=lambda: memory):
+            worker = asyncio.create_task(storage.run())
+            try:
+                await asyncio.sleep(1.1)
+                self.assertFalse(starts)
+                memory = 2 * gib
+                await until_ready(True, 2)
+                memory = gib - 1
+                await until_ready(False, 2)
+                with self.assertRaises(RuntimeError):
+                    await storage.operation('write', 0, True)
+                memory = 3 * gib // 2
+                await asyncio.sleep(14)
+                self.assertFalse(storage.ready)
+                await until_ready(True, 3)
+                self.assertEqual(starts, ['database_started'])
+            finally:
+                storage.request_stop()
+                await worker
+                await storage.close()
+
 
 class DiagnosticLogTest(unittest.TestCase):
+    def test_rotating_log_retains_only_configured_generations(self):
+        logger = prts_core.LOG
+        prior = logger.level, logger.propagate, prts_core.LOG_WRITABLE
+        with tempfile.TemporaryDirectory(dir=ROOT / '.cache/i1') as test:
+            path = Path(test)
+            prts_core.runtime_logging(path, path)
+            handler = logger.handlers[-1]
+            try:
+                limit = 5 * 1024**2
+                self.assertEqual((handler.maxBytes, handler.backupCount), (limit, 3))
+                record = json.dumps({'code': 'synthetic_rotation', 'fixture_padding': '0' * 1024**2})
+                for _ in range(18):
+                    logger.info(record)
+                names = ['core.jsonl', *(f'core.jsonl.{i}' for i in range(1, 4))]
+                files = path.joinpath('logs')
+                self.assertCountEqual([item.name for item in files.iterdir()], names)
+                for name in names:
+                    item = files / name
+                    self.assertLess(item.stat().st_size, limit)
+                    with item.open(encoding='utf-8') as lines:
+                        self.assertEqual(json.loads(next(lines))['code'], 'synthetic_rotation')
+            finally:
+                logger.removeHandler(handler)
+                handler.close()
+                logger.setLevel(prior[0])
+                logger.propagate = prior[1]
+                prts_core.LOG_WRITABLE = prior[2]
+
     def test_unavailable_log_directory_keeps_bounded_diagnostics(self):
         with tempfile.TemporaryDirectory(dir=ROOT / '.cache/i1') as test:
             root = Path(test)

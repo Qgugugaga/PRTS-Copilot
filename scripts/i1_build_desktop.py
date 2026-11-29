@@ -30,7 +30,7 @@ def live_bytes(directory):
     return size
 
 
-def main(run):
+def main(run, clean_target=False):
     report = json.loads((REPORTS / 'B3-desktop-inputs.json').read_text(encoding='utf-8'))
     if not (REPORTS / 'B3-execution-review.md').is_file() or sha(PROJECT / 'Cargo.lock') != LOCK:
         raise ValueError('The fixed desktop execution review and Cargo lock are required')
@@ -55,8 +55,11 @@ def main(run):
     OUTPUT.mkdir(parents=True, exist_ok=True)
     tmp = OUTPUT / 'tmp'
     tmp.mkdir(exist_ok=True)
+    target_dir = OUTPUT / ('clean-target' if clean_target else 'target')
+    if clean_target and target_dir.exists():
+        raise ValueError('The independent target must not already exist')
     env = child_environment()
-    env.update(CARGO_HOME=str(CARGO_HOME), CARGO_TARGET_DIR=str(OUTPUT / 'target'),
+    env.update(CARGO_HOME=str(CARGO_HOME), CARGO_TARGET_DIR=str(target_dir),
                TEMP=str(tmp), TMP=str(tmp), CARGO_REGISTRIES_CRATES_IO_PROTOCOL='sparse',
                CARGO_NET_OFFLINE='true', CARGO_BUILD_JOBS='1', CARGO_INCREMENTAL='0',
                CARGO_PROFILE_DEV_DEBUG='0', RUSTC=str(PREFIX / 'bin/rustc.exe'),
@@ -80,6 +83,8 @@ def main(run):
 
     if initial_bytes >= LIMIT:
         raise RuntimeError('No budget remains in the existing desktop build directory')
+    if clean_target and initial_bytes + total(OUTPUT / 'target') + 256 * 1024**2 >= LIMIT:
+        raise RuntimeError('The measured first target plus transient reserve exceeds the build budget')
     config = {'input_sha256': {str(p.relative_to(ROOT)): sha(p) for p in static + local}, 'env': env,
               'source_commit': subprocess.check_output(
                   ['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
@@ -92,7 +97,7 @@ def main(run):
                 job_commit_limit=5 * GIB // 2)
     finally:
         (OUTPUT / f'{label}-size.txt').write_text(str(total(OUTPUT) + total(generated)), encoding='ascii')
-    exe = OUTPUT / 'target' / TARGET / 'debug/prts-copilot.exe'
+    exe = target_dir / TARGET / 'debug/prts-copilot.exe'
     result = pe(exe)
     (OUTPUT / f'{label}-exe.json').write_text(json.dumps(result, indent=2), encoding='utf-8')
     print(json.dumps(result, indent=2))
@@ -101,4 +106,6 @@ def main(run):
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('run', type=int, choices=range(1, 100), metavar='RUN_NUMBER')
-    main(cli.parse_args().run)
+    cli.add_argument('--clean-target', action='store_true')
+    options = cli.parse_args()
+    main(options.run, options.clean_target)

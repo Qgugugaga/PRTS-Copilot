@@ -58,9 +58,9 @@ class CoreLog(RotatingFileHandler):
         record_event('log_write_failed', 'warning')
 
 
-def runtime_logging(root):
+def runtime_logging(root, runtime=None):
     global LOG_WRITABLE
-    folder = root / 'logs/i1'
+    folder = runtime / 'logs' if runtime else root / 'logs/i1'
     try:
         folder.mkdir(parents=True, exist_ok=True)
         handler = CoreLog(folder / 'core.jsonl', maxBytes=5 * 1024**2, backupCount=3, encoding='utf-8')
@@ -75,8 +75,9 @@ def runtime_logging(root):
 
 
 class ManagedStorage:
-    def __init__(self, root):
+    def __init__(self, root, runtime=None):
         self.root = root
+        self.runtime = runtime
         self.database = None
         self.ready = False
         self.stop = asyncio.Event()
@@ -130,7 +131,7 @@ class ManagedStorage:
                              and (retry_at == 0 or now - available_since >= 15))
                 if self.database is None and recovered and attempts < 2:
                     attempts += 1
-                    database = await asyncio.to_thread(Postgres, self.root)
+                    database = await asyncio.to_thread(Postgres, self.root, self.runtime)
                     self.database = database
                     await asyncio.to_thread(database.start, APPLICATION_VERSION)
                     self.ready = not self.stop.is_set()
@@ -333,13 +334,13 @@ class CoreServer(Server):
                               'port': self.port}), flush=True)
 
 
-async def run(token: bytes, root=None):
+async def run(token: bytes, root=None, runtime=None):
     with closing(socket.socket()) as listener:
         listener.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
         listener.bind(('127.0.0.1', 0))
         listener.listen()
         port = listener.getsockname()[1]
-        storage = ManagedStorage(root) if root else None
+        storage = ManagedStorage(root, runtime) if root else None
         config = Config(create_app(token, port, storage),
                         proxy_headers=False, ws='none', lifespan='on',
                         access_log=False, log_level='warning', timeout_graceful_shutdown=5)
@@ -379,14 +380,19 @@ def main():
     if TOKEN_BYTES.fullmatch(token) is None:
         raise SystemExit('Invalid local session handshake')
     root = None
-    if sys.argv[1:] == ['--postgres']:
+    runtime = None
+    if sys.argv[1:] in (['--postgres'], ['--postgres-validation']):
         project = Path(__file__).resolve().parents[2]
         sys.path.insert(0, str(Path(__file__).resolve().parent))
-        runtime_logging(project)
         root = project
+        if sys.argv[1:] == ['--postgres-validation']:
+            runtime = project / '.cache/i1/b4-benchmark-final-01'
+            if runtime.resolve(strict=True) != runtime or (runtime / 'validation.txt').read_bytes() != b'REVIEW-I1-0003\n':
+                raise SystemExit('Missing fixed I1 validation workspace')
+        runtime_logging(project, runtime)
     elif sys.argv[1:]:
         raise SystemExit('Unsupported Core invocation')
-    asyncio.run(run(token, root))
+    asyncio.run(run(token, root, runtime))
 
 
 if __name__ == '__main__':

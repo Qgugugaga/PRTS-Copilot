@@ -4,15 +4,15 @@
 
 ## 当前恢复入口
 
-- **REVIEW-I1-0002** 已执行至容量门禁。ChatGPT 指令提交 `68c9a70242b0c1ac42133aded24710c599274c1f`，审查基线 `9d55e51d541f4e208ecb4fc9e577c8425daf16ca`。本地构建源码 `48a7587f670c5e5ef0b29536881b46b90aa83c6a`。发布提交由公开 main 的提交说明记录本地哈希。 [当前指令](../../prompts/NEXT_STEP.md) · [交接流程](GITHUB_HANDOFF.md)
-- 已证实旧实机正常关闭与端口释放。新版离线构建通过，I1 专项 6 项和独立 Core 20 项通过，I0 离线 42/42 通过。 [报告 0003](../../reports/I1/test_report_0003.md) · [正式矩阵](I1/GATE_REVIEW.md)
-- B4 实验预算仅剩 25.65 MiB。待批准增至 640 MiB。解阻后以单独空白隔离实例补候选的真实设置、生命周期、安全和恢复，执行 10 次启停及 30 分钟稳定性。 [结项草案](I1/CLOSEOUT_DRAFT.md)
+- **REVIEW-I1-0003**。ChatGPT 指令提交 `c5f48854ecc69bee1a275aa5b02f08e97f475f43`，审查基线 `337902ef875a310f528ab0678090df84ecc6bcec`。本地冻结构建源码 `2d6ee403d15f546398ad2ed0c929a90a79c0230e`。发布提交的说明映射本地交付哈希。 [当前指令](../../prompts/NEXT_STEP.md) · [交接流程](GITHUB_HANDOFF.md)
+- B4 累计 640 MiB 已获批准，全量实测约 610.2 MiB。第 14 号开发版通过在途事务排空、10/10 启停、1,800.172 秒连续 READY、GUI 保存与重启、隔离备份、Core 异常和 PostgreSQL 故障恢复。保留首次 PostgreSQL 探针 Fail。I1 专项 9/9、独立 Core 20 项、I0 离线 42/42。第 15 号独立清洁构建与冒烟通过，二进制哈希有差异。 [报告 0004](../../reports/I1/test_report_0004.md) · [正式矩阵](I1/GATE_REVIEW.md) · [结项草案](I1/CLOSEOUT_DRAFT.md)
+- 正式存量 DPAPI 文件 ACL 只读复核，收紧操作待负责人批准。剩余最小门禁含受控断网与多 DPI、异常启动和无响应、完整 IPC 安全负例、持久化保护及异路径恢复、实机资源压力。状态仍 BLOCKED，保留正式签收及 I2 授权机制。下一轮等 ChatGPT 更新交接指令。
 
 ## 历史恢复点与授权
 
 I1 最新进度见 [报告 0002](../../reports/I1/test_report_0002.md)。真实桌面 Core 和 PostgreSQL READY，独立验证通过迁移、事务、权限及备份恢复。停止桌面操作时未完成正常停库验证或完整 T01/T02。GitHub 公开仓库使用独立脱敏提交历史。 [公开研发仓库](https://github.com/Qgugugaga/PRTS-Copilot)
 
-每次恢复先读根 AGENTS.md、五份 V0.6 正式文档、I0 执行提示词、本文件、I0/PLAN.md、报告 0013、I0/GATE_DRAFT.md、I0/CR-I0-004_TRACE.md、oss_survey.md，再检查 Git 与代码。全项目流程见 I0/WORKFLOW.md。
+I0 恢复资料包括五份 V0.6 正式文档、I0 执行提示词、I0/PLAN.md、报告 0013、I0/GATE_DRAFT.md、I0/CR-I0-004_TRACE.md、oss_survey.md。全项目流程见 I0/WORKFLOW.md。当前会话按顶部交接入口恢复。
 用户本日更新两份指令并要求“更新任务并继续…分别按照对应的流程去找开源项目，不要重复造轮子”。根与prototypes下两组指令副本哈希分别一致，原样保留。
 已批准：I0、有限公开资料调查、仓库内低风险实现/测试；可见雷电窗口只读短采集及少量本地保存，private/i0≤2GiB、无上传/无Git。用户已还原窗口、确认主界面与商店，并完成首张5卡人工标注。
 2026-11-27 DEP-I0-001下载与DEP-I0-002隔离本地实验均已批准完成。额外依赖和模型、ADB连接/设置、scrcpy、全局修改或发布需另批。可见画面采集沿用现有授权，游戏由用户操作。

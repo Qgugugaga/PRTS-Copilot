@@ -40,7 +40,7 @@ pub enum Call {
 }
 
 impl Supervisor {
-    pub fn start(project: PathBuf) -> io::Result<Self> {
+    pub fn start(project: PathBuf, validation: bool) -> io::Result<Self> {
         let state = Arc::new(Mutex::new("STARTING"));
         let (stop, signal) = mpsc::channel();
         let shared = state.clone();
@@ -48,7 +48,7 @@ impl Supervisor {
         let route = session.clone();
         let worker = thread::Builder::new()
             .name("core-supervisor".into())
-            .spawn(move || supervise(&project, &shared, &route, &signal))?;
+            .spawn(move || supervise(&project, validation, &shared, &route, &signal))?;
         Ok(Self { state, session, stop, worker: Mutex::new(Some(worker)) })
     }
 
@@ -105,14 +105,14 @@ fn stop_requested(signal: &Receiver<()>) -> bool {
     signal.try_recv() != Err(TryRecvError::Empty)
 }
 
-fn supervise(project: &Path, state: &Mutex<&'static str>, route: &Mutex<Option<Session>>, signal: &Receiver<()>) {
+fn supervise(project: &Path, validation: bool, state: &Mutex<&'static str>, route: &Mutex<Option<Session>>, signal: &Receiver<()>) {
     for _ in 0..=2 {
         if stop_requested(signal) {
             update(state, "STOPPED");
             return;
         }
         update(state, "STARTING");
-        match Core::start(project) {
+        match Core::start(project, validation) {
             Ok(mut core) => {
                 let outcome = core.run(state, route, signal);
                 if outcome.is_ok() {
@@ -150,10 +150,14 @@ struct Core {
 }
 
 impl Core {
-    fn start(project: &Path) -> io::Result<Self> {
+    fn start(project: &Path, validation: bool) -> io::Result<Self> {
         let python = project.join(".venv-i1-core/Scripts/python.exe");
         let script = project.join("services/core/prts_core.py");
-        let temp = project.join("data/i1/core-tmp");
+        let temp = project.join(if validation {
+            ".cache/i1/b4-benchmark-final-01/core-tmp"
+        } else {
+            "data/i1/core-tmp"
+        });
         for input in [&python, &script] {
             if !input.is_file() || input.is_symlink() {
                 return Err(io::Error::other("Core runtime is missing"));
@@ -166,7 +170,7 @@ impl Core {
             .current_dir(project.join("services/core"))
             .args(["-I", "-B", "-u"])
             .arg(script)
-            .arg("--postgres")
+            .arg(if validation { "--postgres-validation" } else { "--postgres" })
             .env_clear()
             .envs(std::env::vars_os().filter(|(key, _)| key.eq_ignore_ascii_case("SystemRoot")))
             .env("TEMP", &temp)
