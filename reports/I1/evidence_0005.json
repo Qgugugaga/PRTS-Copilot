@@ -1,0 +1,291 @@
+{
+  "review": "REVIEW-I1-0004",
+  "runtime_source": "2d6ee403d15f546398ad2ed0c929a90a79c0230e",
+  "frozen_executable_sha256": "7aa92834d115a7a01d648acd1722e85415c5563981223980f6194cbe4358c6c8",
+  "review_git_blob": "7e7e1fd4ec681013756efa3767eae33382f7baae",
+  "acl": {
+    "status": "Pass",
+    "protected_acl_evidence": {
+      "local_path": ".cache/i1/security-i1-acl-01/result.json",
+      "sha256": "68476d30067e1bf61ac2d2f41f015ff9327ed55623f8c780aef3697b2c550fd3"
+    },
+    "normal_close_evidence": {
+      "local_path": ".cache/i1/security-i1-acl-01/smoke-result.json",
+      "sha256": "141c74b7f1185d29326dff6016b85da3299003e00f3490b27c6ae6b4c57c5d09"
+    },
+    "approval": "SEC-I1-ACL-01",
+    "offlined_objects": 1310,
+    "checked_files": 1281,
+    "explicitly_updated_objects": 2,
+    "descendants_with_only_inherited_changes": 1308,
+    "protected_current_user_only": true,
+    "byte_hashes_unchanged": true,
+    "synthetic_rollback": true,
+    "normal_lifecycle": {
+      "ready": true,
+      "exit": 0,
+      "listeners_observed": 2,
+      "remaining": 0,
+      "survivors": 0,
+      "core_events": [
+        "postgres_ready",
+        "writes_disabled",
+        "transactions_drained",
+        "postgres_stopped",
+        "core_stopped"
+      ],
+      "pid_file_removed": true
+    }
+  },
+  "restore": {
+    "status": "Pass",
+    "target_result": {
+      "local_path": ".cache/i1/b4-benchmark-restore-01/result.json",
+      "sha256": "f9aa9a157599a28b288c5d2c2f04ec69195e2b61af026cf7624e407ee6f16fdd"
+    },
+    "samples": 8,
+    "expected_conflict": {
+      "local_path": ".cache/i1/b4-benchmark-restore-01/pg_restore.log",
+      "sha256": "d1adc460d41bdfdd075ed04cda78ed671b38bb8445ea9436f14f051cfbf53a3b"
+    },
+    "restore_exit": 0,
+    "conflict_exit": 1,
+    "transaction_rolled_back": true,
+    "backup_verified": true,
+    "settings_revision": 14,
+    "schema": "0001_foundation",
+    "engine_and_roles_verified": true,
+    "portable_logical_restore": true,
+    "source_unchanged": true,
+    "shutdown_verified": true,
+    "start_bytes": 639831529,
+    "reserve_bytes": 142606336,
+    "max_sample_bytes": 697778577,
+    "end_bytes": 697779654,
+    "min_available_bytes": 14660341760,
+    "max_private_bytes": 73297920
+  },
+  "historical_b4": {
+    "original_bytes_listed": 509974230,
+    "omitted_formal_database_bytes": 50032901,
+    "known_corrected_min_bytes": 560007131,
+    "then_limit_bytes": 536870912,
+    "known_overage_min_bytes": 23136219
+  },
+  "closeout_b4": {
+    "logical_bytes": 706171429,
+    "limit_bytes": 805306368
+  },
+  "rust_batches": {
+    "a": {
+      "status": "Fail",
+      "command_exit": 101,
+      "elapsed_ms": 3969.19,
+      "job_peak_commit_bytes": 606568448,
+      "configuration": {
+        "local_path": "build/i1/desktop-dev/supervisor-review-0005-a.json",
+        "sha256": "379efe6ef8334bdbf1a5b2b0b01b7cc0977673ac6563fb6415bfaba13408d09d"
+      },
+      "log": {
+        "local_path": "build/i1/desktop-dev/supervisor-review-0005-a.log",
+        "sha256": "f46f92dd5c4835bcdc441a0306e7760936fd34fd30736b42cc3a5974ad479224"
+      }
+    },
+    "b": {
+      "status": "Fail",
+      "command_exit": 101,
+      "elapsed_ms": 56255.22,
+      "job_peak_commit_bytes": 608473088,
+      "configuration": {
+        "local_path": "build/i1/desktop-dev/supervisor-review-0005-b.json",
+        "sha256": "789639591880034293daf2607051ba81cc8acd5a3022169336c9899fa065dddd"
+      },
+      "log": {
+        "local_path": "build/i1/desktop-dev/supervisor-review-0005-b.log",
+        "sha256": "63c6a48ba9df8d430968ac014b47614cffdc2c4c6796f8bfd5cfe96f765e460a"
+      }
+    },
+    "c-wire": {
+      "status": "Pass",
+      "command_exit": 0,
+      "elapsed_ms": 13909.6,
+      "job_peak_commit_bytes": 611082240,
+      "configuration": {
+        "local_path": "build/i1/desktop-dev/supervisor-review-0005-c-wire.json",
+        "sha256": "618671f1896862eafb324ceb9ec63153c6d3a22a2d59d1deb1cf4c3bc5e26de6"
+      },
+      "log": {
+        "local_path": "build/i1/desktop-dev/supervisor-review-0005-c-wire.log",
+        "sha256": "d94c8d57381871a481daec165faed2986ef55f4b0665b76f4a73dea5445a2b95"
+      }
+    },
+    "c-memory": {
+      "status": "Pass",
+      "command_exit": 0,
+      "elapsed_ms": 23750.39,
+      "job_peak_commit_bytes": 112431104,
+      "configuration": {
+        "local_path": "build/i1/desktop-dev/supervisor-review-0005-c-memory.json",
+        "sha256": "23801a9e05310ae3f38f27330938599fa2dd0293123f8a80f98e4070f0a9139a"
+      },
+      "log": {
+        "local_path": "build/i1/desktop-dev/supervisor-review-0005-c-memory.log",
+        "sha256": "ee3d6645315364342a05e755eb27daf91561b4d3176fb0ee1fc3d6e85350332c"
+      }
+    },
+    "d-drain": {
+      "status": "Pass",
+      "command_exit": 0,
+      "elapsed_ms": 23667.99,
+      "job_peak_commit_bytes": 611520512,
+      "configuration": {
+        "local_path": "build/i1/desktop-dev/supervisor-review-0005-d-drain.json",
+        "sha256": "f43d27f65ae689c94bbe578dd088233d663a9e9a2bd0e9994bfa5e9614a4e067"
+      },
+      "log": {
+        "local_path": "build/i1/desktop-dev/supervisor-review-0005-d-drain.log",
+        "sha256": "62cda4ca4fa1cb52645ab890d7cf6777022dac6dbe4d124f7b3ca5f3567f910a"
+      }
+    }
+  },
+  "workbench_faults": {
+    "credentials-damaged": {
+      "status": "Pass",
+      "app_exit": 4,
+      "elapsed_ms": 28116,
+      "ready_seen": false,
+      "normal_close_confirmed": true,
+      "events": [
+        "postgres_unavailable",
+        "postgres_unavailable",
+        "writes_disabled",
+        "transactions_drained",
+        "core_stopped"
+      ],
+      "listener_count": 1,
+      "unreleased_ports": 0,
+      "survivors": 0,
+      "postgres_started": false,
+      "peak_sampled_b4_bytes": 697781656,
+      "evidence": {
+        "local_path": ".cache/i1/b4-benchmark-final-01/p1-storage-faults-0005/credentials-damaged/result.json",
+        "sha256": "1648f3d8954b1a59b9713ea350fa0e5a5cd9c0fd90e81f46fc33c6ca186fb3df"
+      }
+    },
+    "credentials-missing": {
+      "status": "Pass",
+      "app_exit": 4,
+      "elapsed_ms": 28690,
+      "ready_seen": false,
+      "normal_close_confirmed": true,
+      "events": [
+        "postgres_unavailable",
+        "postgres_unavailable",
+        "writes_disabled",
+        "transactions_drained",
+        "core_stopped"
+      ],
+      "listener_count": 1,
+      "unreleased_ports": 0,
+      "survivors": 0,
+      "postgres_started": false,
+      "peak_sampled_b4_bytes": 697780977,
+      "evidence": {
+        "local_path": ".cache/i1/b4-benchmark-final-01/p1-storage-faults-0005/credentials-missing/result.json",
+        "sha256": "4d178ee7470b83aaaf44ad46c85f6c040869f90088ee70c57d486cfac33841e2"
+      }
+    },
+    "incompatible-storage-version": {
+      "status": "Pass",
+      "app_exit": 4,
+      "elapsed_ms": 28304,
+      "ready_seen": false,
+      "normal_close_confirmed": true,
+      "events": [
+        "postgres_unavailable",
+        "postgres_unavailable",
+        "writes_disabled",
+        "transactions_drained",
+        "core_stopped"
+      ],
+      "listener_count": 1,
+      "unreleased_ports": 0,
+      "survivors": 0,
+      "postgres_started": false,
+      "peak_sampled_b4_bytes": 697783245,
+      "evidence": {
+        "local_path": ".cache/i1/b4-benchmark-final-01/p1-storage-faults-0005/incompatible-storage-version/result.json",
+        "sha256": "032e33fab1129d41c9a1de88990bf44449e134cfc24b47e252e4393991bd4932"
+      }
+    },
+    "unknown-revision": {
+      "status": "Pass",
+      "app_exit": 4,
+      "elapsed_ms": 28456,
+      "ready_seen": false,
+      "normal_close_confirmed": true,
+      "events": [
+        "postgres_unavailable",
+        "postgres_unavailable",
+        "writes_disabled",
+        "transactions_drained",
+        "core_stopped"
+      ],
+      "listener_count": 3,
+      "unreleased_ports": 0,
+      "survivors": 0,
+      "postgres_started": true,
+      "peak_sampled_b4_bytes": 697792497,
+      "evidence": {
+        "local_path": ".cache/i1/b4-benchmark-final-01/p1-storage-faults-0005-sql/unknown-revision/result.json",
+        "sha256": "c1ded6faa4625db445b02c18d7e2e3b9c76e5274c3f3c1bec9714d488694ef1f"
+      }
+    },
+    "wrong-engine": {
+      "status": "Pass",
+      "app_exit": 4,
+      "elapsed_ms": 28186,
+      "ready_seen": false,
+      "normal_close_confirmed": true,
+      "events": [
+        "postgres_unavailable",
+        "postgres_unavailable",
+        "writes_disabled",
+        "transactions_drained",
+        "core_stopped"
+      ],
+      "listener_count": 3,
+      "unreleased_ports": 0,
+      "survivors": 0,
+      "postgres_started": true,
+      "peak_sampled_b4_bytes": 697788343,
+      "evidence": {
+        "local_path": ".cache/i1/b4-benchmark-final-01/p1-storage-faults-0005-sql/wrong-engine/result.json",
+        "sha256": "7c08748696c15bf0ce151d78e67bfa4bbb925885594705708a0759766d367f6e"
+      }
+    }
+  },
+  "sql_migration": {
+    "status": "Pass",
+    "evidence": {
+      "local_path": ".cache/i1/b4-benchmark-final-01/p1-storage-faults-0005-migration/migration-result.json",
+      "sha256": "c3683f234e5f250685ab77a2dbe423249ddc499e75c183af13200caa2703d23a"
+    },
+    "permission_refused": true,
+    "physical_ddl_disconnected_and_rolled_back": true,
+    "sentinel_preserved": true,
+    "initial_and_idempotent": true,
+    "corrupted_schema_refused": true,
+    "end_bytes": 706170424
+  },
+  "static_release_configuration": {
+    "status": "Pass",
+    "allowed_invoke_count": 5,
+    "release_execution": "Not Run"
+  },
+  "blockers": [
+    "T01-B01",
+    "T01-F03",
+    "T02-D03"
+  ]
+}

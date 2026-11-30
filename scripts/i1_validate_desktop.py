@@ -114,7 +114,7 @@ def alive(identities):
 
 
 def total_space():
-    return cached_b4_bytes() + sum(path.stat().st_size for directory in (FORMAL, ROOT / 'data/i1/core-tmp')
+    return cached_b4_bytes() + sum(path.stat().st_size for directory in (FORMAL, ROOT / 'data/i1/core-tmp', ROOT / 'logs/i1')
                                   for path in directory.rglob('*') if path.is_file())
 
 

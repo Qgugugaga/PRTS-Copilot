@@ -4,13 +4,13 @@
 
 ## 当前恢复入口
 
-- **REVIEW-I1-0003**。ChatGPT 指令提交 `c5f48854ecc69bee1a275aa5b02f08e97f475f43`，审查基线 `337902ef875a310f528ab0678090df84ecc6bcec`。本地冻结构建源码 `2d6ee403d15f546398ad2ed0c929a90a79c0230e`。发布提交的说明映射本地交付哈希。 [当前指令](../../prompts/NEXT_STEP.md) · [交接流程](GITHUB_HANDOFF.md)
-- B4 累计 640 MiB 已获批准，全量实测约 610.2 MiB。第 14 号开发版通过在途事务排空、10/10 启停、1,800.172 秒连续 READY、GUI 保存与重启、隔离备份、Core 异常和 PostgreSQL 故障恢复。保留首次 PostgreSQL 探针 Fail。I1 专项 9/9、独立 Core 20 项、I0 离线 42/42。第 15 号独立清洁构建与冒烟通过，二进制哈希有差异。 [报告 0004](../../reports/I1/test_report_0004.md) · [正式矩阵](I1/GATE_REVIEW.md) · [结项草案](I1/CLOSEOUT_DRAFT.md)
-- 正式存量 DPAPI 文件 ACL 只读复核，收紧操作待负责人批准。剩余最小门禁含受控断网与多 DPI、异常启动和无响应、完整 IPC 安全负例、持久化保护及异路径恢复、实机资源压力。状态仍 BLOCKED，保留正式签收及 I2 授权机制。下一轮等 ChatGPT 更新交接指令。
+- **REVIEW-I1-0004**。ChatGPT 指令提交 `34f862d93515e9372d78b91899effb0c562aefed`，审查基线 `8422965de2d87d7064086556f171f90333a37b6a`。冻结运行时代码仍为 `2d6ee403d15f546398ad2ed0c929a90a79c0230e`。发布提交的说明映射本地交付哈希。 [当前指令](../../prompts/NEXT_STEP.md) · [交接流程](GITHUB_HANDOFF.md)
+- B4-RESTORE-01 异目录逻辑恢复及冲突回滚通过，累计 673.46 / 768 MiB。SEC-I1-ACL-01 整改及正式工作台正常启停通过。新增 Windows 监督器、真实排空超时、鉴权和存储回归证据，沿用报告 0004 的 10/10 启停、1,800.172 秒及 I0 42/42。 [报告 0005](../../reports/I1/test_report_0005.md) · [正式矩阵](I1/GATE_REVIEW.md)
+- I1 仍 BLOCKED，剩下 **T01-B01**（受控离线及多 DPI）、**T01-F03**（真实低内存或获批等效证据）、**T02-D03**（实际 release profile）。下一轮等 ChatGPT 更新交接指令及负责人裁决。 [结项草案](I1/CLOSEOUT_DRAFT.md) · [CR-I1-001](I1/CR-I1-001.md)
 
 ## 历史恢复点与授权
 
-I1 最新进度见 [报告 0002](../../reports/I1/test_report_0002.md)。真实桌面 Core 和 PostgreSQL READY，独立验证通过迁移、事务、权限及备份恢复。停止桌面操作时未完成正常停库验证或完整 T01/T02。GitHub 公开仓库使用独立脱敏提交历史。 [公开研发仓库](https://github.com/Qgugugaga/PRTS-Copilot)
+报告 0002 时，真实桌面 Core 和 PostgreSQL READY，独立验证通过迁移、事务、权限及备份恢复。该时点停止桌面操作，留待后续补正常停库验证和完整 T01/T02。GitHub 公开仓库使用独立脱敏提交历史。 [历史报告 0002](../../reports/I1/test_report_0002.md)
 
 I0 恢复资料包括五份 V0.6 正式文档、I0 执行提示词、I0/PLAN.md、报告 0013、I0/GATE_DRAFT.md、I0/CR-I0-004_TRACE.md、oss_survey.md。全项目流程见 I0/WORKFLOW.md。当前会话按顶部交接入口恢复。
 用户本日更新两份指令并要求“更新任务并继续…分别按照对应的流程去找开源项目，不要重复造轮子”。根与prototypes下两组指令副本哈希分别一致，原样保留。

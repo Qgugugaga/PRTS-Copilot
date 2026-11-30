@@ -59,3 +59,9 @@ ADR-I1-005 现已获批。PostgreSQL 以项目私有进程、仅回环、SCRAM�
 ### I1 隔离验收入口
 
 在 debug 开发版提供固定隔离实例入口，工作台和 Core 仍走正式 IPC 与控制管道。测试实例、日志、WebView 配置分别绑定到固定路径，启动拒绝未知参数和重解析路径。窗口关闭由正常 CloseRequested 处理。驱动测试仅通过固定隔离实例设置与诊断接口取证，不接入正式数据库。新合成集群及相关证据纳入 B4 累计容量。
+
+### REVIEW-I1-0004 恢复及存量权限整改
+
+独立恢复目标采用固定空白目录和临时回环端口，使用已批准的 PostgreSQL 17 工具及合成备份。先校验备份来源和哈希，再初始化目标和最小角色。恢复命令在事务内执行，保持已有数据库拒覆盖；用目标表结构碰撞验证错误退出和回滚。源库不启动，比较执行前后文件字节。容量预检将历史 B4、正式测试文件和本轮相关持久证据计入，批次期间记录采样峰值、间隔和停止原因。恢复范围为异目录逻辑恢复。 [PostgreSQL 17 pg_restore](https://www.postgresql.org/docs/17/app-pgrestore.html)
+
+存量 ACL 维护只显式写批准的两个对象。Windows 会传播可继承 ACE，因此停机时先收集这两个对象和子项安全描述符、本机校验值及当前用户归属。修改后验证密文字节、库内容、所有者和有效权限，再做正常启动关闭。安全描述符只本机留存。 [Windows DACL 继承](https://learn.microsoft.com/en-us/windows/win32/api/aclapi/nf-aclapi-setnamedsecurityinfow)
