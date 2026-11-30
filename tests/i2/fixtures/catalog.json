@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "season": "standard-series-i",
+  "version": "i2-fixture-v1",
+  "label": "I2 合成验收目录",
+  "kind": "synthetic",
+  "sources": [
+    {"id": "fixture", "title": "项目自制测试数据", "version": "v1", "rights": "synthetic", "basis": "独立构造，不代表游戏资料"}
+  ],
+  "entries": [
+    {"id": "op-river", "kind": "operator", "name": "验收甲", "source_id": "fixture", "tier": 2, "profession": "测试先锋", "bonds": ["测试盟约"], "traits": ["测试特质"], "links": ["skill-river", "module-river", "weapon-test"]},
+    {"id": "op-hill", "kind": "operator", "name": "验收乙", "source_id": "fixture", "tier": 1, "profession": "测试重装", "links": ["skill-hill"]},
+    {"id": "skill-river", "kind": "skill", "name": "甲技能", "source_id": "fixture"},
+    {"id": "skill-hill", "kind": "skill", "name": "乙技能", "source_id": "fixture"},
+    {"id": "module-river", "kind": "module", "name": "甲模组", "source_id": "fixture"},
+    {"id": "weapon-test", "kind": "weapon", "name": "测试武器", "source_id": "fixture", "links": ["strategy-test"]},
+    {"id": "strategy-test", "kind": "strategy", "name": "测试策略", "source_id": "fixture", "links": ["map-test"]},
+    {"id": "map-test", "kind": "map", "name": "测试地图", "source_id": "fixture", "links": ["enemy-test"]},
+    {"id": "enemy-test", "kind": "enemy", "name": "测试敌人", "source_id": "fixture"}
+  ]
+}

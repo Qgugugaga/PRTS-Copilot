@@ -19,6 +19,7 @@ const HEALTH: Duration = Duration::from_secs(2);
 const SHUTDOWN: Duration = Duration::from_secs(25);
 const MAX_HANDSHAKE: u64 = 256;
 const MAX_RESPONSE: usize = 64 * 1024;
+const MAX_STATION_REQUEST: usize = 2 * 1024 * 1024;
 
 pub struct Supervisor {
     state: Arc<Mutex<&'static str>>,
@@ -37,10 +38,37 @@ pub enum Call {
     ReadSettings,
     SaveSettings { compact: bool, revision: u64 },
     Diagnostics,
+    DataStation(String),
+}
+
+#[derive(Clone, Copy)]
+pub enum Launch {
+    #[cfg(test)]
+    I1,
+    I1Validation,
+    I2,
+    I2Validation,
+}
+
+impl Launch {
+    pub(crate) fn paths(self) -> (&'static str, &'static str) {
+        match self {
+            #[cfg(test)]
+            Self::I1 => ("--postgres", "data/i1/core-tmp"),
+            Self::I1Validation => ("--postgres-validation", ".cache/i1/b4-benchmark-final-01/core-tmp"),
+            Self::I2 => ("--postgres-i2", "data/i2/core-tmp"),
+            Self::I2Validation => ("--postgres-i2-validation", "build/i2/validation/core-tmp"),
+        }
+    }
 }
 
 impl Supervisor {
+    #[cfg(test)]
     pub fn start(project: PathBuf, validation: bool) -> io::Result<Self> {
+        Self::launch(project, if validation { Launch::I1Validation } else { Launch::I1 })
+    }
+
+    pub fn launch(project: PathBuf, mode: Launch) -> io::Result<Self> {
         let state = Arc::new(Mutex::new("STARTING"));
         let (stop, signal) = mpsc::channel();
         let shared = state.clone();
@@ -48,7 +76,7 @@ impl Supervisor {
         let route = session.clone();
         let worker = thread::Builder::new()
             .name("core-supervisor".into())
-            .spawn(move || supervise(&project, validation, &shared, &route, &signal))?;
+            .spawn(move || supervise(&project, mode, &shared, &route, &signal))?;
         Ok(Self { state, session, stop, worker: Mutex::new(Some(worker)) })
     }
 
@@ -82,12 +110,28 @@ impl Supervisor {
             Call::Diagnostics => ("GET", "/api/v1/diagnostics", None),
             Call::SaveSettings { compact, revision } if revision < 9_007_199_254_740_991 => (
                 "PATCH", "/api/v1/settings", Some(format!(r#"{{"compact":{compact},"revision":{revision}}}"#))),
+            Call::DataStation(payload) if payload.len() <= MAX_STATION_REQUEST => (
+                "POST", "/api/v1/data", Some(payload)),
+            Call::DataStation(_) => return Err("DATA_TOO_LARGE"),
             _ => return Err("INVALID_SETTINGS"),
         };
         let (code, body) = request_json(&session, method, path, payload.as_deref())
             .map_err(|_| "SERVICE_UNAVAILABLE")?;
         let body = parse_json_value(&body, Path::new("response.json"))
             .map_err(|_| "INVALID_RESPONSE")?;
+        if path == "/api/v1/data" {
+            return match (code, body["code"].as_str()) {
+                (200, _) if body.is_object() => Ok(body.to_string()),
+                (409, Some("revision_conflict")) => Err("REVISION_CONFLICT"),
+                (409, Some("version_conflict")) => Err("VERSION_CONFLICT"),
+                (409, Some("profile_version_conflict")) => Err("PROFILE_VERSION_CONFLICT"),
+                (404, _) => Err("DATA_NOT_FOUND"),
+                (413, _) => Err("DATA_TOO_LARGE"),
+                (422, Some("invalid_loadout" | "invalid_actual" | "operator_unknown")) => Err("INVALID_LOADOUT"),
+                (415 | 422, _) => Err("INVALID_DATA"),
+                _ => Err("SERVICE_UNAVAILABLE"),
+            };
+        }
         match code {
             200 if body.is_object() => Ok(body.to_string()),
             409 if body["code"].as_str() == Some("revision_conflict") => Err("REVISION_CONFLICT"),
@@ -105,14 +149,14 @@ fn stop_requested(signal: &Receiver<()>) -> bool {
     signal.try_recv() != Err(TryRecvError::Empty)
 }
 
-fn supervise(project: &Path, validation: bool, state: &Mutex<&'static str>, route: &Mutex<Option<Session>>, signal: &Receiver<()>) {
+fn supervise(project: &Path, mode: Launch, state: &Mutex<&'static str>, route: &Mutex<Option<Session>>, signal: &Receiver<()>) {
     for _ in 0..=2 {
         if stop_requested(signal) {
             update(state, "STOPPED");
             return;
         }
         update(state, "STARTING");
-        match Core::start(project, validation) {
+        match Core::start(project, mode) {
             Ok(mut core) => {
                 let outcome = core.run(state, route, signal);
                 if outcome.is_ok() {
@@ -150,14 +194,11 @@ struct Core {
 }
 
 impl Core {
-    fn start(project: &Path, validation: bool) -> io::Result<Self> {
+    fn start(project: &Path, mode: Launch) -> io::Result<Self> {
         let python = project.join(".venv-i1-core/Scripts/python.exe");
         let script = project.join("services/core/prts_core.py");
-        let temp = project.join(if validation {
-            ".cache/i1/b4-benchmark-final-01/core-tmp"
-        } else {
-            "data/i1/core-tmp"
-        });
+        let (flag, scratch) = mode.paths();
+        let temp = project.join(scratch);
         for input in [&python, &script] {
             if !input.is_file() || input.is_symlink() {
                 return Err(io::Error::other("Core runtime is missing"));
@@ -170,7 +211,7 @@ impl Core {
             .current_dir(project.join("services/core"))
             .args(["-I", "-B", "-u"])
             .arg(script)
-            .arg(if validation { "--postgres-validation" } else { "--postgres" })
+            .arg(flag)
             .env_clear()
             .envs(std::env::vars_os().filter(|(key, _)| key.eq_ignore_ascii_case("SystemRoot")))
             .env("TEMP", &temp)

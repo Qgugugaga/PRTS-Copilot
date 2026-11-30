@@ -1,9 +1,13 @@
 import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { invoke, isTauri } from '@tauri-apps/api/core';
+import { Station } from './station';
 import './styles.css';
 
-const pages = [['home', '总览', '▦'], ['runtime', '运行状态', '◉'], ['settings', '设置', '⚙'], ['logs', '诊断与日志', '≡'], ['about', '关于与许可', 'ⓘ']] as const;
+const pages = [
+  ['home', '总览', '▦'], ['catalog', '数据图鉴', '◫'], ['profile', '个人配置', '◇'],
+  ['runtime', '运行状态', '◉'], ['settings', '设置', '⚙'], ['logs', '诊断与日志', '≡'], ['about', '关于与许可', 'ⓘ'],
+] as const;
 type Page = typeof pages[number][0];
 const coreLabels = {
   STARTING: '启动中', READY: '运行中', DEGRADED: '降级', STOPPING: '停止中',
@@ -157,7 +161,7 @@ function App() {
       <nav aria-label="工作台导航">{pages.map(([id, label, icon]) =>
         <button type="button" key={id} aria-current={id === page ? 'page' : undefined} onClick={() => select(id)}>
           <span aria-hidden="true">{icon}</span>{label}</button>)}</nav>
-      <div className="later"><h2>后续模块</h2>{['数据站', '攻略站', '战略辅助', '作战档案'].map(label => <span key={label}>{label}<small>未开放</small></span>)}</div>
+      <div className="later"><h2>后续模块</h2>{['攻略站', '战略辅助', '作战档案'].map(label => <span key={label}>{label}<small>未开放</small></span>)}</div>
       <div className="sidebar-footer">本机离线</div>
     </aside>
     <div className="body">
@@ -174,10 +178,12 @@ function App() {
           <div className="row-head"><h2>本机服务</h2><button className="link-button" onClick={() => select('runtime')}>运行状态 →</button></div>
           <Runtime core={core} />
           <section className="quick-links" aria-label="常用操作">
-            <button onClick={() => select('settings')}><strong>工作台设置</strong><small>管理本地显示偏好</small></button>
-            <button onClick={() => select('about')}><strong>关于与许可</strong><small>查看版本与第三方声明</small></button>
+            <button onClick={() => select('catalog')}><strong>数据图鉴</strong><small>查询赛季条目、来源与关联</small></button>
+            <button onClick={() => select('profile')}><strong>个人配置</strong><small>管理干员持有和本机配置档</small></button>
           </section>
         </>}
+        <Station page="catalog" active={page === 'catalog'} ready={core === 'READY'} />
+        <Station page="profile" active={page === 'profile'} ready={core === 'READY'} />
         {page === 'runtime' && <Runtime core={core} />}
         {page === 'settings' && <section className="panel"><h2>显示偏好</h2>
           <label className="setting"><span><strong>此工作台使用紧凑布局</strong><small>本机显示偏好</small></span>

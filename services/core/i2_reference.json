@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "season": "standard-series-i",
+  "version": "cn-s1-notice-index-20261130",
+  "label": "规程·序列Ⅰ · 官方公告索引",
+  "kind": "reference",
+  "sources": [
+    {
+      "id": "notice-6239",
+      "title": "明日方舟 12 月 2 日维护公告",
+      "version": "公告发布 2026-11-30",
+      "rights": "citation",
+      "basis": "仅索引公告明确提及的名称。以原公告及游戏内协议数据库核对，未收录计划调整、文本、图片或正式 ID。",
+      "url": "https://ak.hypergryph.com/news/6239"
+    }
+  ],
+  "entries": [
+    {"id": "notice-op-01", "kind": "operator", "name": "凛御银灰", "source_id": "notice-6239"},
+    {"id": "notice-strategy-01", "kind": "strategy", "name": "寻宝人", "source_id": "notice-6239"}
+  ]
+}

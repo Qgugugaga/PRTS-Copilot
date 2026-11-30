@@ -1,7 +1,7 @@
 {
   "identifier": "workbench",
-  "description": "Local version, health, allowed settings and bounded diagnostics.",
+  "description": "Local version, health, allowed settings, bounded diagnostics and the I2 data station.",
   "local": true,
   "windows": ["main"],
-  "permissions": ["allow-app-version", "allow-core-status", "allow-read-settings", "allow-save-settings", "allow-read-diagnostics"]
+  "permissions": ["allow-app-version", "allow-core-status", "allow-read-settings", "allow-save-settings", "allow-read-diagnostics", "allow-data-station", "allow-export-profile"]
 }

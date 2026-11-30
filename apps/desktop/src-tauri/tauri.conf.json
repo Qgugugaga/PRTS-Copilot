@@ -2,7 +2,7 @@
   "productName": "PRTS Copilot",
   "version": "0.1.0",
   "identifier": "local.prts.copilot",
-  "build": { "frontendDist": "../dist", "windows": { "staticVCRuntime": false } },
+  "build": { "frontendDist": "../../../build/i2/frontend", "windows": { "staticVCRuntime": false } },
   "app": {
     "windows": [],
     "security": {

@@ -9,6 +9,7 @@ pub enum Mode {
     Interactive,
     Timed(u64),
     Pending,
+    DataStation,
 }
 
 impl Mode {
@@ -16,6 +17,9 @@ impl Mode {
         let args: Vec<_> = std::env::args_os().skip(1).collect();
         if args.is_empty() {
             return Ok(Self::Standard);
+        }
+        if cfg!(debug_assertions) && args.len() == 1 && args[0] == "--i2-validation" {
+            return Ok(Self::DataStation);
         }
         if cfg!(debug_assertions) && args[0] == "--i1-validation" {
             if args.len() == 1 {
@@ -37,12 +41,16 @@ impl Mode {
         !matches!(self, Self::Standard)
     }
 
+    pub fn station(self) -> bool {
+        matches!(self, Self::Standard | Self::DataStation)
+    }
+
     pub fn exercise(self, window: WebviewWindow<Wry>, core: Arc<Supervisor>) {
         tauri::async_runtime::spawn_blocking(move || {
             let result = match self {
                 Self::Timed(seconds) => observe(&core, seconds),
                 Self::Pending => return pending(window, core),
-                Self::Interactive | Self::Standard => return,
+                Self::Interactive | Self::Standard | Self::DataStation => return,
             };
             if let Err(error) = result {
                 eprintln!("i1_validation failed: {error}");

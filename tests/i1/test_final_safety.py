@@ -100,6 +100,32 @@ class ProtectedCredentialsTest(unittest.TestCase):
 
 
 class ShutdownOrderingTest(unittest.IsolatedAsyncioTestCase):
+    async def test_inflight_health_read_does_not_report_recovery_after_stop(self):
+        entered = Event()
+        finish = Event()
+
+        class HealthyDatabase:
+            def read(self):
+                entered.set()
+                if not finish.wait(3):
+                    raise RuntimeError('fixture timed out')
+
+        storage = prts_core.ManagedStorage(ROOT)
+        storage.database = HealthyDatabase()
+        storage.ready = True
+        with patch('postgres_runtime.available_memory', return_value=2 * 1024**3), patch(
+                'prts_core.record_event') as events:
+            worker = asyncio.create_task(storage.run())
+            try:
+                self.assertTrue(await asyncio.to_thread(entered.wait, 2))
+                storage.request_stop()
+            finally:
+                finish.set()
+                storage.request_stop()
+                await worker
+        self.assertFalse(storage.ready)
+        self.assertEqual([event.args[0] for event in events.call_args_list], ['writes_disabled'])
+
     async def test_stop_refuses_new_write_and_waits_for_inflight_work(self):
         allow_finish = Event()
         entered = Event()

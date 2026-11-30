@@ -18,7 +18,7 @@ import uuid
 from sqlalchemy import create_engine, text
 from sqlalchemy.pool import NullPool
 
-from storage import migrate, read_settings, update_settings
+from storage import I2_REVISION, REVISION, migrate, read_settings, update_settings, verify
 from windows_secret import current_user_sid, owner_only, protect, unprotect
 
 GIB = 1024**3
@@ -104,7 +104,9 @@ def credentials(path, cluster, sid=None):
 
 
 class Postgres:
-    def __init__(self, root, runtime=None):
+    def __init__(self, root, runtime=None, station=False):
+        if station and runtime not in (root / 'data/i2', root / 'build/i2/validation'):
+            raise RuntimeError('I2 requires a dedicated PostgreSQL workspace')
         self.directory = (runtime or root / 'data/i1') / 'postgresql'
         self.directory.mkdir(parents=True, exist_ok=True)
         if self.directory.resolve() != self.directory:
@@ -121,6 +123,8 @@ class Postgres:
         self.process = None
         self.app_engine = None
         self.port = None
+        self.station = station
+        self.revision = I2_REVISION if station else REVISION
 
     def command(self, name, *args, timeout):
         return subprocess.run([str(self.bin / f'{name}.exe'), *map(str, args)],
@@ -197,23 +201,39 @@ class Postgres:
                 conn.execute('CREATE DATABASE prts_i1')
         admin = self.engine(ADMIN, self.admin_secret)
         try:
-            migrate(admin, self.engine_id, application_version)
+            migrate(admin, self.engine_id, application_version, self.revision)
             with admin.begin() as conn:
                 conn.execute(text('GRANT USAGE ON SCHEMA prts TO prts_app'))
                 conn.execute(text('GRANT SELECT ON ALL TABLES IN SCHEMA prts TO prts_app'))
                 conn.execute(text('GRANT UPDATE (compact, revision) ON prts.settings TO prts_app'))
+                if self.station:
+                    conn.execute(text('GRANT INSERT ON prts.catalog_version, prts.personal_profile TO prts_app'))
+                    conn.execute(text('GRANT UPDATE (version) ON prts.catalog_state TO prts_app'))
+                    conn.execute(text('GRANT UPDATE (packet, revision) ON prts.personal_profile TO prts_app'))
         finally:
             admin.dispose()
         self.app_engine = self.engine(APP, self.app_secret)
+        if self.station:
+            from i2_station import ensure_reference
+            with self.app_engine.begin() as conn:
+                ensure_reference(conn)
         self.read()
 
     def read(self):
         with self.app_engine.connect() as connection:
-            return read_settings(connection, self.engine_id)
+            return read_settings(connection, self.engine_id, self.revision)
 
     def write(self, revision, compact):
         with self.app_engine.begin() as connection:
-            return update_settings(connection, self.engine_id, revision, compact)
+            return update_settings(connection, self.engine_id, revision, compact, self.revision)
+
+    def data_station(self, request):
+        if not self.station:
+            raise RuntimeError('I2 storage is not active')
+        from i2_station import execute
+        with self.app_engine.begin() as connection:
+            verify(connection, self.engine_id, self.revision)
+            return execute(connection, request)
 
     def close(self):
         if self.app_engine is not None:

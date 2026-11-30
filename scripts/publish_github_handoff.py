@@ -114,8 +114,9 @@ def publish(local_base, expected_remote):
         raise RuntimeError('GitHub tree does not match the audited local commit')
     person = {'name': USER, 'email': IDENTITY,
               'date': git('show', '-s', '--format=%cI', head).decode('ascii').strip()}
+    subject = git('show', '-s', '--format=%s', head).decode('utf-8').strip()
     commit = api('POST', REPO + '/git/commits',
-                 {'message': 'docs(i1): record integration handoff and closeout evidence\n\nLocal source ' + head,
+                 {'message': subject + '\n\nLocal source ' + head,
                   'tree': tree, 'parents': [expected_remote], 'author': person, 'committer': person})['sha']
     if api('GET', ref)['object']['sha'] != expected_remote:
         raise RuntimeError('GitHub main advanced during review; no ref was changed')

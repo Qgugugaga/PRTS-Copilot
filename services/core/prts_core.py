@@ -75,9 +75,10 @@ def runtime_logging(root, runtime=None):
 
 
 class ManagedStorage:
-    def __init__(self, root, runtime=None):
+    def __init__(self, root, runtime=None, station=False):
         self.root = root
         self.runtime = runtime
+        self.station = station
         self.database = None
         self.ready = False
         self.stop = asyncio.Event()
@@ -95,6 +96,8 @@ class ManagedStorage:
     async def operation(self, command, *args):
         if self.stop.is_set() or not self.ready or self.database is None:
             raise RuntimeError('Database operations are temporarily disabled')
+        if command == 'data_station' and len(self.inflight) >= 4:
+            raise RuntimeError('Data station is busy')
         task = asyncio.create_task(asyncio.to_thread(getattr(self.database, command), *args))
         self.inflight.add(task)
         self.drained.clear()
@@ -131,14 +134,15 @@ class ManagedStorage:
                              and (retry_at == 0 or now - available_since >= 15))
                 if self.database is None and recovered and attempts < 2:
                     attempts += 1
-                    database = await asyncio.to_thread(Postgres, self.root, self.runtime)
+                    options = {'station': True} if self.station else {}
+                    database = await asyncio.to_thread(Postgres, self.root, self.runtime, **options)
                     self.database = database
                     await asyncio.to_thread(database.start, APPLICATION_VERSION)
                     self.ready = not self.stop.is_set()
                     record_event('postgres_ready')
                 elif self.database is not None and (self.ready or recovered):
                     await asyncio.to_thread(self.database.read)
-                    if not self.ready:
+                    if not self.ready and not self.stop.is_set():
                         record_event('memory_recovered')
                     self.ready = not self.stop.is_set()
             except Exception:
@@ -182,10 +186,11 @@ def error(request_id, code, message, status):
 
 
 class LocalRequestGate:
-    def __init__(self, app, token: bytes, port: int):
+    def __init__(self, app, token: bytes, port: int, station=False):
         self.app = app
         self.expected = b'Bearer ' + token
         self.host = f'127.0.0.1:{port}'
+        self.station = station
 
     async def __call__(self, scope, receive, send):
         if scope['type'] != 'http':
@@ -210,10 +215,15 @@ class LocalRequestGate:
         tokens = request.headers.getlist('authorization')
         if len(tokens) != 1 or not secrets.compare_digest(tokens[0].encode('latin-1'), self.expected):
             return await reject('unauthorized', '会话凭据无效', 401)
-        if scope['method'] == 'PATCH' and scope['path'] == '/api/v1/settings':
+        data_request = self.station and scope['method'] == 'POST' and scope['path'] == '/api/v1/data'
+        if data_request or (scope['method'] == 'PATCH' and scope['path'] == '/api/v1/settings'):
             types = request.headers.getlist('content-type')
             if types != ['application/json']:
                 return await reject('unsupported_media_type', '请求类型无效', 415)
+        limit = MAX_REQUEST_BYTES
+        if data_request:
+            from i2_models import MAX_CATALOG_BYTES
+            limit = MAX_CATALOG_BYTES
         body = bytearray()
         try:
             async with asyncio.timeout(2):
@@ -222,7 +232,7 @@ class LocalRequestGate:
                     if event['type'] == 'http.disconnect':
                         return
                     chunk = event.get('body', b'')
-                    if len(body) + len(chunk) > MAX_REQUEST_BYTES:
+                    if len(body) + len(chunk) > limit:
                         return await reject('request_too_large', '请求正文超过上限', 413)
                     body.extend(chunk)
                     if not event.get('more_body', False):
@@ -242,7 +252,7 @@ class LocalRequestGate:
         await self.app(scope, replay, send_no_store)
 
 
-def create_app(token: bytes, port: int, storage: ManagedStorage | None = None):
+def create_app(token: bytes, port: int, storage: ManagedStorage | None = None, station=False):
     if TOKEN_BYTES.fullmatch(token) is None:
         raise ValueError('Invalid local session token format')
     @asynccontextmanager
@@ -259,7 +269,7 @@ def create_app(token: bytes, port: int, storage: ManagedStorage | None = None):
                     await storage.close()
 
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
-    app.add_middleware(LocalRequestGate, token=token, port=port)
+    app.add_middleware(LocalRequestGate, token=token, port=port, station=station)
 
     @app.exception_handler(RequestValidationError)
     async def invalid(request: Request, _error: RequestValidationError):
@@ -285,8 +295,8 @@ def create_app(token: bytes, port: int, storage: ManagedStorage | None = None):
         ready = bool(storage and storage.ready)
         revision = None
         if ready:
-            from storage import REVISION
-            revision = REVISION
+            from storage import I2_REVISION, REVISION
+            revision = I2_REVISION if station else REVISION
         return {'application_version': APPLICATION_VERSION, 'protocol_version': PROTOCOL_VERSION,
                 'database': 'postgresql', 'database_ready': ready, 'schema_revision': revision,
                 'stopping': bool(storage and storage.stop.is_set()), 'events': list(EVENTS),
@@ -315,6 +325,22 @@ def create_app(token: bytes, port: int, storage: ManagedStorage | None = None):
         record_event('settings_saved', request_id=request.state.request_id)
         return {'compact': update.compact, 'revision': revision}
 
+    if station:
+        from i2_models import Action
+        from i2_station import StationError
+
+        @app.post('/api/v1/data')
+        async def data_station(request: Request, operation: Action):
+            if not storage or not storage.ready:
+                return unavailable(request)
+            try:
+                return await storage.operation('data_station', operation)
+            except StationError as failure:
+                return error(request.state.request_id, failure.code, failure.message, failure.status)
+            except Exception:
+                record_event('data_station_unavailable', 'warning', request.state.request_id)
+                return unavailable(request)
+
     return app
 
 
@@ -334,14 +360,14 @@ class CoreServer(Server):
                               'port': self.port}), flush=True)
 
 
-async def run(token: bytes, root=None, runtime=None):
+async def run(token: bytes, root=None, runtime=None, station=False):
     with closing(socket.socket()) as listener:
         listener.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
         listener.bind(('127.0.0.1', 0))
         listener.listen()
         port = listener.getsockname()[1]
-        storage = ManagedStorage(root, runtime) if root else None
-        config = Config(create_app(token, port, storage),
+        storage = ManagedStorage(root, runtime, station) if root else None
+        config = Config(create_app(token, port, storage, station),
                         proxy_headers=False, ws='none', lifespan='on',
                         access_log=False, log_level='warning', timeout_graceful_shutdown=5)
         server = CoreServer(config, port)
@@ -381,18 +407,30 @@ def main():
         raise SystemExit('Invalid local session handshake')
     root = None
     runtime = None
-    if sys.argv[1:] in (['--postgres'], ['--postgres-validation']):
+    args = sys.argv[1:]
+    station = args in (['--postgres-i2'], ['--postgres-i2-validation'])
+    if station or args in (['--postgres'], ['--postgres-validation']):
         project = Path(__file__).resolve().parents[2]
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         root = project
-        if sys.argv[1:] == ['--postgres-validation']:
+        if station:
+            from shutil import disk_usage
+            from windows_secret import current_user_sid, owner_only
+            runtime = project / ('build/i2/validation' if args == ['--postgres-i2-validation'] else 'data/i2')
+            exports = runtime / 'exports'
+            if (any(path.resolve() != path for path in (runtime, runtime / 'logs', runtime / 'postgresql', exports))
+                    or disk_usage(project).free < 20 * 1024**3):
+                raise SystemExit('I2 workspace violates path or disk guard')
+            exports.mkdir(parents=True, exist_ok=True)
+            owner_only(exports, current_user_sid(), directory=True)
+        elif args == ['--postgres-validation']:
             runtime = project / '.cache/i1/b4-benchmark-final-01'
             if runtime.resolve(strict=True) != runtime or (runtime / 'validation.txt').read_bytes() != b'REVIEW-I1-0003\n':
                 raise SystemExit('Missing fixed I1 validation workspace')
         runtime_logging(project, runtime)
-    elif sys.argv[1:]:
+    elif args:
         raise SystemExit('Unsupported Core invocation')
-    asyncio.run(run(token, root, runtime))
+    asyncio.run(run(token, root, runtime, station))
 
 
 if __name__ == '__main__':
