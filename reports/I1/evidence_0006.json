@@ -1,0 +1,388 @@
+{
+  "review": "REVIEW-I1-0005",
+  "phase": "READY_FOR_REVIEW",
+  "passed_gates": 17,
+  "total_gates": 17,
+  "runtime_source": "2d6ee403d15f546398ad2ed0c929a90a79c0230e",
+  "release": {
+    "sha256": "969b79990e1de3a30ad5ce83696ca7bfd932a848549c9b9a414fd0c341490463",
+    "bytes": 8888832,
+    "machine": "0x8664",
+    "compiled_crate_count": 223,
+    "input_hashes_match_frozen_build": true,
+    "admission_bytes": 4189847918,
+    "early_stop_bytes": 4227858432,
+    "budget_bytes": 4294967296,
+    "exit": 0,
+    "elapsed_ms": 565920.58,
+    "peak_job_commit_bytes": 2345435136,
+    "peak_sample_bytes": 3881469465,
+    "end_bytes": 3880416955
+  },
+  "invalid_invocations": [
+    {
+      "flags": [
+        "--i1-validation"
+      ],
+      "exit": 101,
+      "descendant_seen": false,
+      "workbench_window_seen": false,
+      "pre_initialization_rejected": true
+    },
+    {
+      "flags": [
+        "--i1-validation",
+        "3"
+      ],
+      "exit": 101,
+      "descendant_seen": false,
+      "workbench_window_seen": false,
+      "pre_initialization_rejected": true
+    },
+    {
+      "flags": [
+        "--i1-validation",
+        "pending"
+      ],
+      "exit": 101,
+      "descendant_seen": false,
+      "workbench_window_seen": false,
+      "pre_initialization_rejected": true
+    },
+    {
+      "flags": [
+        "--unsupported-i1"
+      ],
+      "exit": 101,
+      "descendant_seen": false,
+      "workbench_window_seen": false,
+      "pre_initialization_rejected": true
+    }
+  ],
+  "release_online": {
+    "window": {
+      "dpi": 192,
+      "width": 1113,
+      "height": 756,
+      "maximized": false
+    },
+    "core_negative_http_codes": [
+      401,
+      403,
+      403
+    ],
+    "owned_ipv4_loopback_count": 2,
+    "owned_ipv6_listeners": 0,
+    "command_line_flags": {
+      "observed": 17,
+      "debug_flags": 0,
+      "credential_flags": 0
+    },
+    "pre_start_network": {
+      "ipv4_defaults": 1,
+      "ipv6_defaults": 1,
+      "usable_route_families": [
+        4,
+        6
+      ]
+    },
+    "ready_network": {
+      "ipv4_defaults": 1,
+      "ipv6_defaults": 1,
+      "usable_route_families": [
+        4,
+        6
+      ]
+    },
+    "after_close_network": {
+      "ipv4_defaults": 1,
+      "ipv6_defaults": 1,
+      "usable_route_families": [
+        4,
+        6
+      ]
+    },
+    "user_visual_checks_confirmed": true,
+    "second_dpi_confirmed": true,
+    "window_after_checks": {
+      "dpi": 192,
+      "width": 1113,
+      "height": 756,
+      "maximized": false
+    },
+    "restored_window_dpi": null,
+    "normal_close": true,
+    "exit": 0,
+    "events": [
+      "postgres_ready",
+      "writes_disabled",
+      "transactions_drained",
+      "postgres_stopped",
+      "core_stopped"
+    ],
+    "remaining_ports": 0,
+    "survivors": 0,
+    "max_observed": true,
+    "observation_problems": [],
+    "utc": "2026-11-30T10:33:15.540677+00:00",
+    "pass": true
+  },
+  "release_offline_second_dpi_raw": {
+    "window": {
+      "dpi": 216,
+      "width": 1112,
+      "height": 755,
+      "maximized": false
+    },
+    "core_negative_http_codes": [
+      401,
+      403,
+      403
+    ],
+    "owned_ipv4_loopback_count": 2,
+    "owned_ipv6_listeners": 0,
+    "command_line_flags": {
+      "observed": 17,
+      "debug_flags": 0,
+      "credential_flags": 0
+    },
+    "pre_start_network": {
+      "ipv4_defaults": 0,
+      "ipv6_defaults": 0,
+      "external_route_count": 0,
+      "windows_connectivity": 1
+    },
+    "ready_network": {
+      "ipv4_defaults": 0,
+      "ipv6_defaults": 0,
+      "external_route_count": 0,
+      "windows_connectivity": 1
+    },
+    "after_close_network": {
+      "ipv4_defaults": 1,
+      "ipv6_defaults": 1,
+      "external_route_count": 2,
+      "windows_connectivity": 3
+    },
+    "user_visual_checks_confirmed": true,
+    "second_dpi_confirmed": true,
+    "window_after_checks": {
+      "dpi": 216,
+      "width": 1112,
+      "height": 755,
+      "maximized": false
+    },
+    "restored_window_dpi": 192,
+    "normal_close": true,
+    "exit": 0,
+    "events": [
+      "postgres_ready",
+      "writes_disabled",
+      "transactions_drained",
+      "postgres_stopped",
+      "core_stopped"
+    ],
+    "remaining_ports": 0,
+    "survivors": 0,
+    "max_observed": true,
+    "observation_problems": [
+      "Windows route changed during the active phase"
+    ],
+    "utc": "2026-11-30T10:50:22.544922+00:00",
+    "pass": false
+  },
+  "release_shutdown_raw": {
+    "window": {
+      "dpi": 192,
+      "width": 1113,
+      "height": 756,
+      "maximized": false
+    },
+    "core_negative_http_codes": [
+      401,
+      403,
+      403
+    ],
+    "owned_ipv4_loopback_count": 2,
+    "owned_ipv6_listeners": 0,
+    "command_line_flags": {
+      "observed": 17,
+      "debug_flags": 0,
+      "credential_flags": 0
+    },
+    "pre_start_network": {
+      "ipv4_defaults": 0,
+      "ipv6_defaults": 0,
+      "external_route_count": 0,
+      "windows_connectivity": 1
+    },
+    "ready_network": {
+      "ipv4_defaults": 0,
+      "ipv6_defaults": 0,
+      "external_route_count": 0,
+      "windows_connectivity": 1
+    },
+    "after_close_network": {
+      "ipv4_defaults": 0,
+      "ipv6_defaults": 0,
+      "external_route_count": 0,
+      "windows_connectivity": 1
+    },
+    "user_visual_checks_confirmed": null,
+    "second_dpi_confirmed": true,
+    "window_after_checks": {
+      "dpi": 192,
+      "width": 1113,
+      "height": 756,
+      "maximized": false
+    },
+    "restored_window_dpi": null,
+    "normal_close": false,
+    "exit": 0,
+    "events": [
+      "postgres_ready",
+      "writes_disabled",
+      "memory_recovered",
+      "transactions_drained",
+      "postgres_stopped",
+      "core_stopped"
+    ],
+    "remaining_ports": 0,
+    "survivors": 0,
+    "max_observed": false,
+    "observation_problems": [],
+    "utc": "2026-11-30T10:53:41.795990+00:00",
+    "pass": false
+  },
+  "release_shutdown_evaluated": {
+    "sha256": "969b79990e1de3a30ad5ce83696ca7bfd932a848549c9b9a414fd0c341490463",
+    "pass": true,
+    "original_runner_pass": false,
+    "offline_network_observations": 5,
+    "observed_event_order": [
+      "postgres_ready",
+      "writes_disabled",
+      "memory_recovered",
+      "transactions_drained",
+      "postgres_stopped",
+      "core_stopped"
+    ],
+    "evidence_sha256": {
+      "result.json": "b35c2d1b87e7012d025d55b16e1dbe720e1addb443e7380a539330ae6ab0f9bc",
+      "samples.json": "fe8fe8dea2f81aed063a23a37619aed9006b5b584e6940fbfa99cbb875cf163c",
+      "network-restored.json": "fae8e6d1abf2fc5c993ee8820422b8a8a2bea1b53bc4d837040070ce881e1cf8"
+    },
+    "assessment": "Validated ordered shutdown; original raw evidence retained",
+    "utc": "2026-11-30T10:56:18.754264+00:00"
+  },
+  "restored_network": {
+    "network": {
+      "ipv4_defaults": 1,
+      "ipv6_defaults": 1,
+      "external_route_count": 2,
+      "windows_connectivity": 3
+    },
+    "reconnected": true
+  },
+  "budget_b4_at_closeout": {
+    "used_bytes": 706012408,
+    "limit_bytes": 805306368
+  },
+  "resource_gate": {
+    "approved_change": "CR-I1-001",
+    "status": "Pass",
+    "real_system_low_memory": "Not Run",
+    "i5_mandatory_followup": "T09-PERF"
+  },
+  "minor_defect": "DEF-I1-STOP-LOG",
+  "raw_evidence_indexes": [
+    {
+      "local_path": "build/i1/desktop-dev/cargo-release-16.log",
+      "sha256": "06293f918e26897527d41a8f796d511f703b3d392e6dbf2a9afca2289ce8b356"
+    },
+    {
+      "local_path": "build/i1/desktop-dev/cargo-release-16.json",
+      "sha256": "e1f363673625873bc8e87b5dfe785999ba673e6c965fabcadb1ff5907414ff4c"
+    },
+    {
+      "local_path": "build/i1/desktop-dev/cargo-release-16-config.json",
+      "sha256": "d3af6008e5badde4c5275fb4bb58ee6ba0fad0d106f70e331b7c1bf6ce857a70"
+    },
+    {
+      "local_path": "build/i1/desktop-dev/cargo-release-16-exe.json",
+      "sha256": "c8adaef00181953d6ac8b61160cc87d0370fac2f6417fe4ea2c33025a877c011"
+    },
+    {
+      "local_path": "build/i1/desktop-dev/cargo-release-16-disk.json",
+      "sha256": "cc1eb4afb4a4809882ac9670d3d45072f76cc2f130a12e37dd1cd789ce7cf125"
+    },
+    {
+      "local_path": ".cache/i1/release-0006/invalid-flags/result.json",
+      "sha256": "279eac34a848c39bec3ad72add7cfeb53138f8a021fa85b9d2a95b86731e67f3"
+    },
+    {
+      "local_path": ".cache/i1/release-0006/field-01/online-baseline/result.json",
+      "sha256": "ad2fc17c026ebfedbae111842592cd9d8607d0e77e6f74a09863e67c6e0160d6"
+    },
+    {
+      "local_path": ".cache/i1/release-0006/field-01/online-baseline/samples.json",
+      "sha256": "6825f7870fbf98313ddd7ca6160c71acf4b971508afb66a392cbf9e7b6577f6b"
+    },
+    {
+      "local_path": ".cache/i1/release-0006/field-01/offline-retry-03/result.json",
+      "sha256": "a504cebea908058dfeadaccbb5d977c6b07d0c816cd3df41441b605ab632f92c"
+    },
+    {
+      "local_path": ".cache/i1/release-0006/field-01/offline-retry-03/samples.json",
+      "sha256": "0314d1661eeb01cd399a4b13babb9120d371aaa3ace3c66dbd67600f12e939f4"
+    },
+    {
+      "local_path": ".cache/i1/release-0006/field-01/result.json",
+      "sha256": "075e82a46b03dd0009f921e638ab09e0c260c654575bf82cee27994121485d5a"
+    },
+    {
+      "local_path": ".cache/i1/release-0006/field-01/close-retest-result.json",
+      "sha256": "dbe8dcdf224a191d65d5e6869e4f267c01e05ccc64a617257b4efd4d4e18aa93"
+    },
+    {
+      "local_path": ".cache/i1/release-0006/field-01/offline-close-only/pre-launch-network.jsonl",
+      "sha256": "eb2bd3a60b2a9b4b41b104ff82e55f122bd57020246f5cbf70fd9dcb4d12217d"
+    },
+    {
+      "local_path": ".cache/i1/release-0006/field-01/offline-close-only/result.json",
+      "sha256": "b35c2d1b87e7012d025d55b16e1dbe720e1addb443e7380a539330ae6ab0f9bc"
+    },
+    {
+      "local_path": ".cache/i1/release-0006/field-01/offline-close-only/samples.json",
+      "sha256": "fe8fe8dea2f81aed063a23a37619aed9006b5b584e6940fbfa99cbb875cf163c"
+    },
+    {
+      "local_path": ".cache/i1/release-0006/field-01/offline-close-only/network-restored.json",
+      "sha256": "fae8e6d1abf2fc5c993ee8820422b8a8a2bea1b53bc4d837040070ce881e1cf8"
+    },
+    {
+      "local_path": ".cache/i1/release-0006/field-01/close-evaluation.json",
+      "sha256": "c42a9fabb3421dbce33090b59e5a715bcb649b817ed491f8578860571e3fda12"
+    },
+    {
+      "local_path": ".cache/i1/release-0006/field-01/offline-retry-01/pre-launch-network.jsonl",
+      "sha256": "c2ab531ccce1471865a2bd222b3023e24ef0eff113128e3739bdd8133f49a126"
+    },
+    {
+      "local_path": ".cache/i1/release-0006/field-01/offline-retry-02/pre-launch-network.jsonl",
+      "sha256": "87fe5ee51140ddf51ce5a034d02e586f4f195922f2b61e2d7776397ce20a2565"
+    },
+    {
+      "local_path": ".cache/i1/release-0006/field-01/offline-retry-03/pre-launch-network.jsonl",
+      "sha256": "4705f49102ec75ff933c59ace785b4408546ff0af6abdcefdd634837e6e0c1ce"
+    },
+    {
+      "local_path": ".cache/i1/b4-benchmark-final-01/g-stable-01/run-01/samples.jsonl",
+      "sha256": "07ca75db73e87e09303213b04531cc0876bba845f57c80ea6c2e2e436f2e1cd7"
+    },
+    {
+      "local_path": "build/i1/desktop-dev/supervisor-review-0005-c-memory.log",
+      "sha256": "ee3d6645315364342a05e755eb27daf91561b4d3176fb0ee1fc3d6e85350332c"
+    }
+  ]
+}

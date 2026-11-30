@@ -15,6 +15,8 @@ from i1_resolve_cargo import CARGO_HOME, PROJECT
 
 OUTPUT = ROOT / 'build/i1/desktop-dev'
 LIMIT = 4 * GIB
+FROZEN = '2d6ee403d15f546398ad2ed0c929a90a79c0230e'
+RELEASE_STOP = LIMIT - 64 * 1024**2
 
 
 def live_bytes(directory):
@@ -30,7 +32,7 @@ def live_bytes(directory):
     return size
 
 
-def main(run, clean_target=False):
+def main(run, clean_target=False, release=False):
     report = json.loads((REPORTS / 'B3-desktop-inputs.json').read_text(encoding='utf-8'))
     if not (REPORTS / 'B3-execution-review.md').is_file() or sha(PROJECT / 'Cargo.lock') != LOCK:
         raise ValueError('The fixed desktop execution review and Cargo lock are required')
@@ -55,8 +57,9 @@ def main(run, clean_target=False):
     OUTPUT.mkdir(parents=True, exist_ok=True)
     tmp = OUTPUT / 'tmp'
     tmp.mkdir(exist_ok=True)
-    target_dir = OUTPUT / ('clean-target' if clean_target else 'target')
-    if clean_target and target_dir.exists():
+    profile = 'release' if release else 'debug'
+    target_dir = OUTPUT / ('release-target' if release else 'clean-target' if clean_target else 'target')
+    if (clean_target or release) and target_dir.exists():
         raise ValueError('The independent target must not already exist')
     env = child_environment()
     env.update(CARGO_HOME=str(CARGO_HOME), CARGO_TARGET_DIR=str(target_dir),
@@ -68,36 +71,60 @@ def main(run, clean_target=False):
                RC=str(SDK / 'bin' / SDK_VERSION / 'x64/rc.exe'))
     cargo = PREFIX / 'bin/cargo.exe'
     args = [cargo, 'build', '--locked', '--offline', '--target', TARGET, '--features', 'custom-protocol']
-    label = f'cargo-debug-{run}'
+    label = f'cargo-{profile}-{run}'
     generated = PROJECT / 'gen'
     initial_bytes = total(OUTPUT) + total(generated)
+    peak_bytes = initial_bytes
     next_measurement = time.monotonic()
 
     def guard():
-        nonlocal next_measurement
+        nonlocal next_measurement, peak_bytes
         now = time.monotonic()
         if now < next_measurement:
             return True
         next_measurement = now + 0.25
-        return live_bytes(OUTPUT) + live_bytes(generated) < LIMIT
+        current = live_bytes(OUTPUT) + live_bytes(generated)
+        peak_bytes = max(peak_bytes, current)
+        return current < (RELEASE_STOP if release else LIMIT)
 
     if initial_bytes >= LIMIT:
         raise RuntimeError('No budget remains in the existing desktop build directory')
     if clean_target and initial_bytes + total(OUTPUT / 'target') + 256 * 1024**2 >= LIMIT:
         raise RuntimeError('The measured first target plus transient reserve exceeds the build budget')
-    config = {'input_sha256': {str(p.relative_to(ROOT)): sha(p) for p in static + local}, 'env': env,
+    inputs = {str(p.relative_to(ROOT)): sha(p) for p in static + local}
+    estimate = None
+    if release:
+        subprocess.run(['git', 'diff', '--quiet', FROZEN, '--', 'apps/desktop/src-tauri/src', 'apps/desktop/src',
+                        'services/core'], cwd=ROOT, check=True)
+        reference = json.loads((OUTPUT / 'cargo-debug-14-config.json').read_text(encoding='utf-8'))
+        if inputs != reference['input_sha256'] or reference['source_commit'] != FROZEN:
+            raise RuntimeError('Release inputs differ from the frozen audited desktop inputs')
+        if (OUTPUT / f'{label}.log').exists():
+            raise RuntimeError('Release evidence from this approval already exists')
+        estimate = initial_bytes + total(OUTPUT / 'target') + 256 * 1024**2
+        if estimate >= RELEASE_STOP:
+            raise RuntimeError(f'Release admission would exceed the guarded allowance: {estimate} bytes')
+        args.insert(2, '--release')
+        env['CARGO_PROFILE_RELEASE_DEBUG_ASSERTIONS'] = 'false'
+    config = {'input_sha256': inputs, 'env': env,
               'source_commit': subprocess.check_output(
                   ['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
               'disk_budget_bytes': LIMIT, 'initial_build_bytes': initial_bytes,
               'started_unix': time.time()}
+    if release:
+        config.update(frozen_runtime_commit=FROZEN, admission_estimate_bytes=estimate, early_stop_bytes=RELEASE_STOP)
     with (OUTPUT / f'{label}-config.json').open('x', encoding='utf-8') as out:
         json.dump(config, out, indent=2)
     try:
-        execute(args, label, PROJECT, env, timeout=900, guard=guard, evidence=OUTPUT,
+        execute(args, label, PROJECT, env, timeout=1200 if release else 900, guard=guard, evidence=OUTPUT,
                 job_commit_limit=5 * GIB // 2)
     finally:
-        (OUTPUT / f'{label}-size.txt').write_text(str(total(OUTPUT) + total(generated)), encoding='ascii')
-    exe = target_dir / TARGET / 'debug/prts-copilot.exe'
+        final_bytes = total(OUTPUT) + total(generated)
+        (OUTPUT / f'{label}-size.txt').write_text(str(final_bytes), encoding='ascii')
+        if release:
+            (OUTPUT / f'{label}-disk.json').write_text(
+                json.dumps({'peak_sample_bytes': max(peak_bytes, final_bytes), 'end_bytes': final_bytes}), encoding='utf-8')
+    exe = target_dir / TARGET / profile / 'prts-copilot.exe'
     result = pe(exe)
     (OUTPUT / f'{label}-exe.json').write_text(json.dumps(result, indent=2), encoding='utf-8')
     print(json.dumps(result, indent=2))
@@ -106,6 +133,8 @@ def main(run, clean_target=False):
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('run', type=int, choices=range(1, 100), metavar='RUN_NUMBER')
-    cli.add_argument('--clean-target', action='store_true')
+    profiles = cli.add_mutually_exclusive_group()
+    profiles.add_argument('--clean-target', action='store_true')
+    profiles.add_argument('--release', action='store_true')
     options = cli.parse_args()
-    main(options.run, options.clean_target)
+    main(options.run, options.clean_target, options.release)

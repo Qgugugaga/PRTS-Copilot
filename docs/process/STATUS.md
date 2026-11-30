@@ -1,12 +1,12 @@
 # 项目状态
 
-更新日期 2026-11-30（Asia/Shanghai）。V0.6，正式文档 1.1，执行规范 1.2。I0 **ACCEPTED**，I1 **BLOCKED**，I2–I7 **NOT_STARTED**。
+更新日期 2026-11-30（Asia/Shanghai）。V0.6，正式文档 1.1，执行规范 1.2。I0 **ACCEPTED**，I1 **READY_FOR_REVIEW**，I2–I7 **NOT_STARTED**。
 
 ## 当前恢复入口
 
-- **REVIEW-I1-0004**。ChatGPT 指令提交 `34f862d93515e9372d78b91899effb0c562aefed`，审查基线 `8422965de2d87d7064086556f171f90333a37b6a`。冻结运行时代码仍为 `2d6ee403d15f546398ad2ed0c929a90a79c0230e`。发布提交的说明映射本地交付哈希。 [当前指令](../../prompts/NEXT_STEP.md) · [交接流程](GITHUB_HANDOFF.md)
-- B4-RESTORE-01 异目录逻辑恢复及冲突回滚通过，累计 673.46 / 768 MiB。SEC-I1-ACL-01 整改及正式工作台正常启停通过。新增 Windows 监督器、真实排空超时、鉴权和存储回归证据，沿用报告 0004 的 10/10 启停、1,800.172 秒及 I0 42/42。 [报告 0005](../../reports/I1/test_report_0005.md) · [正式矩阵](I1/GATE_REVIEW.md)
-- I1 仍 BLOCKED，剩下 **T01-B01**（受控离线及多 DPI）、**T01-F03**（真实低内存或获批等效证据）、**T02-D03**（实际 release profile）。下一轮等 ChatGPT 更新交接指令及负责人裁决。 [结项草案](I1/CLOSEOUT_DRAFT.md) · [CR-I1-001](I1/CR-I1-001.md)
+- **REVIEW-I1-0005**。ChatGPT 指令提交 `0b507fd33283de2977fd3a163f51ced973046d55`，审查基线 `8086a7708069fd1a647308d82f167bf4f413c516`。冻结运行时代码仍为 `2d6ee403d15f546398ad2ed0c929a90a79c0230e`。发布提交说明映射本地交付哈希。 [当前指令](../../prompts/NEXT_STEP.md) · [交接流程](GITHUB_HANDOFF.md)
+- CR-I1-001 获批后 T01-F03 Pass，真实低内存保持 Not Run 且为 I5 强制补验。BUILD-I1-RELEASE-01 采样峰值约 3.61 GiB，实际非法入参 4/4 拒绝、在线和离线启动、DPI 192/216、离线关闭与释放均取得证据。 [报告 0006](../../reports/I1/test_report_0006.md) · [正式矩阵](I1/GATE_REVIEW.md)
+- 门禁 17/17，通过原始离线关闭证据复核。已提交 I1 正式签收申请，轻微诊断日志问题 DEF-I1-STOP-LOG 保留。等待负责人签收及下一轮 ChatGPT 审查，I2 授权独立。 [正式签收申请](I1/CLOSEOUT_DRAFT.md) · [CR-I1-001](I1/CR-I1-001.md)
 
 ## 历史恢复点与授权
 

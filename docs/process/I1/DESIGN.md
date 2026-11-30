@@ -65,3 +65,7 @@ ADR-I1-005 现已获批。PostgreSQL 以项目私有进程、仅回环、SCRAM�
 独立恢复目标采用固定空白目录和临时回环端口，使用已批准的 PostgreSQL 17 工具及合成备份。先校验备份来源和哈希，再初始化目标和最小角色。恢复命令在事务内执行，保持已有数据库拒覆盖；用目标表结构碰撞验证错误退出和回滚。源库不启动，比较执行前后文件字节。容量预检将历史 B4、正式测试文件和本轮相关持久证据计入，批次期间记录采样峰值、间隔和停止原因。恢复范围为异目录逻辑恢复。 [PostgreSQL 17 pg_restore](https://www.postgresql.org/docs/17/app-pgrestore.html)
 
 存量 ACL 维护只显式写批准的两个对象。Windows 会传播可继承 ACE，因此停机时先收集这两个对象和子项安全描述符、本机校验值及当前用户归属。修改后验证密文字节、库内容、所有者和有效权限，再做正常启动关闭。安全描述符只本机留存。 [Windows DACL 继承](https://learn.microsoft.com/en-us/windows/win32/api/aclapi/nf-aclapi-setnamedsecurityinfow)
+
+### REVIEW-I1-0005 Release 开发验证
+
+在原工作区按固定 Cargo Release profile 构建 AMD64 单个 EXE，产物放独立 `release-target`。延续自有 Job 的内存和退出控制，以及默认文件/网络沙箱。先比较冻结源码、前端资源、Cargo 锁与已审入口。以既有完整目标目录实际字节加 256 MiB 临时余量估算，同时保留累计上限前的提前停止区间。正常模式采用编译时工作区，需负责人批准后才启动正式项目库进行只读应用验证。Release 与 debug 实证各自绑定 SHA256。 [Cargo Profile](https://doc.rust-lang.org/cargo/reference/profiles.html)
