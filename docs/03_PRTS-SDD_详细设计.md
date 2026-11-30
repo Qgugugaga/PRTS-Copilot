@@ -2,7 +2,7 @@
 
 **PRTS-SDD | 文档 1.1 | 需求基线 V0.6 · CR-I0-004 | 2026-11-28**
 
-I1 的版本化回环认证和状态接口见 [API 契约](process/I1/API_CONTRACT.md)。
+I1 的版本化回环认证和状态接口见 [API 契约](process/I1/API_CONTRACT.md)。设计契约的交付与验证状态见 [项目状态](process/STATUS.md)。
 
 # 1. 实时感知与采集
 ## 1.1 采集接口与选择

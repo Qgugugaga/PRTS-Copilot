@@ -2,7 +2,7 @@
 
 **PRTS-SAD | 文档 1.1 | 需求基线 V0.6 · CR-I0-004 | 2026-11-28**
 
-I1 桌面宿主、Core 和 PostgreSQL 的实际模块连接见 [I1 设计](process/I1/DESIGN.md)。
+I1 桌面宿主、Core 和 PostgreSQL 的实际模块连接见 [I1 设计](process/I1/DESIGN.md)。各阶段交付见 [项目状态](process/STATUS.md)。
 
 # 1. 总体结构与边界
 采用同机模块化单体核心 + 独立感知进程 + 持久化数据库。单 EXE 用户入口，不提供独立 Web 端；React 仅用于 Tauri 内部界面。架构以业务模块分离为主，不将每个引擎拆成微服务。
@@ -63,7 +63,7 @@ apps/desktop；services/{perception,core,intelligence}；engine/{rules,economy,p
 
 ## I0 评审记录索引（非规范性）
 
-WGC、快路径和多分辨率候选在 I0 单独登记。最后独立录像仍有定位阻塞。 V0.6 原要求与阶段门禁按现有正文执行。[I0 最终评审](process/I0/GATE_DRAFT.md)
+WGC、快路径和多分辨率候选在 I0 单独登记。早期独立录像的定位阻塞保留在预研记录中，修订后的门禁结果见 [I0 结项](../reports/I0/CLOSEOUT.md)。
 
 ## 文档 1.1 裁决记录
 
@@ -71,4 +71,4 @@ WGC 主、ADB 备和 scrcpy 评估设计保持。I0 验证最小真机数据流�
 
 ## I0 已签收状态（2026-11-28）
 
-V3 与 WGC 窄场景原型有通过证据，基础框架设计及数据库部署需在 I1 审查。[结项](../reports/I0/CLOSEOUT.md)。
+V3 与 WGC 窄场景原型有通过证据。基础框架设计及数据库部署的验收见 [I1 结项](../reports/I1/CLOSEOUT.md)。
