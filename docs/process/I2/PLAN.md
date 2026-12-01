@@ -1,6 +1,6 @@
 # I2 基础数据站
 
-当前交接 **REVIEW-I2-0003**。2026-12-01 负责人批准 **CR-I2-001**，允许稳定项目 ID `prts-*` 作为内部统一身份标识，`official_id` 无可靠来源时保持 Unknown。远程工作站交付与原机集成分别见 [报告 0003](../../../reports/I2/test_report_0003.md) 和 [报告 0004](../../../reports/I2/test_report_0004.md)。技能和模组覆盖仍待裁决。
+当前交接 **REVIEW-I2-0004** 有限补齐已完成，I2 保持 BLOCKED。2026-12-01 已批准的 CR-I2-001 仍适用。第 05 号 EXE 已验证新版导入、图鉴显示、未知配置持久化及回滚。基础档案 4/143 名，真实规程可选数为 0。停止本轮资料扩查，等待负责人裁决 [CR-I2-002](CR-I2-002.md) 与剩余 T03-DATA 验收。 [报告 0005](../../../reports/I2/test_report_0005.md)
 
 > 历史节点：REVIEW-I2-0001 启动授权与 REVIEW-I2-0002 远程包授权详见 [CHANGES](../CHANGES.md) 与 [报告 0002](../../../reports/I2/test_report_0002.md)。I1 签收见[归档](../../../reports/I1/CLOSEOUT.md)。当前状态见 [STATUS](../STATUS.md)。
 
