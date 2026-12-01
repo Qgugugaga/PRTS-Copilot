@@ -59,7 +59,7 @@ PRTS Copilot 是面向《明日方舟》卫戍协议模式的非官方 Windows �
 - T03-DATA 仍 Blocked；报告记录最终视觉复查及物理断网实机未执行。
 - I2 8 GiB 新增阶段预算、D 盘至少 20 GiB 可用空间护栏和符合条件的公开来源只读查询已获批准。新电脑必须重新检查本机空间，不能把旧电脑的实测容量当成新电脑证据。
 
-参考：[I2 计划](process/I2/PLAN.md) · [I2 报告 0001](../../reports/I2/test_report_0001.md) · [数据来源与权利](../../reports/I2/sources.md)。
+参考：[I2 计划](process/I2/PLAN.md) · [I2 报告 0001](../reports/I2/test_report_0001.md) · [数据来源与权利](../reports/I2/sources.md)。
 
 ### 2.2 当前 I2 数据权利待决事项
 

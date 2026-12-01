@@ -1,5 +1,9 @@
 # PRTS Copilot — I2 真实数据接入与交付收敛
 
+> **远程电脑交接（2026-12-01）**：新 Agent 请先阅读 [完整路线图](../docs/PROJECT_ROADMAP.md)、[远程操作手册](../docs/REMOTE_AGENT_RUNBOOK.md) 和 [启动提示词](REMOTE_AGENT_BOOTSTRAP.md)。本次仅增加交接文档，不扩大任何产品或系统授权。  
+> 当前仍以本文件下方 REVIEW-I2-0002 为具体任务。I2-0002 允许范围内的公开来源只读调查可继续；PRTS CC BY-NC-SA 数据包采用、批量复制/存储/再分发仍须负责人明确批准。不要以路线图代替授权。  
+> 远程电脑必须先盘点本机环境；原电脑的虚拟环境、数据库、凭据、模型、缓存和游戏样本不会随 GitHub clone 迁移。真实游戏测试只能在实际游戏电脑完成。
+
 - 交接：REVIEW-I2-0002
 - 审查基线：302eff2550e45b2dc91c7906fe756e1d549a4ee2
 - 当前状态：[STATUS](../docs/process/STATUS.md)；REVIEW-I2-0001 已执行至阻塞点，不重复。
