@@ -222,8 +222,8 @@ class LocalRequestGate:
                 return await reject('unsupported_media_type', '请求类型无效', 415)
         limit = MAX_REQUEST_BYTES
         if data_request:
-            from i2_models import MAX_CATALOG_BYTES
-            limit = MAX_CATALOG_BYTES
+            from i2_models import MAX_STATION_REQUEST_BYTES
+            limit = MAX_STATION_REQUEST_BYTES
         body = bytearray()
         try:
             async with asyncio.timeout(2):

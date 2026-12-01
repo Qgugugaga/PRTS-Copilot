@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "season": "standard-series-i",
+  "version": "cn-s1-notice-sample-20261201",
+  "label": "规程·序列Ⅰ · 公告名称补充样本",
+  "kind": "reference",
+  "sources": [
+    {
+      "id": "notice-6239",
+      "title": "鹰角网络 12 月 2 日维护公告",
+      "version": "2026-11-30 公告",
+      "rights": "citation",
+      "basis": "仅索引规程问题修复段落明确提及的干员名称。未收录计划变更、机制数值、原文或图像。",
+      "url": "https://ak.hypergryph.com/news/6239"
+    },
+    {
+      "id": "notice-6230",
+      "title": "鹰角网络 11 月 16 日更新公告",
+      "version": "2026-11-16 公告",
+      "rights": "citation",
+      "basis": "仅索引规程问题修复段落明确提及的敌人名称。",
+      "url": "https://ak.hypergryph.com/news/6230"
+    }
+  ],
+  "entries": [
+    {"id": "notice-op-02", "kind": "operator", "name": "温蒂", "source_id": "notice-6239"},
+    {"id": "notice-enemy-01", "kind": "enemy", "name": "假想敌：鳍", "source_id": "notice-6230"}
+  ]
+}

@@ -11,6 +11,8 @@ Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max
 Kind = Literal['operator', 'skill', 'module', 'weapon', 'strategy', 'map', 'enemy']
 KIND_VALUES = ('operator', 'skill', 'module', 'weapon', 'strategy', 'map', 'enemy')
 MAX_CATALOG_BYTES = 2 * 1024 * 1024
+MAX_STATION_ENVELOPE_BYTES = 64
+MAX_STATION_REQUEST_BYTES = MAX_CATALOG_BYTES + MAX_STATION_ENVELOPE_BYTES
 MAX_PROFILE_BYTES = 40 * 1024
 Revision = Annotated[int, Field(ge=0, lt=2**53 - 1)]
 Ownership = Literal['unknown', 'owned', 'not_owned']

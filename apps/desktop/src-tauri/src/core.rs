@@ -19,7 +19,9 @@ const HEALTH: Duration = Duration::from_secs(2);
 const SHUTDOWN: Duration = Duration::from_secs(25);
 const MAX_HANDSHAKE: u64 = 256;
 const MAX_RESPONSE: usize = 64 * 1024;
-const MAX_STATION_REQUEST: usize = 2 * 1024 * 1024;
+const MAX_CATALOG_BYTES: usize = 2 * 1024 * 1024;
+const MAX_STATION_ENVELOPE_BYTES: usize = 64;
+const MAX_STATION_REQUEST: usize = MAX_CATALOG_BYTES + MAX_STATION_ENVELOPE_BYTES;
 
 pub struct Supervisor {
     state: Arc<Mutex<&'static str>>,

@@ -62,6 +62,7 @@
 - 不自动创建 SSH 密钥；优先复用已有 Git Credential Manager / gh 登录。
 - 如果当前账号只有读取权限，明确报告需要仓库写权限；不要借用其他人的令牌。
 - 检查 git config user.name 和 git config user.email；如未配置，询问负责人使用何种 GitHub noreply 身份，不要猜测或伪造作者。
+- 公开仓库的 `ls-remote` 可匿名成功。GCM 的 `git credential-manager github list --no-ui` 仅核查已登记账号。公开提交前核对实际作者邮箱符合[脱敏同步约定](process/GITHUB_HANDOFF.md)，汇报只写核查结论。
 
 ## 4. 克隆或恢复本地工作区
 
@@ -133,6 +134,7 @@
 - Tauri 2.12.7，React 19.2.6，TypeScript 6.0.3，Vite 8.3.7。
 - 原电脑使用 CPython 3.14.0 AMD64 隔离环境；该虚拟环境不在 GitHub，不能复制或假设另一台电脑已有。
 - 原电脑使用 EDB PostgreSQL 17.12-2；数据库目录、DPAPI 密文、凭据和实际数据不在 GitHub，不得从原电脑仓库路径猜测或迁移。
+- 重建 Core 时可核对 [B2 Python 哈希锁](../reports/I1/B2-execution-lock.txt)、[B4 驱动哈希锁](../reports/I1/B4-driver-lock.txt)和 [PG 文件白名单](../reports/I1/B4-postgres-whitelist.json)。开发 EXE 由构建时的仓库路径定位 Core，依赖该项目下的 `.venv-i1-core` 和经校验的 `.cache/i1/pg-17.12-2`。第 04 号冻结件的视觉复查可在原机进行；新路径重建须独立登记哈希。
 - 原电脑构建记录使用 Windows x64 MSVC 工具链和 Windows SDK 10.0.17763.0。新电脑先检查实际安装版本和 Tauri/Rust 兼容性。
 - 不需要为了当前项目默认安装 Java/JDK、MinGW、Docker、WSL2 或额外服务；只有当前任务确实需要并经批准后再考虑。
 

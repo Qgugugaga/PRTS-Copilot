@@ -51,8 +51,13 @@ function message(error: unknown) {
   return (typeof error === 'string' && messages[error]) || '未能完成操作，请核对所选文件或本机数据服务。';
 }
 
+const MAX_CATALOG_BYTES = 2 * 1024 * 1024;
+const MAX_STATION_ENVELOPE_BYTES = 64;
+const MAX_STATION_REQUEST_BYTES = MAX_CATALOG_BYTES + MAX_STATION_ENVELOPE_BYTES;
+
 async function station<T>(action: string, inputs: Record<string, unknown> = {}) {
   const payload = JSON.stringify({ action, ...inputs });
+  if (new TextEncoder().encode(payload).length > MAX_STATION_REQUEST_BYTES) throw 'DATA_TOO_LARGE';
   return JSON.parse(await invoke<string>('data_station', { payload })) as T;
 }
 
@@ -166,7 +171,7 @@ function CatalogView({ listing, refresh }: { listing: Listing; refresh: () => vo
     setOperation('import');
     setNotice('');
     try {
-      const catalog = await readJson(catalogFile, 2 * 1024 * 1024);
+      const catalog = await readJson(catalogFile, MAX_CATALOG_BYTES);
       const result = await station<{ version: string; count: number }>('catalog_import', { catalog });
       setSelectedVersion(result.version);
       setPage(0);

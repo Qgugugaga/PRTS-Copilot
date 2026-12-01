@@ -337,15 +337,15 @@ PRTS Copilot 是面向《明日方舟》卫戍协议模式的非官方 Windows �
 
 ## 13. 权威文件索引
 
-- 长期规则与授权：[AGENTS.md](../../AGENTS.md)
+- 长期规则与授权：[AGENTS.md](../AGENTS.md)
 - 当前状态唯一入口：[STATUS.md](process/STATUS.md)
-- 当前执行任务：[NEXT_STEP.md](../../prompts/NEXT_STEP.md)
+- 当前执行任务：[NEXT_STEP.md](../prompts/NEXT_STEP.md)
 - 产品需求：[SRS](01_PRTS-SRS_需求分析.md)
 - 总体架构：[SAD](02_PRTS-SAD_结构设计.md)
 - 详细设计：[SDD](03_PRTS-SDD_详细设计.md)
 - 测试规格：[STR](04_PRTS-STR_测试规格及报告.md)
 - 研发过程：[SDP](05_PRTS-SDP_研发过程.md)
-- I2 计划与报告：[I2 PLAN](process/I2/PLAN.md) · [I2 Report](../reports/I2/test_report_0001.md)
+- I2 计划与报告：[I2 PLAN](process/I2/PLAN.md) · [原机交付 0001](../reports/I2/test_report_0001.md) · [新机核查 0002](../reports/I2/test_report_0002.md)
 - GitHub/远程电脑操作：[Remote Agent Runbook](REMOTE_AGENT_RUNBOOK.md)
 - 可直接交给新 Agent 的启动提示：[Remote Agent Bootstrap](../prompts/REMOTE_AGENT_BOOTSTRAP.md)
 

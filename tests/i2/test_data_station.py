@@ -12,7 +12,9 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
+sys.path.insert(0, str(ROOT / 'services/core'))
 from i1_verify_core_process import request  # noqa: E402
+from i2_models import MAX_STATION_REQUEST_BYTES  # noqa: E402
 
 CATALOG = json.loads(Path(__file__).with_name('fixtures').joinpath('catalog.json').read_bytes())
 
@@ -77,8 +79,10 @@ class StationTests(unittest.TestCase):
                                      method='POST', body=b'{}')[0], 415)
             self.assertEqual(request(port, '/api/v1/data', token, {'Origin': 'http://example.invalid'},
                                      method='POST', body=b'{}')[0], 403)
+            over = MAX_STATION_REQUEST_BYTES + 1
+            full, tail = divmod(over, 65536)
             self.assertEqual(request(port, '/api/v1/data', token, {'Content-Type': 'application/json'}, method='POST',
-                                     chunks=[b' ' * 65536] * 32 + [b' '])[0], 413)
+                                     chunks=[b' ' * 65536] * full + ([b' ' * tail] if tail else []))[0], 413)
             status, listing = call(endpoint, 'catalog_list')
             self.assertEqual(status, 200)
             active = listing['active']
