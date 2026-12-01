@@ -43,6 +43,66 @@ def credential_dacl(path):
         free(descriptor)
 
 
+class _AclSizeInfo(c.Structure):
+    _fields_ = [('AceCount', w.DWORD), ('AclBytesInUse', w.DWORD), ('AclBytesFree', w.DWORD)]
+
+
+class _AceHeader(c.Structure):
+    _fields_ = [('AceType', c.c_ubyte), ('AceFlags', c.c_ubyte), ('AceSize', w.WORD)]
+
+
+class _AccessAllowedAce(c.Structure):
+    _fields_ = [('Header', _AceHeader), ('Mask', w.DWORD), ('SidStart', w.DWORD)]
+
+
+def credential_aces(path):
+    """Return (dacl_protected, [(ace_type, ace_flags, mask, sid_string), ...]) from Win32 DACL."""
+    adv = c.WinDLL('advapi32', use_last_error=True)
+    adv.GetNamedSecurityInfoW.argtypes = (w.LPCWSTR, c.c_int, w.DWORD, c.c_void_p, c.c_void_p,
+                                          c.POINTER(c.c_void_p), c.c_void_p, c.POINTER(c.c_void_p))
+    adv.GetNamedSecurityInfoW.restype = w.DWORD
+    adv.GetSecurityDescriptorControl.argtypes = (c.c_void_p, c.POINTER(w.WORD), c.POINTER(w.DWORD))
+    adv.GetSecurityDescriptorControl.restype = w.BOOL
+    adv.GetAclInformation.argtypes = (c.c_void_p, c.c_void_p, w.DWORD, c.c_int)
+    adv.GetAclInformation.restype = w.BOOL
+    adv.GetAce.argtypes = (c.c_void_p, w.DWORD, c.POINTER(c.c_void_p))
+    adv.GetAce.restype = w.BOOL
+    adv.ConvertSidToStringSidW.argtypes = (c.c_void_p, c.POINTER(w.LPCWSTR))
+    adv.ConvertSidToStringSidW.restype = w.BOOL
+    free = c.WinDLL('kernel32', use_last_error=True).LocalFree
+    free.argtypes = (c.c_void_p,)
+    free.restype = c.c_void_p
+    descriptor, dacl = c.c_void_p(), c.c_void_p()
+    status = adv.GetNamedSecurityInfoW(str(path), 1, 4, None, None, c.byref(dacl), None, c.byref(descriptor))
+    if status:
+        raise c.WinError(status)
+    try:
+        ctrl, rev = w.WORD(), w.DWORD()
+        if not adv.GetSecurityDescriptorControl(descriptor, c.byref(ctrl), c.byref(rev)):
+            raise c.WinError(c.get_last_error())
+        protected = bool(ctrl.value & 0x1000)  # SE_DACL_PROTECTED
+        info = _AclSizeInfo()
+        if not adv.GetAclInformation(dacl, c.byref(info), c.sizeof(info), 2):
+            raise c.WinError(c.get_last_error())
+        aces = []
+        for idx in range(info.AceCount):
+            ace_ptr = c.c_void_p()
+            if not adv.GetAce(dacl, idx, c.byref(ace_ptr)):
+                raise c.WinError(c.get_last_error())
+            ace = c.cast(ace_ptr, c.POINTER(_AccessAllowedAce)).contents
+            sid_ptr = ace_ptr.value + _AccessAllowedAce.SidStart.offset
+            sid_text = w.LPCWSTR()
+            if not adv.ConvertSidToStringSidW(sid_ptr, c.byref(sid_text)):
+                raise c.WinError(c.get_last_error())
+            try:
+                aces.append((ace.Header.AceType, ace.Header.AceFlags, ace.Mask, sid_text.value))
+            finally:
+                free(c.cast(sid_text, c.c_void_p))
+        return protected, aces
+    finally:
+        free(descriptor)
+
+
 class ProtectedCredentialsTest(unittest.TestCase):
     def test_existing_acl_can_be_tightened_without_changing_bytes(self):
         with tempfile.TemporaryDirectory(dir=ROOT / '.cache/i1') as test:
@@ -58,7 +118,9 @@ class ProtectedCredentialsTest(unittest.TestCase):
             acl = credential_dacl(old)
             self.assertTrue(acl.startswith('D:P'))
             self.assertEqual(acl.count('('), 1)
-            self.assertIn(f'(A;;FA;;;{sid})', acl)
+            protected, aces = credential_aces(old)
+            self.assertTrue(protected)
+            self.assertEqual(aces, [(0, 0, 0x001F01FF, sid)])
 
     def test_roundtrip_and_corruption_preserves_existing_database(self):
         with tempfile.TemporaryDirectory(dir=ROOT / '.cache/i1') as test:
@@ -75,7 +137,9 @@ class ProtectedCredentialsTest(unittest.TestCase):
             acl = credential_dacl(path)
             self.assertTrue(acl.startswith('D:P'))
             self.assertEqual(acl.count('('), 1)
-            self.assertIn(f'(A;;FA;;;{sid})', acl)
+            protected, aces = credential_aces(path)
+            self.assertTrue(protected)
+            self.assertEqual(aces, [(0, 0, 0x001F01FF, sid)])
             database.mkdir()
             self.assertEqual(credentials(path, database, sid), (engine, admin, app))
             sentinel = database / 'existing_data'

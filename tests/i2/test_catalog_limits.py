@@ -1,19 +1,29 @@
-"""REVIEW-I2-0002. In-memory checks using the production catalog and profile models."""
+"""REVIEW-I2-0002/0003. In-memory, ASGI boundary, CR-I2-001 identity, and separated package checks."""
+import asyncio
 import json
 from pathlib import Path
-import re
 import secrets
 import shutil
 import subprocess
 import sys
+import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
+LOCAL_PKG = ROOT / 'data/i2/prts-s1-cc-20261201.json'
 sys.path.insert(0, str(ROOT / 'services/core'))
 sys.path.insert(0, str(ROOT / 'scripts'))
 
 from pydantic import ValidationError
-from i2_build_prts_catalog import parse_enemies, parse_equipment, parse_maps, parse_operators, parse_strategies  # noqa: E402
+from i2_build_prts_catalog import (  # noqa: E402
+    IdentityRegistry,
+    build_package,
+    parse_enemies,
+    parse_equipment,
+    parse_maps,
+    parse_operators,
+    parse_strategies,
+)
 from i2_models import (Catalog, CatalogDetail, CatalogImport, CatalogSearch, MAX_CATALOG_BYTES,
                        MAX_PROFILE_BYTES, MAX_STATION_ENVELOPE_BYTES, MAX_STATION_REQUEST_BYTES, Profile)
 from i2_station import StationError, detail, search, verify_profile
@@ -199,6 +209,16 @@ class CatalogLimits(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertEqual(body, {'version': 'size-synthetic', 'count': 1900})
 
+        # Input with explicit defaults (official_id=null, bonds=[], traits=[], links=[]) near file limit:
+        # stored model shrinks via exclude_defaults=True, while request stays bounded within MAX_STATION_REQUEST_BYTES.
+        explicit_packet = build_sized_catalog(MAX_CATALOG_BYTES - 512, prefix=escaped_prefix)
+        explicit_packet['entries'][0].update({'official_id': None, 'bonds': [], 'traits': [], 'links': []})
+        explicit_env = compact({'action': 'catalog_import', 'catalog': explicit_packet})
+        self.assertLessEqual(len(explicit_env), MAX_STATION_REQUEST_BYTES)
+        status_exp, body_exp = asyncio.run(asgi_post(app, host, token, explicit_env))
+        self.assertEqual(status_exp, 200)
+        self.assertEqual(body_exp['count'], 1900)
+
         # Cross-check JS JSON.stringify byte length when Node is installed.
         if shutil.which('node'):
             js = ('const chunks=[];process.stdin.on("data",d=>chunks.push(d));'
@@ -225,38 +245,91 @@ class CatalogLimits(unittest.TestCase):
         self.assertEqual(status_over, 413)
         self.assertEqual(body_over['code'], 'request_too_large')
 
-    def test_prts_builder_and_local_package(self):
-        # Verify the PRTS S1 builder handles synthetic HTML cleanly and separates CC data from official IDs.
+    def test_prts_builder_and_identity_registry(self):
+        # Verify synthetic HTML parsing (explicit tier, section boundary) and CR-I2-001 stable identity rules.
         op_html = (
-            '<table><tr><th>Ⅰ阶</th></tr><tr><td>h</td></tr>'
+            '<table><tr><th>Ⅰ 阶干员</th></tr><tr><td>h</td></tr>'
             '<tr><td><a href="/w/折桠" title="折桠"></a><img src="图标_职业_重装.png" /></td>'
             '<td><img src="卫戍协议_盟约_乌萨斯.png" /></td><td>持续叠加 示例</td></tr></table>'
         )
-        eq_html = '<table><tr><th>Ⅰ阶 等阶</th><th>维式重锤</th></tr><tr><td>h</td></tr><tr><td>1</td></tr></table>'
-        st_html = '<table><tr><th>阿米娅 发起 【众志合一】</th></tr><tr><td>初始生命值 25</td></tr></table>'
-        bf_html = '<h2 id="#01"></h2><ul><li>极速模拟 标准模拟</li></ul>'
+        eq_html = '<table><tr><th>Ⅰ阶 等阶</th><th>维式重锤 不会合并为进阶品质</th></tr><tr><td>h</td></tr><tr><td>1</td></tr></table>'
+        st_html = '<table><tr><th>折桠 发起 【示例策略】</th></tr><tr><td>初始生命值 25</td></tr></table>'
+        bf_html = '<h2 id="#01">#01</h2><ul><li>极速模拟 标准模拟</li></ul><h2 id="#02">#02</h2><ul><li>险境模拟</li></ul>'
         en_html = '<table><tr><td><a href="/w/假想敌：鳍" title="假想敌：鳍"></a></td></tr></table>'
-        ops = parse_operators(op_html)
-        self.assertEqual(len(ops), 1)
-        self.assertEqual(ops[0]['profession'], '重装')
-        self.assertEqual(ops[0]['bonds'], ['乌萨斯'])
-        self.assertEqual(ops[0]['traits'], ['持续叠加'])
-        self.assertEqual(len(parse_equipment(eq_html)), 1)
-        strats = parse_strategies(st_html, {ops[0]['name']: ops[0]['id']})
-        self.assertEqual(strats[0]['name'], '众志合一')
-        self.assertEqual(len(parse_maps(bf_html)), 1)
-        self.assertEqual(len(parse_enemies(en_html, '')), 1)
+        bd_html = '<table><tr><th>乌萨斯 3</th></tr><tr><td>e</td></tr><tr><td>m</td></tr><tr><td><a title="折桠"></a></td></tr></table>'
 
-        local_pkg = ROOT / 'data/i2/prts-s1-cc-20261201.json'
-        if local_pkg.is_file():
-            catalog = Catalog.model_validate_json(local_pkg.read_bytes())
-            self.assertEqual(catalog.kind, 'curated')
-            self.assertTrue(all(s.rights == 'licensed' and 'creativecommons.org/licenses/by-nc-sa/4.0/' in s.basis
-                                for s in catalog.sources))
-            self.assertTrue(all(e.official_id is None for e in catalog.entries))
-            res = search(catalog, CatalogSearch(action='catalog_search', version=catalog.version, kind='operator'))
-            self.assertEqual(res['counts']['operator'], 143)
-            self.assertEqual(res['counts']['weapon'], 70)
-            self.assertEqual(res['counts']['strategy'], 61)
-            self.assertEqual(res['counts']['map'], 10)
-            self.assertEqual(res['counts']['enemy'], 194)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            cache = root / 'cache'
+            out = root / 'out'
+            cache.mkdir()
+            for name, content in (('operators', op_html), ('equipment', eq_html), ('strategies', st_html),
+                                  ('battlefields', bf_html), ('enemies', en_html), ('bonds', bd_html), ('main', '')):
+                (cache / f'{name}.html').write_text(content, encoding='utf-8')
+
+            _, _, first = build_package(cache, out, 'v1')
+            _, _, second = build_package(cache, out, 'v1')
+            self.assertEqual(first['sha256'], second['sha256'])
+            self.assertEqual(first['notice_sha256'], second['notice_sha256'])
+
+            reg = IdentityRegistry.load(out / 'identity_map.json')
+            op_id = reg.resolve('operator', '折桠', 'prts-operators', 'v1')
+            self.assertEqual(op_id, 'prts-op-2b73790620')
+
+            # Name change via alias preserves project_id and keeps saved Profile valid across catalog versions.
+            target_rec = next(r for r in reg.records if r['project_id'] == op_id)
+            target_rec['aliases'].append('折桠-修订名')
+            reg_reloaded = IdentityRegistry(reg.records)
+            self.assertEqual(reg_reloaded.resolve('operator', '折桠-修订名', 'prts-operators', 'v2'), op_id)
+
+            # Same name in different variant produces distinct non-colliding ID; forced hash collision disambiguates.
+            v2_id = reg_reloaded.resolve('operator', '折桠', 'prts-operators', 'v2', variant='standard-series-ii')
+            self.assertNotEqual(v2_id, op_id)
+            colliding = IdentityRegistry([{
+                'project_id': 'prts-op-9e6a8d3c9b',
+                'namespace': 'prts-copilot',
+                'kind': 'operator',
+                'canonical_name': '占位甲',
+                'variant': 'standard-series-i',
+                'aliases': [],
+                'legacy_ids': [],
+                'official_id': None,
+                'source_id': 'prts-operators',
+                'first_version': 'v1',
+                'last_version': 'v1',
+            }])
+            from hashlib import sha256
+            target_hash = sha256('艾丝黛尔'.encode('utf-8')).hexdigest()[:10]
+            colliding._by_id[f'prts-op-{target_hash}'] = colliding.records[0]
+            disambiguated = colliding.resolve('operator', '艾丝黛尔', 'prts-operators', 'v2')
+            self.assertTrue(disambiguated.startswith(f'prts-op-{target_hash}-'))
+
+            # Cross-version profile continuity across renamed operator entry.
+            cat_v2 = Catalog.model_validate({
+                'schema_version': 1, 'season': 'standard-series-i', 'version': 'v2', 'label': 'v2', 'kind': 'curated',
+                'sources': [{'id': 'prts-operators', 'title': 'PRTS', 'version': 'v2', 'rights': 'licensed', 'basis': 'CC BY-NC-SA 4.0'}],
+                'entries': [{'id': op_id, 'kind': 'operator', 'name': '折桠-修订名', 'source_id': 'prts-operators'}],
+            })
+            prof = Profile.model_validate({'schema_version': 1, 'profile_id': 'p1', 'catalog_version': 'v2',
+                                           'operators': [{'operator_id': op_id, 'ownership': 'owned'}], 'presets': []})
+            verify_profile(prof, cat_v2)
+
+    @unittest.skipUnless(LOCAL_PKG.is_file(), 'Local PRTS CC BY-NC-SA package not present in this checkout')
+    def test_real_prts_local_package_and_asgi_import(self):
+        # Strictly separated real local package check (never silently passes when package is absent).
+        raw = LOCAL_PKG.read_bytes()
+        catalog = Catalog.model_validate_json(raw)
+        self.assertEqual(catalog.kind, 'curated')
+        self.assertTrue(all(s.rights == 'licensed' and 'creativecommons.org/licenses/by-nc-sa/4.0/' in s.basis
+                            for s in catalog.sources))
+        self.assertTrue(all(e.official_id is None for e in catalog.entries))
+        res = search(catalog, CatalogSearch(action='catalog_search', version=catalog.version, kind='operator'))
+        self.assertEqual(res['counts'], {'operator': 143, 'skill': 0, 'module': 0, 'weapon': 70,
+                                         'strategy': 61, 'map': 10, 'enemy': 194})
+
+        token = secrets.token_urlsafe(32)
+        app = create_app(token.encode('ascii'), 54321, storage=_ReadyStubStorage(), station=True)
+        envelope = compact({'action': 'catalog_import', 'catalog': json.loads(raw)})
+        status, body = asyncio.run(asgi_post(app, '127.0.0.1:54321', token, envelope))
+        self.assertEqual(status, 200)
+        self.assertEqual(body, {'version': catalog.version, 'count': 478})

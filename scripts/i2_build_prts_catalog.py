@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT / 'services/core'))
 from i2_models import Catalog  # noqa: E402
 
 ROMAN_TIER = {'Ⅰ': 1, 'Ⅱ': 2, 'Ⅲ': 3, 'Ⅳ': 4, 'Ⅴ': 5, 'Ⅵ': 6}
+KIND_PREFIX = {'operator': 'op', 'weapon': 'wp', 'strategy': 'st', 'map': 'mp', 'enemy': 'en'}
 TRAIT_TAGS = ('持续叠加', '单次叠加', '整备能力', '作战能力', '特异化')
 CC_NOTICE = (
     'CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)；'
@@ -32,15 +33,90 @@ PAGE_URLS = {
     'battlefields': 'https://prts.wiki/w/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%C2%B7%E8%A7%84%E7%A8%8B/%E6%88%98%E5%9C%BA%E4%B8%80%E8%A7%88',
     'enemies': 'https://prts.wiki/w/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%C2%B7%E8%A7%84%E7%A8%8B/PRTS%E7%9B%9F%E7%BA%A6%E8%AE%B0%E5%BD%95/%E6%95%8C%E6%96%B9%E8%B5%84%E6%96%99',
     'main': 'https://prts.wiki/w/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%C2%B7%E8%A7%84%E7%A8%8B',
+    'bonds': 'https://prts.wiki/w/%E5%8D%AB%E6%88%8D%E5%8D%8F%E8%AE%AE%C2%B7%E8%A7%84%E7%A8%8B/PRTS%E7%9B%9F%E7%BA%A6%E8%AE%B0%E5%BD%95/%E7%9B%9F%E7%BA%A6%E6%8A%A5%E5%91%8A',
 }
-
-
-def stable_id(prefix: str, key: str) -> str:
-    return f'prts-{prefix}-{sha256(key.encode("utf-8")).hexdigest()[:10]}'
 
 
 def strip_tags(fragment: str) -> str:
     return unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', fragment))).strip()
+
+
+class IdentityRegistry:
+    """CR-I2-001 version-traceable project identity map preserving legacy keys and aliases."""
+
+    def __init__(self, records: list[dict] | None = None):
+        self.records: list[dict] = list(records or [])
+        self._by_id: dict[str, dict] = {}
+        self._by_key: dict[tuple[str, str, str], dict] = {}
+        for rec in self.records:
+            pid = rec['project_id']
+            if pid in self._by_id:
+                raise ValueError(f'Duplicate project_id in registry: {pid}')
+            self._by_id[pid] = rec
+            for alias in [rec['canonical_name'], *rec.get('aliases', [])]:
+                key = (rec['kind'], rec['variant'], alias)
+                if key in self._by_key and self._by_key[key]['project_id'] != pid:
+                    raise ValueError(f'Conflicting registry mapping for {key}')
+                self._by_key[key] = rec
+
+    @classmethod
+    def load(cls, path: Path) -> 'IdentityRegistry':
+        if not path.is_file():
+            return cls([])
+        data = json.loads(path.read_text(encoding='utf-8'))
+        return cls(data.get('records', []))
+
+    def save(self, path: Path) -> None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        payload = {
+            'schema_version': 1,
+            'namespace': 'prts-copilot',
+            'records': sorted(self.records, key=lambda r: (r['kind'], r['variant'], r['project_id'])),
+        }
+        path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+    def resolve(self, kind: str, name: str, source_id: str, version: str,
+                variant: str = 'standard-series-i', legacy_id: str | None = None) -> str:
+        existing = self._by_key.get((kind, variant, name))
+        if existing is None and legacy_id and legacy_id in self._by_id:
+            candidate = self._by_id[legacy_id]
+            if candidate['kind'] != kind or candidate['variant'] != variant:
+                raise ValueError(f'Legacy ID {legacy_id} conflicts on kind/variant')
+            existing = candidate
+        if existing is not None:
+            if name != existing['canonical_name'] and name not in existing.setdefault('aliases', []):
+                existing['aliases'].append(name)
+            self._by_key[(kind, variant, name)] = existing
+            existing['last_version'] = version
+            existing['source_id'] = source_id
+            return existing['project_id']
+
+        prefix = KIND_PREFIX[kind]
+        # Preserve first-batch deterministic key (standard-series-i hashes bare name).
+        seed = name if variant == 'standard-series-i' else f'{variant}:{name}'
+        digest = sha256(seed.encode('utf-8')).hexdigest()
+        candidate_id = f'prts-{prefix}-{digest[:10]}'
+        suffix = 1
+        while candidate_id in self._by_id:
+            candidate_id = f'prts-{prefix}-{digest[:10]}-{suffix}'
+            suffix += 1
+        rec = {
+            'project_id': candidate_id,
+            'namespace': 'prts-copilot',
+            'kind': kind,
+            'canonical_name': name,
+            'variant': variant,
+            'aliases': [],
+            'legacy_ids': [legacy_id] if legacy_id else [],
+            'official_id': None,
+            'source_id': source_id,
+            'first_version': version,
+            'last_version': version,
+        }
+        self.records.append(rec)
+        self._by_id[candidate_id] = rec
+        self._by_key[(kind, variant, name)] = rec
+        return candidate_id
 
 
 def page_meta(html: str, page_key: str) -> dict:
@@ -59,11 +135,19 @@ def page_meta(html: str, page_key: str) -> dict:
     }
 
 
-def parse_operators(html: str) -> list[dict]:
+def parse_operators(html: str, registry: IdentityRegistry | None = None, version: str = 'curated') -> list[dict]:
+    registry = registry or IdentityRegistry()
     entries = []
     seen = set()
-    for tier_idx, tbl in enumerate(re.findall(r'<table\b[^>]*>.*?</table>', html, re.S), 1):
-        for row in re.findall(r'<tr\b[^>]*>.*?</tr>', tbl, re.S)[2:]:
+    for tbl in re.findall(r'<table\b[^>]*>.*?</table>', html, re.S):
+        rows = re.findall(r'<tr\b[^>]*>.*?</tr>', tbl, re.S)
+        if len(rows) < 3:
+            continue
+        hdr = strip_tags(rows[0])
+        tier = next((val for roman, val in ROMAN_TIER.items() if roman in hdr), None)
+        if tier is None:
+            raise ValueError(f'Missing explicit tier in operator table header: {hdr!r}')
+        for row in rows[2:]:
             tds = re.findall(r'<td\b[^>]*>(.*?)</td>', row, re.S)
             if len(tds) < 3:
                 continue
@@ -79,11 +163,11 @@ def parse_operators(html: str) -> list[dict]:
             trait_raw = strip_tags(tds[2])
             traits = [tag for tag in TRAIT_TAGS if tag in trait_raw][:12]
             entries.append({
-                'id': stable_id('op', name),
+                'id': registry.resolve('operator', name, 'prts-operators', version),
                 'kind': 'operator',
                 'name': name[:80],
                 'source_id': 'prts-operators',
-                'tier': tier_idx,
+                'tier': tier,
                 'profession': m_prof.group(1).strip() if m_prof else None,
                 'bonds': bonds,
                 'traits': traits,
@@ -91,7 +175,8 @@ def parse_operators(html: str) -> list[dict]:
     return entries
 
 
-def parse_equipment(html: str) -> list[dict]:
+def parse_equipment(html: str, registry: IdentityRegistry | None = None, version: str = 'curated') -> list[dict]:
+    registry = registry or IdentityRegistry()
     entries = []
     seen = set()
     for tbl in re.findall(r'<table\b[^>]*>.*?</table>', html, re.S):
@@ -110,7 +195,7 @@ def parse_equipment(html: str) -> list[dict]:
         price = vals[0].split()[-1] if vals and vals[0] else '?'
         tier_num = next((str(v) for k, v in ROMAN_TIER.items() if k in tier_label), '?')
         entries.append({
-            'id': stable_id('wp', name),
+            'id': registry.resolve('weapon', name, 'prts-equipment', version),
             'kind': 'weapon',
             'name': name[:80],
             'source_id': 'prts-equipment',
@@ -119,7 +204,9 @@ def parse_equipment(html: str) -> list[dict]:
     return entries
 
 
-def parse_strategies(html: str, op_by_name: dict[str, str]) -> list[dict]:
+def parse_strategies(html: str, op_by_name: dict[str, str],
+                     registry: IdentityRegistry | None = None, version: str = 'curated') -> list[dict]:
+    registry = registry or IdentityRegistry()
     entries = []
     seen = set()
     for tbl in re.findall(r'<table\b[^>]*>.*?</table>', html, re.S):
@@ -142,7 +229,7 @@ def parse_strategies(html: str, op_by_name: dict[str, str]) -> list[dict]:
         if m_hp:
             facts.append(f'初始目标生命：{m_hp.group(1)}')
         entries.append({
-            'id': stable_id('st', name),
+            'id': registry.resolve('strategy', name, 'prts-strategies', version),
             'kind': 'strategy',
             'name': name[:80],
             'source_id': 'prts-strategies',
@@ -152,28 +239,39 @@ def parse_strategies(html: str, op_by_name: dict[str, str]) -> list[dict]:
     return entries
 
 
-def parse_maps(html: str) -> list[dict]:
+def parse_maps(html: str, registry: IdentityRegistry | None = None, version: str = 'curated') -> list[dict]:
+    registry = registry or IdentityRegistry()
     entries = []
     seen = set()
-    for match in re.finditer(r'<h2\s+id="(#\d+)">', html):
-        code = match.group(1)
+    headings = list(re.finditer(r'<h2\b[^>]*>.*?</h2>', html, re.S))
+    for idx, match in enumerate(headings):
+        title = strip_tags(match.group(0))
+        m_code = re.search(r'(#\d+)', title)
+        if not m_code:
+            continue
+        code = m_code.group(1)
         if code in seen:
             continue
         seen.add(code)
-        seg = strip_tags(html[match.end():match.end() + 1200])
+        end = headings[idx + 1].start() if idx + 1 < len(headings) else len(html)
+        seg = strip_tags(html[match.end():end])
         modes = [m for m in ('入门协议', '极速模拟', '标准模拟', '险境模拟', '绝境模拟', '终极模拟') if m in seg]
         desc = '适用模式索引：' + '、'.join(modes) if modes else '卫戍协议·规程战场索引'
+        map_name = f'战场 {code}'
         entries.append({
-            'id': stable_id('mp', code),
+            'id': registry.resolve('map', map_name, 'prts-battlefields', version,
+                                   legacy_id=f'prts-mp-{sha256(code.encode("utf-8")).hexdigest()[:10]}'),
             'kind': 'map',
-            'name': f'战场 {code}',
+            'name': map_name,
             'source_id': 'prts-battlefields',
             'description': desc,
         })
     return entries
 
 
-def parse_enemies(enemies_html: str, main_html: str) -> list[dict]:
+def parse_enemies(enemies_html: str, main_html: str,
+                  registry: IdentityRegistry | None = None, version: str = 'curated') -> list[dict]:
+    registry = registry or IdentityRegistry()
     entries = []
     by_name: dict[str, dict] = {}
     tables = re.findall(r'<table\b[^>]*>.*?</table>', enemies_html, re.S)
@@ -211,7 +309,7 @@ def parse_enemies(enemies_html: str, main_html: str) -> list[dict]:
         info = by_name[name]
         tags = '、'.join(sorted(info['tags']))
         entries.append({
-            'id': stable_id('en', name),
+            'id': registry.resolve('enemy', name, info['source_id'], version),
             'kind': 'enemy',
             'name': name[:80],
             'source_id': info['source_id'],
@@ -220,16 +318,40 @@ def parse_enemies(enemies_html: str, main_html: str) -> list[dict]:
     return entries
 
 
-def build_package(cache_dir: Path, out_dir: Path, version: str) -> tuple[Path, Path, dict]:
-    htmls = {key: (cache_dir / f'{key}.html').read_text(encoding='utf-8') for key in PAGE_URLS}
-    sources = [page_meta(htmls[key], key) for key in ('operators', 'equipment', 'strategies', 'battlefields', 'enemies', 'main')]
+def verify_bonds_consistency(bonds_html: str, operators: list[dict]) -> None:
+    op_by_bond: dict[str, set[str]] = {}
+    for op in operators:
+        for bond in op.get('bonds', []):
+            op_by_bond.setdefault(bond, set()).add(op['name'])
+    for tbl in re.findall(r'<table\b[^>]*>.*?</table>', bonds_html, re.S):
+        rows = re.findall(r'<tr\b[^>]*>.*?</tr>', tbl, re.S)
+        if len(rows) < 4:
+            continue
+        bond_name = strip_tags(rows[0]).split()[0]
+        listed_ops = {unescape(title).strip() for title in re.findall(r'<a[^>]+title="([^"]+)"', rows[3])}
+        if op_by_bond.get(bond_name, set()) != listed_ops:
+            raise ValueError(f'Bond mismatch between bonds.html and operators.html for {bond_name}')
 
-    operators = parse_operators(htmls['operators'])
+
+def build_package(cache_dir: Path, out_dir: Path, version: str,
+                  identity_map: Path | None = None) -> tuple[Path, Path, dict]:
+    page_keys = ('operators', 'equipment', 'strategies', 'battlefields', 'enemies', 'main')
+    htmls = {key: (cache_dir / f'{key}.html').read_text(encoding='utf-8') for key in page_keys}
+    sources = [page_meta(htmls[key], key) for key in page_keys]
+
+    map_path = identity_map or (out_dir / 'identity_map.json')
+    registry = IdentityRegistry.load(map_path)
+
+    operators = parse_operators(htmls['operators'], registry, version)
+    bonds_file = cache_dir / 'bonds.html'
+    if bonds_file.is_file():
+        verify_bonds_consistency(bonds_file.read_text(encoding='utf-8'), operators)
+
     op_by_name = {item['name']: item['id'] for item in operators}
-    weapons = parse_equipment(htmls['equipment'])
-    strategies = parse_strategies(htmls['strategies'], op_by_name)
-    maps = parse_maps(htmls['battlefields'])
-    enemies = parse_enemies(htmls['enemies'], htmls['main'])
+    weapons = parse_equipment(htmls['equipment'], registry, version)
+    strategies = parse_strategies(htmls['strategies'], op_by_name, registry, version)
+    maps = parse_maps(htmls['battlefields'], registry, version)
+    enemies = parse_enemies(htmls['enemies'], htmls['main'], registry, version)
 
     packet = {
         'schema_version': 1,
@@ -242,8 +364,11 @@ def build_package(cache_dir: Path, out_dir: Path, version: str) -> tuple[Path, P
     }
     catalog = Catalog.model_validate(packet)
     compact_json = catalog.model_dump_json(exclude_defaults=True)
+    raw_bytes = compact_json.encode('utf-8')
+    pkg_sha = sha256(raw_bytes).hexdigest()
 
     out_dir.mkdir(parents=True, exist_ok=True)
+    registry.save(map_path)
     json_path = out_dir / f'{version}.json'
     json_path.write_text(compact_json, encoding='utf-8')
 
@@ -261,16 +386,25 @@ def build_package(cache_dir: Path, out_dir: Path, version: str) -> tuple[Path, P
     notice_text = (
         f'# PRTS 规程·序列Ⅰ 独立本地数据包许可与署名说明\n\n'
         f'- 版本：`{version}`\n'
-        f'- 生成时间：{datetime.now(UTC).isoformat()}\n'
+        f'- JSON SHA256：`{pkg_sha}`\n'
         f'- 适用许可：[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)\n'
+        f'- 身份方案：`CR-I2-001` 稳定项目键（`namespace: prts-copilot`，身份映射表：`{map_path.name}`）；官方 `official_id` 与干员技能/模组保持未知。\n'
         f'- 软件源码分离：本数据包独立存放于 `data/i2/`，与 PRTS Copilot 程序源码分离。\n'
         f'- 改编说明：仅从 PRTS Wiki 公开页面提取独立整理的事实名称、等阶、职业、盟约、分类与关联索引；'
-        f'未复制游戏原文描述、完整技能文本、音频、图像及第三方开源项目数据库；官方 `official_id` 与干员技能/模组保持未知。\n'
-        f'- 数据量（字节）：{len(compact_json.encode("utf-8"))} B；条目总数：{len(catalog.entries)}（{counts}）\n\n'
+        f'未复制游戏原文描述、完整技能文本、音频、图像及第三方开源项目数据库。\n'
+        f'- 数据量（字节）：{len(raw_bytes)} B；条目总数：{len(catalog.entries)}（{counts}）\n\n'
         f'| 来源 ID | 页面修订 | 公开链接 |\n|---|---|---|\n{source_rows}\n'
     )
     notice_path.write_text(notice_text, encoding='utf-8')
-    return json_path, notice_path, {'bytes': len(compact_json.encode('utf-8')), 'counts': counts, 'sources': sources}
+    notice_sha = sha256(notice_path.read_bytes()).hexdigest()
+    return json_path, notice_path, {
+        'bytes': len(raw_bytes),
+        'sha256': pkg_sha,
+        'notice_sha256': notice_sha,
+        'identity_count': len(registry.records),
+        'counts': counts,
+        'sources': sources,
+    }
 
 
 def main():
@@ -278,8 +412,9 @@ def main():
     parser.add_argument('--cache', type=Path, default=ROOT / 'build/i2/prts_cache')
     parser.add_argument('--out', type=Path, default=ROOT / 'data/i2')
     parser.add_argument('--version', default='prts-s1-cc-20261201')
+    parser.add_argument('--identity-map', type=Path, default=None)
     args = parser.parse_args()
-    json_path, notice_path, summary = build_package(args.cache, args.out, args.version)
+    json_path, notice_path, summary = build_package(args.cache, args.out, args.version, args.identity_map)
     print(json.dumps({'json': str(json_path), 'notice': str(notice_path), **summary}, ensure_ascii=False))
 
 

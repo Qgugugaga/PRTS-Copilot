@@ -47,7 +47,7 @@
 |---|---|
 |系统/硬件|Windows 10 Pro 22H2 x64（19045.6466），PowerShell 7.6.10，Ryzen 7 9700X，RTX 5070 Ti，可见内存 31.10 GiB。|
 |磁盘|D 盘可用约 849.85 GiB（远高于 20 GiB 护栏）；本机测试隔离包与 PRTS 缓存均在 `build/i2/`、`data/i2/`、`.cache/i1/`（Git 忽略）。|
-|Git|Git 2.49.0.windows.1，GCM 2.6.1 登记账号 `Ver0nical`，全局配置 `Ver0nical <Li-yuanrunze@outlook.com>`。未见 `gh`。|
+|Git|Git 2.49.0.windows.1，GCM 2.6.1 登记账号 `Ver0nical`（本地尚未改用 GitHub `noreply` 提交邮箱）。未见 `gh`。|
 |工具链|CPython 3.14.0 AMD64 / `uv` 0.13.9 可用；Node 22.20.0（基线 24.14.0）；未安装 Rust/Cargo、PostgreSQL 17.12-2、前端 `node_modules` 或原机第 04 号 EXE。按负责人授权暂不安装。|
 
 隔离依赖仅在 `build/i2/review-0002/packages` 按 [B2 哈希锁](../I1/B2-execution-lock.txt) 安装了运行 ASGI 与模型测试所需的纯 Python 轮子（`pydantic`、`sqlalchemy`、`fastapi`、`starlette`、`uvicorn`、`alembic`、`anyio` 等 18 个包），未修改系统 Python 或产品锁。
