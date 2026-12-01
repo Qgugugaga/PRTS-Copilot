@@ -53,12 +53,15 @@
     gh auth status
     git ls-remote https://github.com/Qgugugaga/PRTS-Copilot.git refs/heads/main
 
-若 gh 未安装或未认证：
-- 先报告缺失项。
-- 若用户希望通过 GitHub CLI 登录，使用官方浏览器登录流程；由用户完成浏览器确认。
+若 gh 已安装但未认证，且负责人同意使用 GitHub CLI，可运行官方浏览器登录流程：
+
+    gh auth login --hostname github.com --git-protocol https --web
+
+由用户自行完成浏览器确认。若 gh 未安装，不要为此擅自进行系统级安装；先报告并询问。也可复用本机已有 Git Credential Manager。  
 - 不在命令行、脚本、Markdown、日志或聊天中粘贴 PAT、OAuth token、密码或私钥。
 - 不自动创建 SSH 密钥；优先复用已有 Git Credential Manager / gh 登录。
 - 如果当前账号只有读取权限，明确报告需要仓库写权限；不要借用其他人的令牌。
+- 检查 git config user.name 和 git config user.email；如未配置，询问负责人使用何种 GitHub noreply 身份，不要猜测或伪造作者。
 
 ## 4. 克隆或恢复本地工作区
 
@@ -200,14 +203,33 @@
     git diff --name-only
     git diff --cached --name-only
 
+提交前明确暂存文件，不要无差别 git add .：
+
+    git add <本轮明确允许提交的文件路径>
+    git diff --cached --check
+    git diff --cached --stat
+    git diff --cached --name-only
+    git commit -m "feat(i2): deliver approved data-station slice"
+
 推送前再次检查：
 
     git fetch origin
     git rev-parse HEAD
     git rev-parse origin/main
+    git merge-base --is-ancestor origin/main HEAD
     git status --short
 
-仅当当前提交基于最新 main 且无并行写入时推送。推送失败时保留本地提交并报告，不强推。
+仅当 origin/main 是当前 HEAD 的祖先、工作区无意外改动且确认没有并行写入时，才执行：
+
+    git push origin HEAD:main
+
+若 GitHub 拒绝向 main 推送（例如分支保护），不要绕过保护。将当前提交保留在新分支并提交 PR：
+
+    git switch -c agent/REVIEW-I2-0002-20261201
+    git push -u origin agent/REVIEW-I2-0002-20261201
+    gh pr create --base main --head agent/REVIEW-I2-0002-20261201 --title "I2: approved data-station work" --body "按当前 NEXT_STEP 完成；请审查测试报告与授权范围。"
+
+若 gh 不可用，可在 GitHub 网页创建 PR。若 main 在本地提交后已前进、祖先检查失败或 push 出现非快进错误，保留本地提交并报告；不得 rebase/merge 未审查的他人改动，更不得强推。
 
 ## 10. GitHub 公开仓库的隐私与文件规则
 
