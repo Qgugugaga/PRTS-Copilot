@@ -14,7 +14,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
 sys.path.insert(0, str(ROOT / 'services/core'))
 from i1_verify_core_process import request  # noqa: E402
-from i2_models import MAX_STATION_REQUEST_BYTES  # noqa: E402
+from i2_models import MAX_CATALOG_BYTES, MAX_STATION_REQUEST_BYTES  # noqa: E402
+from test_catalog_limits import LOCAL_PKG, build_sized_catalog, compact  # noqa: E402
 
 CATALOG = json.loads(Path(__file__).with_name('fixtures').joinpath('catalog.json').read_bytes())
 
@@ -63,6 +64,81 @@ def call(endpoint, action, **payload):
 
 
 class StationTests(unittest.TestCase):
+    @unittest.skipUnless(LOCAL_PKG.is_file(), 'Local PRTS catalog is required for the real database check')
+    def test_live_prts_import_profiles_and_restart(self):
+        raw = LOCAL_PKG.read_bytes()
+        catalog = json.loads(raw)
+        registry = json.loads(LOCAL_PKG.with_name('identity_map.json').read_bytes())
+        version = catalog['version']
+        self.assertEqual(registry['namespace'], 'prts-copilot')
+        by_id = {row['project_id']: row for row in registry['records']}
+        self.assertEqual(len(by_id), len(registry['records']))
+        self.assertEqual(set(by_id), {entry['id'] for entry in catalog['entries']})
+        for entry in catalog['entries']:
+            row = by_id[entry['id']]
+            self.assertEqual((row['canonical_name'], row['kind'], row['source_id']),
+                             (entry['name'], entry['kind'], entry['source_id']))
+            self.assertEqual((row['namespace'], row['last_version']), ('prts-copilot', version))
+            self.assertIsNone(row.get('official_id'))
+        expected_counts = {'operator': 143, 'weapon': 70, 'strategy': 61, 'map': 10, 'enemy': 194,
+                           'skill': 0, 'module': 0}
+        operator = next(entry for entry in catalog['entries'] if entry['kind'] == 'operator')
+        linked = next(entry for entry in catalog['entries'] if entry.get('links'))
+        profile_id = 'prts-live-' + secrets.token_hex(4)
+        profile = {'schema_version': 1, 'profile_id': profile_id, 'catalog_version': version,
+                   'operators': [{'operator_id': operator['id'], 'ownership': 'owned'}], 'presets': []}
+        with studio() as endpoint:
+            status, imported = call(endpoint, 'catalog_import', catalog=catalog)
+            self.assertEqual((status, imported.get('version'), imported.get('count')), (200, version, 478))
+            previous = imported['active']
+            self.assertEqual(call(endpoint, 'catalog_switch', version=version, expected=previous)[0], 200)
+            try:
+                for kind, count in expected_counts.items():
+                    status, found = call(endpoint, 'catalog_search', version=version, kind=kind)
+                    self.assertEqual(status, 200)
+                    self.assertEqual(found['total'], count)
+                status, found = call(endpoint, 'catalog_search', version=version, kind='operator',
+                                     query=operator['id'], tier=operator['tier'], profession=operator['profession'],
+                                     bond=operator['bonds'][0], trait=operator['traits'][0])
+                self.assertEqual((status, [entry['id'] for entry in found['entries']]), (200, [operator['id']]))
+                status, detail = call(endpoint, 'catalog_detail', version=version, entry_id=operator['id'])
+                self.assertEqual(status, 200)
+                self.assertIsNone(detail['entry']['official_id'])
+                self.assertIn('CC BY-NC-SA 4.0', detail['source']['basis'])
+                self.assertEqual(detail['options'], {'skill': [], 'module': []})
+                status, detail = call(endpoint, 'catalog_detail', version=version, entry_id=linked['id'])
+                self.assertEqual(status, 200)
+                self.assertTrue({entry['id'] for entry in detail['related']} & set(linked['links']))
+                status, preview = call(endpoint, 'profile_preview', profile=profile)
+                self.assertEqual((status, preview['operators']['added']['count']), (200, 1))
+                self.assertEqual(call(endpoint, 'profile_save', profile=profile, revision=0), (200, {'revision': 1}))
+                invalid = deepcopy(profile)
+                invalid['operators'][0]['actual'] = {'skill_id': 'unverified-skill'}
+                self.assertEqual(call(endpoint, 'profile_save', profile=invalid, revision=1)[0], 422)
+            finally:
+                self.assertEqual(call(endpoint, 'catalog_switch', version=previous, expected=version)[0], 200)
+        with studio() as endpoint:
+            status, result = call(endpoint, 'profile_read', profile_id=profile_id, catalog_version=version)
+            self.assertEqual((status, result), (200, {'profile': profile, 'revision': 1}))
+
+    def test_live_exact_catalog_size_and_over_limit(self):
+        prefix = '测试"\\\n\t\x1f'
+        exact = build_sized_catalog(MAX_CATALOG_BYTES, prefix)
+        exact['version'] = 'lim-' + secrets.token_hex(5)
+        self.assertEqual(len(compact(exact)), MAX_CATALOG_BYTES)
+        oversized = deepcopy(exact)
+        oversized['entries'][-1]['description'] += 'x'
+        with studio() as endpoint:
+            port, token = endpoint
+            for packet, expected in ((oversized, 422), (exact, 200)):
+                envelope = compact({'action': 'catalog_import', 'catalog': packet})
+                status, result = request(port, '/api/v1/data', token, {'Content-Type': 'application/json'},
+                                         method='POST', body=envelope)
+                self.assertEqual(status, expected)
+            self.assertEqual(result['count'], 1900)
+            found = call(endpoint, 'catalog_search', version=exact['version'], kind='enemy')
+            self.assertEqual((found[0], found[1]['total']), (200, 1900))
+
     def test_live_catalog_profile_and_restart(self):
         catalog = deepcopy(CATALOG)
         version = 'test-' + secrets.token_hex(4)
