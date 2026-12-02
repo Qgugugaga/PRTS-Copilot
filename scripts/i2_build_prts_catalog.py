@@ -4,22 +4,25 @@ Software source code remains cleanly separated from CC BY-NC-SA 4.0 data outputs
 written under data/i2/. No game prose descriptions, audio, or images are copied.
 """
 import argparse
-from datetime import UTC, datetime
 from hashlib import sha256
 from html import unescape
 import json
 from pathlib import Path
 import re
 import sys
+from typing import Annotated, Literal
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'services/core'))
 
-from i2_models import Catalog  # noqa: E402
+from pydantic import Field  # noqa: E402
+from i2_models import Catalog, Id, Name, Record, Source  # noqa: E402
 
 ROMAN_TIER = {'Ⅰ': 1, 'Ⅱ': 2, 'Ⅲ': 3, 'Ⅳ': 4, 'Ⅴ': 5, 'Ⅵ': 6}
-KIND_PREFIX = {'operator': 'op', 'weapon': 'wp', 'strategy': 'st', 'map': 'mp', 'enemy': 'en'}
+KIND_PREFIX = {'operator': 'op', 'skill': 'sk', 'module': 'mo',
+               'weapon': 'wp', 'strategy': 'st', 'map': 'mp', 'enemy': 'en'}
+OPTION_KINDS = {'skill', 'module'}
 TRAIT_TAGS = ('持续叠加', '单次叠加', '整备能力', '作战能力', '特异化')
 CC_NOTICE = (
     'CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)；'
@@ -66,17 +69,37 @@ class IdentityRegistry:
         data = json.loads(path.read_text(encoding='utf-8'))
         return cls(data.get('records', []))
 
-    def save(self, path: Path) -> None:
-        path.parent.mkdir(parents=True, exist_ok=True)
+    def encode(self) -> bytes:
         payload = {
             'schema_version': 1,
             'namespace': 'prts-copilot',
             'records': sorted(self.records, key=lambda r: (r['kind'], r['variant'], r['project_id'])),
         }
-        path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        return (json.dumps(payload, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
 
     def resolve(self, kind: str, name: str, source_id: str, version: str,
-                variant: str = 'standard-series-i', legacy_id: str | None = None) -> str:
+                variant: str = 'standard-series-i', legacy_id: str | None = None, *,
+                operator_id: Id | None = None, option_code: Id | None = None) -> str:
+        if kind in OPTION_KINDS:
+            owner = self._by_id.get(operator_id)
+            if (owner is None or owner['kind'] != 'operator' or option_code is None
+                    or not re.fullmatch(r'[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}', option_code)
+                    or legacy_id is not None):
+                raise ValueError('Option identity requires an operator and stable option code')
+            variant = f'{variant}:{operator_id}:{option_code.lower()}'
+            # Keep the IDs already issued in report 0005, independent of translated labels.
+            digest = sha256(variant.encode('utf-8')).hexdigest()[:20]
+            candidate_id = f'prts-{KIND_PREFIX[kind]}-{digest}'
+            bound = self._by_id.get(candidate_id)
+            if bound and (bound['kind'], bound['variant']) != (kind, variant):
+                raise ValueError('Conflicting option ID')
+            alias = self._by_key.get((kind, variant, name))
+            if alias and alias['project_id'] != candidate_id:
+                raise ValueError('Conflicting option alias')
+            legacy_id = candidate_id if bound else None
+        elif operator_id is not None or option_code is not None:
+            raise ValueError('Option identity fields apply only to skills and modules')
+
         existing = self._by_key.get((kind, variant, name))
         if existing is None and legacy_id and legacy_id in self._by_id:
             candidate = self._by_id[legacy_id]
@@ -91,15 +114,16 @@ class IdentityRegistry:
             existing['source_id'] = source_id
             return existing['project_id']
 
-        prefix = KIND_PREFIX[kind]
-        # Preserve first-batch deterministic key (standard-series-i hashes bare name).
-        seed = name if variant == 'standard-series-i' else f'{variant}:{name}'
-        digest = sha256(seed.encode('utf-8')).hexdigest()
-        candidate_id = f'prts-{prefix}-{digest[:10]}'
-        suffix = 1
-        while candidate_id in self._by_id:
-            candidate_id = f'prts-{prefix}-{digest[:10]}-{suffix}'
-            suffix += 1
+        if kind not in OPTION_KINDS:
+            # Preserve first-batch deterministic key (standard-series-i hashes bare name).
+            seed = name if variant == 'standard-series-i' else f'{variant}:{name}'
+            digest = sha256(seed.encode('utf-8')).hexdigest()
+            prefix = KIND_PREFIX[kind]
+            candidate_id = f'prts-{prefix}-{digest[:10]}'
+            suffix = 1
+            while candidate_id in self._by_id:
+                candidate_id = f'prts-{prefix}-{digest[:10]}-{suffix}'
+                suffix += 1
         rec = {
             'project_id': candidate_id,
             'namespace': 'prts-copilot',
@@ -333,14 +357,69 @@ def verify_bonds_consistency(bonds_html: str, operators: list[dict]) -> None:
             raise ValueError(f'Bond mismatch between bonds.html and operators.html for {bond_name}')
 
 
-def build_package(cache_dir: Path, out_dir: Path, version: str,
-                  identity_map: Path | None = None) -> tuple[Path, Path, dict]:
+class LoadoutFact(Record):
+    kind: Literal['skill', 'module']
+    operator_id: Id
+    code: Id
+    name: Name
+    source_id: Id
+    # Curators provide this only after verifying the option for this season.
+    selection_source_id: Id | None = None
+    initial_inapplicable_source_id: Id | None = None
+
+
+class LoadoutSupplement(Record):
+    season: Literal['standard-series-i']
+    sources: Annotated[list[Source], Field(max_length=64)]
+    options: Annotated[list[LoadoutFact], Field(max_length=4000)]
+
+
+def supplement_loadouts(packet: dict, source: LoadoutSupplement, registry: IdentityRegistry) -> None:
+    if source.season != packet['season']:
+        raise ValueError('Loadout season does not match the package')
+    operators = {entry['id']: entry for entry in packet['entries'] if entry['kind'] == 'operator'}
+    known_sources = {item['id']: item for item in packet['sources']}
+    for item in source.sources:
+        if item.id in known_sources:
+            raise ValueError(f'Duplicate source {item.id}')
+        known_sources[item.id] = item.model_dump(exclude_defaults=True)
+        packet['sources'].append(known_sources[item.id])
+    seen = {entry['id'] for entry in packet['entries']}
+    for fact in source.options:
+        if fact.operator_id not in operators:
+            raise ValueError(f'Unknown operator {fact.operator_id}')
+        if fact.source_id not in known_sources or (fact.selection_source_id is not None and
+                (fact.selection_source_id == fact.source_id or fact.selection_source_id not in known_sources)):
+            raise ValueError('Option must have an archive source and separate evidence for any selection')
+        if fact.initial_inapplicable_source_id is not None and (fact.kind != 'module' or
+                fact.initial_inapplicable_source_id not in known_sources):
+            raise ValueError('Initial-state inapplicability requires a sourced module rule')
+        oid = registry.resolve(fact.kind, fact.name, fact.source_id, packet['version'],
+                               operator_id=fact.operator_id, option_code=fact.code)
+        if oid in seen:
+            raise ValueError(f'Duplicate option identity {oid}')
+        seen.add(oid)
+        entry = {'id': oid, 'kind': fact.kind, 'name': fact.name, 'source_id': fact.source_id,
+                 'links': [fact.operator_id]}
+        # Citation-only rows cannot store descriptions under the existing catalog contract.
+        if known_sources[fact.source_id]['rights'] != 'citation':
+            scope = f'规程可选依据 {fact.selection_source_id}' if fact.selection_source_id else '规程可选性 Unknown'
+            entry['description'] = f'基础档案 {fact.code.upper()}。{scope}。'
+            if fact.initial_inapplicable_source_id is not None:
+                entry['description'] += f'规程初始状态不适用模组。依据 {fact.initial_inapplicable_source_id}。'
+        if fact.selection_source_id is not None:
+            operators[fact.operator_id].setdefault('links', []).append(oid)
+            registry._by_id[oid]['selection_source_id'] = fact.selection_source_id
+        else:
+            registry._by_id[oid].pop('selection_source_id', None)
+        packet['entries'].append(entry)
+
+
+def cached_packet(cache_dir: Path, registry: IdentityRegistry, version: str) -> dict:
     page_keys = ('operators', 'equipment', 'strategies', 'battlefields', 'enemies', 'main')
     htmls = {key: (cache_dir / f'{key}.html').read_text(encoding='utf-8') for key in page_keys}
     sources = [page_meta(htmls[key], key) for key in page_keys]
 
-    map_path = identity_map or (out_dir / 'identity_map.json')
-    registry = IdentityRegistry.load(map_path)
 
     operators = parse_operators(htmls['operators'], registry, version)
     bonds_file = cache_dir / 'bonds.html'
@@ -353,7 +432,7 @@ def build_package(cache_dir: Path, out_dir: Path, version: str,
     maps = parse_maps(htmls['battlefields'], registry, version)
     enemies = parse_enemies(htmls['enemies'], htmls['main'], registry, version)
 
-    packet = {
+    return {
         'schema_version': 1,
         'season': 'standard-series-i',
         'version': version,
@@ -362,45 +441,63 @@ def build_package(cache_dir: Path, out_dir: Path, version: str,
         'sources': sources,
         'entries': operators + weapons + strategies + maps + enemies,
     }
+
+
+def build_package(cache_dir: Path, out_dir: Path, version: str, identity_map: Path | None = None, *,
+                  base_package: Path | None = None, loadouts: Path | None = None) -> tuple[Path, Path, dict]:
+    map_path = out_dir / 'identity_map.json'
+    registry = IdentityRegistry.load(identity_map or map_path)
+    if base_package is None:
+        packet = cached_packet(cache_dir, registry, version)
+    else:
+        base = Catalog.model_validate_json(base_package.read_bytes())
+        if base.kind != 'curated' or version == base.version:
+            raise ValueError('Supply a curated base package and a new output version')
+        if any(entry.kind in OPTION_KINDS for entry in base.entries):
+            raise ValueError('Use the base catalog without loadouts to revalidate every option for the new version')
+        if any(registry._by_id.get(entry.id, {}).get('kind') != entry.kind for entry in base.entries):
+            raise ValueError('The input identity map does not cover the base package')
+        packet = base.model_dump(exclude_defaults=True)
+        packet['version'] = version
+        packet['label'] = 'PRTS 规程·序列Ⅰ 基础档案补充 (CC BY-NC-SA 4.0)'
+    if loadouts is not None:
+        supplement_loadouts(packet, LoadoutSupplement.model_validate_json(loadouts.read_bytes()), registry)
     catalog = Catalog.model_validate(packet)
-    compact_json = catalog.model_dump_json(exclude_defaults=True)
-    raw_bytes = compact_json.encode('utf-8')
+    raw_bytes = catalog.model_dump_json(exclude_defaults=True).encode('utf-8')
     pkg_sha = sha256(raw_bytes).hexdigest()
-
-    out_dir.mkdir(parents=True, exist_ok=True)
-    registry.save(map_path)
     json_path = out_dir / f'{version}.json'
-    json_path.write_text(compact_json, encoding='utf-8')
-
-    counts = {
-        'operator': len(operators),
-        'weapon': len(weapons),
-        'strategy': len(strategies),
-        'map': len(maps),
-        'enemy': len(enemies),
-        'skill': 0,
-        'module': 0,
-    }
+    counts = dict.fromkeys(KIND_PREFIX, 0)
+    for entry in catalog.entries:
+        counts[entry.kind] += 1
+    sources = packet['sources']
     notice_path = out_dir / 'ATTRIBUTION_CC_BY_NC_SA.md'
-    source_rows = '\n'.join(f"| `{s['id']}` | {s['version']} | {s['url']} |" for s in sources)
+    source_rows = '\n'.join(f"| `{s['id']}` | {s['version']} | {s.get('url') or '本机来源'} |" for s in sources)
     notice_text = (
         f'# PRTS 规程·序列Ⅰ 独立本地数据包许可与署名说明\n\n'
         f'- 版本：`{version}`\n'
         f'- JSON SHA256：`{pkg_sha}`\n'
         f'- 适用许可：[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)\n'
-        f'- 身份方案：`CR-I2-001` 稳定项目键（`namespace: prts-copilot`，身份映射表：`{map_path.name}`）；官方 `official_id` 与干员技能/模组保持未知。\n'
+        f'- 身份方案：`CR-I2-001` 稳定项目键（`namespace: prts-copilot`，身份映射表：`{map_path.name}`）；未核实的规程选项保持未知。\n'
         f'- 软件源码分离：本数据包独立存放于 `data/i2/`，与 PRTS Copilot 程序源码分离。\n'
         f'- 改编说明：仅从 PRTS Wiki 公开页面提取独立整理的事实名称、等阶、职业、盟约、分类与关联索引；'
         f'未复制游戏原文描述、完整技能文本、音频、图像及第三方开源项目数据库。\n'
         f'- 数据量（字节）：{len(raw_bytes)} B；条目总数：{len(catalog.entries)}（{counts}）\n\n'
         f'| 来源 ID | 页面修订 | 公开链接 |\n|---|---|---|\n{source_rows}\n'
     )
-    notice_path.write_text(notice_text, encoding='utf-8')
-    notice_sha = sha256(notice_path.read_bytes()).hexdigest()
+    notice_bytes = notice_text.encode('utf-8')
+    artifacts = {json_path: raw_bytes, notice_path: notice_bytes, map_path: registry.encode()}
+    for path, payload in artifacts.items():
+        if path.exists() and path.read_bytes() != payload:
+            raise ValueError(f'Output differs from an existing snapshot: {path}. Use a new directory.')
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for path, payload in artifacts.items():
+        if not path.exists():
+            with path.open('xb') as output:
+                output.write(payload)
     return json_path, notice_path, {
         'bytes': len(raw_bytes),
         'sha256': pkg_sha,
-        'notice_sha256': notice_sha,
+        'notice_sha256': sha256(notice_bytes).hexdigest(),
         'identity_count': len(registry.records),
         'counts': counts,
         'sources': sources,
@@ -412,9 +509,12 @@ def main():
     parser.add_argument('--cache', type=Path, default=ROOT / 'build/i2/prts_cache')
     parser.add_argument('--out', type=Path, default=ROOT / 'data/i2')
     parser.add_argument('--version', default='prts-s1-cc-20261201')
-    parser.add_argument('--identity-map', type=Path, default=None)
+    parser.add_argument('--identity-map', type=Path, help='Read an existing identity map without overwriting it')
+    parser.add_argument('--base-package', type=Path, help='Reuse a curated base package with no skill or module rows')
+    parser.add_argument('--loadouts', type=Path, help='Read local curated loadout facts and their evidence')
     args = parser.parse_args()
-    json_path, notice_path, summary = build_package(args.cache, args.out, args.version, args.identity_map)
+    json_path, notice_path, summary = build_package(args.cache, args.out, args.version, args.identity_map,
+                                                   base_package=args.base_package, loadouts=args.loadouts)
     print(json.dumps({'json': str(json_path), 'notice': str(notice_path), **summary}, ensure_ascii=False))
 
 

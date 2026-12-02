@@ -314,6 +314,82 @@ class CatalogLimits(unittest.TestCase):
                                            'operators': [{'operator_id': op_id, 'ownership': 'owned'}], 'presets': []})
             verify_profile(prof, cat_v2)
 
+    def test_prts_loadouts_keep_archive_and_selectable_links_separate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            reg = IdentityRegistry()
+            owner = reg.resolve('operator', '测试甲', 's', 'base')
+            other = reg.resolve('operator', '测试乙', 's', 'base')
+            base = synthetic([{'id': owner, 'name': '测试甲', 'kind': 'operator', 'source_id': 's'},
+                              {'id': other, 'name': '测试乙', 'kind': 'operator', 'source_id': 's'}])
+            base.update(version='base', kind='curated')
+            base['sources'][0]['rights'] = 'local'
+            for kind in ('weapon', 'strategy', 'map', 'enemy'):
+                key = reg.resolve(kind, kind, 's', 'base')
+                base['entries'].append({'id': key, 'name': kind, 'kind': kind, 'source_id': 's'})
+            old_map = root / 'seed.json'
+            old_map.write_bytes(reg.encode())
+            old_package = root / 'base.json'
+            old_package.write_bytes(compact(base))
+            facts = root / 'facts.json'
+            evidence = {'id': 'selection', 'title': '合成可选证据', 'version': 'v1',
+                        'rights': 'local', 'basis': '专用于单元测试'}
+            skill = {'kind': 'skill', 'operator_id': owner, 'code': 'S1', 'name': '同名选项', 'source_id': 's'}
+            module = {**skill, 'kind': 'module', 'selection_source_id': 'selection',
+                      'initial_inapplicable_source_id': 'selection'}
+            options = [skill, {**skill, 'operator_id': other}, module]
+
+            def build(target, rows):
+                facts.write_bytes(compact({'season': base['season'], 'sources': [evidence], 'options': rows}))
+                return build_package(root, root / target, 'v2', old_map, base_package=old_package, loadouts=facts)
+
+            path, notice, first = build('first', options)
+            self.assertEqual(build('first', options)[2], first)
+            self.assertEqual(build('second', options)[2], first)
+            self.assertEqual((root / 'second/identity_map.json').read_bytes(),
+                             (root / 'first/identity_map.json').read_bytes())
+            self.assertEqual(first['counts'], {'operator': 2, 'skill': 2, 'module': 1, 'weapon': 1,
+                                               'strategy': 1, 'map': 1, 'enemy': 1})
+            self.assertIn('selection', notice.read_text(encoding='utf-8'))
+            catalog = Catalog.model_validate_json(path.read_bytes())
+            options_by_kind = [item for item in catalog.entries if item.kind in ('skill', 'module')]
+            own_skill, other_skill, own_module = options_by_kind
+            self.assertNotEqual(own_skill.id, other_skill.id)
+            self.assertEqual(own_skill.links, [owner])
+            self.assertEqual(other_skill.links, [other])
+            self.assertIn('Unknown', own_skill.description)
+            self.assertIn('初始状态不适用', own_module.description)
+            query = CatalogDetail(action='catalog_detail', version='v2', entry_id=owner)
+            details = detail(catalog, query)
+            self.assertEqual(details['options']['skill'], [])
+            self.assertEqual([row['id'] for row in details['options']['module']], [own_module.id])
+            config = {'operator_id': owner, 'ownership': 'owned', 'actual': {'module_id': own_module.id}}
+            profile = {'schema_version': 1, 'profile_id': 'fixture', 'catalog_version': 'v2',
+                       'operators': [config], 'presets': []}
+            verify_profile(Profile.model_validate(profile), catalog)
+            for invalid in ({**config, 'operator_id': other},
+                            {**config, 'recommended': {'skill_id': own_skill.id}}):
+                with self.assertRaises(StationError):
+                    verify_profile(Profile.model_validate({**profile, 'operators': [invalid]}), catalog)
+            stored = IdentityRegistry.load(root / 'first/identity_map.json')
+            self.assertEqual(stored.resolve('module', '改名', 's', 'v3', operator_id=owner, option_code='s1'),
+                             own_module.id)
+            self.assertEqual(own_module.id,
+                             reg.resolve('module', '从空表重新命名', 's', 'v3', operator_id=owner, option_code='s1'))
+            self.assertEqual(json.loads(old_package.read_bytes()), base)
+            self.assertEqual(len(json.loads(old_map.read_bytes())['records']), len(base['entries']))
+            for invalid, message in (
+                    ([{**skill, 'operator_id': 'absent'}], 'Unknown operator'),
+                    ([{**skill, 'selection_source_id': 'absent'}], 'separate evidence'),
+                    ([{**skill, 'selection_source_id': 's'}], 'separate evidence'),
+                    ([{**skill, 'initial_inapplicable_source_id': 'selection'}], 'sourced module'),
+                    ([skill, {**skill, 'code': 's1', 'name': '同槽改名'}], 'Duplicate option identity')):
+                with self.subTest(message=message), self.assertRaisesRegex(ValueError, message):
+                    build('invalid', invalid)
+                self.assertFalse((root / 'invalid').exists())
+            with self.assertRaisesRegex(ValueError, 'existing snapshot'):
+                build('first', [{**skill, 'name': '不同内容'}])
+
     @unittest.skipUnless(LOCAL_PKG.is_file(), 'Local PRTS CC BY-NC-SA package not present in this checkout')
     def test_real_prts_local_package_and_asgi_import(self):
         # Strictly separated real local package check (never silently passes when package is absent).
