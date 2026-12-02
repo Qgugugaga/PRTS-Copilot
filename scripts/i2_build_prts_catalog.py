@@ -444,7 +444,8 @@ def cached_packet(cache_dir: Path, registry: IdentityRegistry, version: str) -> 
 
 
 def build_package(cache_dir: Path, out_dir: Path, version: str, identity_map: Path | None = None, *,
-                  base_package: Path | None = None, loadouts: Path | None = None) -> tuple[Path, Path, dict]:
+                  base_package: Path | None = None, loadouts: Path | None = None,
+                  label: str | None = None) -> tuple[Path, Path, dict]:
     map_path = out_dir / 'identity_map.json'
     registry = IdentityRegistry.load(identity_map or map_path)
     if base_package is None:
@@ -460,6 +461,8 @@ def build_package(cache_dir: Path, out_dir: Path, version: str, identity_map: Pa
         packet = base.model_dump(exclude_defaults=True)
         packet['version'] = version
         packet['label'] = 'PRTS 规程·序列Ⅰ 基础档案补充 (CC BY-NC-SA 4.0)'
+    if label is not None:
+        packet['label'] = label
     if loadouts is not None:
         supplement_loadouts(packet, LoadoutSupplement.model_validate_json(loadouts.read_bytes()), registry)
     catalog = Catalog.model_validate(packet)
@@ -512,9 +515,11 @@ def main():
     parser.add_argument('--identity-map', type=Path, help='Read an existing identity map without overwriting it')
     parser.add_argument('--base-package', type=Path, help='Reuse a curated base package with no skill or module rows')
     parser.add_argument('--loadouts', type=Path, help='Read local curated loadout facts and their evidence')
+    parser.add_argument('--label', help='Override the display label for this snapshot')
     args = parser.parse_args()
     json_path, notice_path, summary = build_package(args.cache, args.out, args.version, args.identity_map,
-                                                   base_package=args.base_package, loadouts=args.loadouts)
+                                                   base_package=args.base_package, loadouts=args.loadouts,
+                                                   label=args.label)
     print(json.dumps({'json': str(json_path), 'notice': str(notice_path), **summary}, ensure_ascii=False))
 
 

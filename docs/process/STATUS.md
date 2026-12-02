@@ -6,7 +6,7 @@
 |---|---|---|
 |I0 技术预研|ACCEPTED|[结项](../../reports/I0/CLOSEOUT.md) · 本地标签 inc-00-accepted|
 |I1 基础工程框架|ACCEPTED|[负责人签收归档](../../reports/I1/CLOSEOUT.md) · inc-01-accepted 为原机本地标签|
-|I2 基础数据站|BLOCKED|[报告 0006](../../reports/I2/test_report_0006.md) · 构造器验证通过，CR 与核心数据门禁未关闭|
+|I2 基础数据站|BLOCKED|[报告 0007](../../reports/I2/test_report_0007.md) · 12 月 2 日新版候选已建，结项暂停|
 |I3 攻略与配置|NOT_STARTED|I2 签收后单独准入|
 |I4 战略核心|NOT_STARTED|I3 签收后单独准入|
 |I5 实时辅助|NOT_STARTED|I4 签收后单独准入|
@@ -15,7 +15,7 @@
 
 ## 当前交接
 
-- **REVIEW-I2-0005 阶段 0 已完成**。交接提交 `1e2f8b1`，构造器七类键、合成回归 2/2 和 495 条本机重建通过，旧快照保留。第 05 号 EXE 沿用现有验证。 [报告 0006](../../reports/I2/test_report_0006.md) · [NEXT_STEP](../../prompts/NEXT_STEP.md)
+- **REVIEW-I2-0007**。交接 `850d472`，旧快照和已签收工程能力保留。新版候选 `prts-s1-cc-20261202-p101` 含 356 条，经原机隔离库验证并存、切换、拒绝、回滚与重启保持，默认保持旧版本。第 05 号 EXE 字节已核，本轮新版桌面测试 Not Run。 [报告 0007](../../reports/I2/test_report_0007.md) · [NEXT_STEP](../../prompts/NEXT_STEP.md)
 - **REVIEW-I2-0003 原机集成已完成**。验证源码基线为 GitHub `66f498c`，本地同步提交 `4d46db8` 对应同一 Git 树。新 EXE 实测真实包、2 MiB 边界、配置重启读回、视觉与物理断网闭环。I2 Python 9/9、I1 10/10、Core 回环 20 项。 [NEXT_STEP](../../prompts/NEXT_STEP.md) · [报告 0004](../../reports/I2/test_report_0004.md)
 - 三份已核哈希的文件位于原机 `data/i2/`。CR-I2-001 稳定项目身份 478/478 对应目录，官方 ID 保持 Unknown。远程修复及历史证据继续归档。 [报告 0003](../../reports/I2/test_report_0003.md) · [数据来源](../../reports/I2/sources.md) · [批准记录](CHANGES.md#cr-i2-001-稳定项目-id-身份方案approved)
 - [I2 阶段计划](I2/PLAN.md) · [早期原机证据](../../reports/I2/test_report_0001.md)
@@ -31,8 +31,8 @@
 
 ## 遗留与待决
 
-- **T03-DATA Blocked**。修订版 [CR-I2-002](I2/CR-I2-002.md) 待裁决。仍缺 139 名基础档案、同赛季逐项选配、部分核心覆盖及素材权利。真实选配正例 Not Run，I2 未签收。
-- **1B 已授权，目标机执行 Blocked**。当前会话在原游戏电脑，远程工作站尚未接入，旧工具锁的安全修订建议见报告。
+- **T03-DATA Blocked**。新版候选内 144 个干员键，4 名有普通档案，真实规程选配仍无可验证正例。游戏内分母、自选范围、核心覆盖和权利待核，[CR-I2-002](I2/CR-I2-002.md) 待裁决。
+- **远程 1B 与跨机联调暂停**。仅在原游戏电脑执行。
 - DEF-I1-STOP-LOG 已由 I2 当前实现修复并定向回归；历史记录保留。
 - CR-I1-001 等效证据仅适用 I1。真实系统低内存 Not Run，I5 T09-PERF 强制执行安全实测。
 - CR-I0-004 保留 I2 数据权利与正式映射、I5 生产识别/性能、I7 发行权利义务。 [变更追踪](I0/CR-I0-004_TRACE.md)
